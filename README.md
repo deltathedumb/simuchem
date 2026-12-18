@@ -1,11 +1,12 @@
 # Simuchem 0.2.0.0
 
 Simuchem (called Vitra up to 0.1.4) is a desktop analytical chemistry bench. The interface is Java and Swing. The simulation is C,
-split into modules that are loaded from the `sim/` folder when Simuchem starts.
+split into modules that are loaded from the `include/` folder when Simuchem starts.
 
 ## What 0.2.0.0 brings
 
-- **New name:** Simuchem (formerly Vitra). Internal package and library names keep `vitra` so mods keep working.
+- **New name:** Simuchem (formerly Vitra). Internal package and library names keep `vitra` so addons keep working.
+- **Addons:** libraries now live in `include/base/` (the built-in pack) and `include/<addon>/` (one folder per addon). Mods are now called addons.
 - **Gases are gases.** Headspaces, closures (watch glass, cork, rubber or glass stopper, septum, screw cap)
   with burst pressures, delivery tubes between vessels, gas cylinders, bubbling, fumes and smoke
   (`phases` module).
@@ -166,31 +167,37 @@ split into modules that are loaded from the `sim/` folder when Simuchem starts.
 
 ## Release layout
 
-    vitra(.exe)            the program (GraalVM native image)
-    *.dll / lib*.so        Java runtime libraries that native-image places beside the program (AWT)
-    sim/
-      core.dll             kernel: tables, equilibrium solver, module loader, Java bridge
-      chemistry.dll        components, species, minerals, reagents, indicators
-      thermal.dll          heats of reaction and solution, calorimetry, VLE
-      handling.dll         dosing, mixing, transfers, metered delivery, titration
-      kinetics.dll         gas exchange, sugar inversion, timed relaxation
-      redox.dll            metals, gases, 20 redox couples
-      solvents.dll         toluene and octanol phases, extraction
-      equipment.dll        glassware, pumps and lines, centrifuge, filtration
-      optics.dll           colour, absorbance spectra, polarimetry
-      chromatography.dll   HPLC
-      electrochem.dll      electrodes, galvanic cells
-      reference.dll        literature constants, solubility curves, rate data, citations
-      elements.dll         all 118 elements, their aqueous chemistry, radioactive decay
-      anything-else.dll    mods
+    Simuchem.bat / run.sh  launcher (or simuchem.exe for a GraalVM native release)
+    simuchem.jar
+    include/
+      base/                  the built-in module pack
+        core.dll             kernel: tables, equilibrium solver, module loader, Java bridge
+        chemistry.dll        components, species, minerals, reagents, indicators
+        thermal.dll          heats of reaction and solution, boiling and freezing, calorimetry
+        handling.dll         dosing, mixing, transfers, metered delivery, titration
+        kinetics.dll         gas exchange, nucleation, timed relaxation, dry vessels
+        redox.dll            metals, gases, redox couples and their rates
+        solvents.dll         toluene and octanol phases, extraction
+        equipment.dll        glassware, pumps and lines, centrifuge, filtration
+        optics.dll           colour, absorbance spectra, polarimetry
+        chromatography.dll   HPLC
+        electrochem.dll      electrodes, galvanic cells
+        reference.dll        literature constants, solubility curves, rate data, citations
+        elements.dll         all 118 elements, their aqueous chemistry, radioactive decay
+        phases.dll           gas headspace, bubbling, powders and suspensions
+        stockroom.dll        stock bottles, grades and forms
+        pyrolysis.dll        heating dry solids: dehydration, decomposition, sublimation
+      myaddon/               an addon: any libraries in one folder
+    addon-sdk/               vitra.h, the addon guide and an example addon
 
-Core loads every library in `sim/`. The eleven built-ins are hardcoded in core. They load first, in a
-fixed order, and all of them are required: a missing or failing built-in stops startup with an
-"installation damaged" message. Every other library is a mod. Mods load afterwards, alphabetically.
-Each mod is isolated: one that fails is rolled back and skipped, and one that tries to take a
-built-in's name is refused. **Help › Modules** lists what loaded and what each mod replaced.
-`vitra --safe` starts without mods. See `mods/README.md` to write one; `mods/example` adds sodium
-bromide.
+The built-in pack is `include/base/`. Its sixteen libraries are hardcoded in core, load first in a
+fixed order, and are all required: a missing or failing built-in stops startup with an
+"installation damaged" message. Every other folder in `include/` is an **addon**. Addons load
+afterwards, folder by folder in alphabetical order, and the libraries inside each folder
+alphabetically. Each library is isolated: one that fails is rolled back and skipped, and one that
+tries to take a built-in's name is refused. **Help › Modules** lists what loaded, from which pack,
+and what each addon replaced. `--safe` starts without addons. See `addons/README.md` to write one;
+`addons/example` adds sodium iodide. A pre-0.2 flat `sim/` folder is still read if `include/` is absent.
 
 ## Building
 
@@ -199,14 +206,14 @@ because core includes `jni.h`.
 
 | Task | Linux / macOS | Windows |
 |---|---|---|
-| Development build (`build/simuchem.jar` + `build/sim/`) | `./build.sh` | `build.bat` |
+| Development build (`build/simuchem.jar` + `build/include/base/`) | `./build.sh` | `build.bat` |
 | Run it | `./run.sh` | `run.bat` |
 | Native release in `dist/vitra/` (needs `GRAALVM_HOME`) | `./release.sh` | `release.bat` |
 | Collect Swing metadata, then release | `./release.sh --trace` | `release.bat --trace` |
 | Fallback app image with a bundled JVM | `./package-jpackage.sh` | — |
 
 Windows DLLs can also be cross-compiled on Linux with clang and lld-link, without Visual Studio:
-`native/build-windows-cross.sh` writes them to `build/sim-win/`. They depend only on `kernel32.dll`
+`native/build-windows-cross.sh` writes them to `build/include-win/base/`. They depend only on `kernel32.dll`
 and `ucrtbase.dll`, using the small runtime shim in `native/win/`.
 
 The C libraries alone can also be built with CMake: `cmake -S native -B build/cmake && cmake --build build/cmake --config Release`.
@@ -216,7 +223,7 @@ by itself. `packaging/graal/META-INF/native-image/vitra/` already declares the J
 uses to raise errors. For Swing, run `release --trace` once on each OS: the tracing agent records
 what Swing uses while you open each window, and later builds reuse it. Repeat it after UI changes.
 
-Options: `--safe` skips mods. `--sim DIR` (or `-Dvitra.sim=DIR`) uses another sim folder.
+Options: `--safe` skips addons. `--include DIR` (or `-Dvitra.sim=DIR`; `--sim` still works) uses another include folder.
 
 ## Data
 

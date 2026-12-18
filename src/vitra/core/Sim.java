@@ -18,7 +18,7 @@ public final class Sim {
   /** Loads sim/core, which loads every module in sim/. Returns null or a fatal message. */
   public static synchronized String boot(Path dir, boolean safeMode) {
     simDir = dir;
-    Path core = dir.resolve(libraryName("core"));
+    Path core = Files.exists(dir.resolve("base").resolve(libraryName("core"))) ? dir.resolve("base").resolve(libraryName("core")) : dir.resolve(libraryName("core"));
     if (!Files.exists(core)) return bootError = "The simulation core was not found at " + core + ". The installation is damaged; reinstall Simuchem.";
     try { System.load(core.toAbsolutePath().toString()); }
     catch (Throwable t) { return bootError = "The simulation core could not be loaded: " + t.getMessage(); }

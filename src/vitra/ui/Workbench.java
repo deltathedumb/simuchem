@@ -80,7 +80,7 @@ public final class Workbench extends JFrame {
     JPanel statusBar = new JPanel(new BorderLayout()); statusBar.setBackground(Theme.BG); statusBar.setBorder(Theme.pad(4, 12, 4, 12));
     statusBar.add(status, BorderLayout.CENTER);
     long mods = Sim.cat.modules.stream().filter(m -> !m.builtin() && m.loaded()).count();
-    JLabel modLabel = Theme.label(Sim.cat.modules.stream().filter(Catalog.Module::builtin).count() + " built-in modules" + (mods > 0 ? " · " + mods + " mod" + (mods > 1 ? "s" : "") : "") + "   ", Theme.SMALL, Theme.FAINT);
+    JLabel modLabel = Theme.label(Sim.cat.modules.stream().filter(Catalog.Module::builtin).count() + " built-in modules" + (mods > 0 ? " · " + mods + " addon module" + (mods > 1 ? "s" : "") : "") + "   ", Theme.SMALL, Theme.FAINT);
     modLabel.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); modLabel.addMouseListener(new MouseAdapter() { @Override public void mouseClicked(MouseEvent e) { modulesDialog(); } });
     statusBar.add(modLabel, BorderLayout.EAST);
     setLayout(new BorderLayout()); add(header, BorderLayout.NORTH); add(all, BorderLayout.CENTER); add(statusBar, BorderLayout.SOUTH);

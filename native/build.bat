@@ -1,10 +1,10 @@
 @echo off
-rem Builds sim\core.dll and every module into %1 (default ..\build\sim).
+rem Builds core.dll and every module into %1 (default ..\build\include\base).
 rem Run from an "x64 Native Tools" prompt (MSVC) or with MinGW gcc on PATH. JAVA_HOME must be a JDK.
 setlocal enabledelayedexpansion
 cd /d "%~dp0"
 set OUT=%~1
-if "%OUT%"=="" set OUT=..\build\sim
+if "%OUT%"=="" set OUT=..\build\include\base
 if not exist "%OUT%" mkdir "%OUT%"
 where cl >nul 2>nul
 if %errorlevel%==0 (

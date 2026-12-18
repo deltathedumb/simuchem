@@ -17,7 +17,7 @@
 #include <math.h>
 #include <stddef.h>
 
-#define VITRA_VERSION "0.2.0.0-indev5"
+#define VITRA_VERSION "0.2.0.0-indev6"
 #define VITRA_ABI 5
 
 #if defined(_WIN32)
@@ -73,6 +73,12 @@ typedef struct {
      stock): stored enthalpy κ·N²/V, released as the solution is diluted. N mmol, κ kJ/mol per M. */
   double hxN, hxK;
   double ice;               /* water frozen out of the solution (g); melts back before the liquid warms */
+  /* 0.2.0.0 stock forms. form[] and elForm[] hold the physical form of each solid and metal as it went in
+     (VITRA_FORM_*, 0: judged from the particle size); elA[] is each metal's surface per mmol (cm²/mmol,
+     0: the metal's default piece size), set by the form it was weighed in. */
+  double elA[NE_MAX];
+  double form[NP_MAX];
+  double elForm[NE_MAX];
 } Vessel;
 #define VSIZE ((int)(sizeof(Vessel) / sizeof(double)))
 enum { ORG_NONE, ORG_OCT, ORG_TOL };
@@ -114,6 +120,11 @@ typedef struct {
   double kAcid, eaAcid;   /* acid attack: flux = kAcid·[H⁺] (cm/s at 25 °C), activation energy kJ/mol */
   double size0;       /* particle diameter of the weighed powder, cm */
 } Mineral;
+/* 0.2.0.0: physical forms of a solid stock (Vessel.form, Vessel.elForm). Sheets (ribbon, foil) and turnings
+   take their area from thickness, wire and wool from diameter, everything else from grain diameter. */
+enum { VITRA_FORM_AUTO, VITRA_FORM_POWDER, VITRA_FORM_CRYSTALS, VITRA_FORM_GRANULES, VITRA_FORM_PELLETS, VITRA_FORM_FLAKES,
+       VITRA_FORM_LUMPS, VITRA_FORM_CUBES, VITRA_FORM_BEADS, VITRA_FORM_SHEET, VITRA_FORM_WIRE, VITRA_FORM_TURNINGS,
+       VITRA_FORM_SHOT, VITRA_FORM_MOSSY, VITRA_FORM_WOOL, VITRA_FORM_SPONGE, VITRA_FORM_CHIPS, VITRA_FORM_LIQUID, VITRA_FORM_COUNT };
 typedef struct {
   const char *id, *name, *formula, *group, *hue; Nu n; double mw, max; int powder;
   int metal, dye, phase; int hasSolutionH; double solutionH;

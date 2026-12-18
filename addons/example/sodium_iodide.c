@@ -1,13 +1,14 @@
-/* Example Vitra mod: adds sodium iodide to the stockroom (with a citation) and one operation.
- * Build: see mods/README.md. Drop the library into sim/ and restart Vitra. */
-#include "../../native/include/vitra.h"
+/* Example Simuchem addon: adds sodium iodide to the stockroom (with a citation) and one operation.
+ * Build: see README.md (compile with -I pointing at the folder that holds vitra.h).
+ * Put the library in include/example/ and restart Simuchem. */
+#include "vitra.h"
 
 static VitraHost *H;
 
 VITRA_EXPORT int vitra_module_info(VitraModuleInfo *i) {
   i->name = "example";              /* must not be a built-in name */
   i->version = "1.0";
-  i->description = "Example mod: sodium iodide";
+  i->description = "Example addon: sodium iodide";
   i->abi = VITRA_ABI;
   i->priority = 0;
   return 0;

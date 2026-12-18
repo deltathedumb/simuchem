@@ -236,11 +236,7 @@ static double layerOf(const Vessel *b) {
   if (b->fizz > 0) d = fmin(d, .005);
   return d;
 }
-static double metalArea(const Vessel *b, int e) {
-  const ElSolid *E = &H->els[e]; double rho = E->rho > 0 ? E->rho : 7, size = E->size > 0 ? E->size : .05;
-  double volume = b->el[e] * E->mw / 1000 / rho;
-  return (E->sheet ? 2 : 6) * volume / size;
-}
+static double metalArea(const Vessel *b, int e) { return b->el[e] * metalAreaIn(b, e); }
 static double cs(const Result *R, int basis) { if (basis < 0 || selfSp[basis] < 0) return 0; double c = R->c[selfSp[basis]]; return isnan(c) ? 0 : c; }
 static double tot(const Result *R, int basis, double v) { return basis < 0 ? 0 : R->aqTotals[basis] / v; }
 /* Electron-mmol per second for one pair in the state R. */
@@ -250,7 +246,7 @@ static double pairRate(const Vessel *b, const Result *R, const Pair *pr) {
   case K_METAL_H: {
     const ElSolid *E = &H->els[pr->metal];
     double kh = (E->kH > 0 ? E->kH : 1e-5) * arrh(E->eaH > 0 ? E->eaH : 40, t);
-    double km = H->diffusion(B_H, t) * (2 / fmax(E->size > 0 ? E->size : .05, 1e-4) + 1 / layerOf(b));
+    double km = H->diffusion(B_H, t) * (2 / fmax(metalSizeIn(b, pr->metal), 1e-4) + 1 / layerOf(b));
     /* Very reactive metals also reduce water itself (alkali and alkaline-earth metals). */
     double kw = E->kW > 0 ? E->kW * arrh(E->eaH > 0 ? E->eaH : 40, t) : 0;
     return metalArea(b, pr->metal) * (cH / (1 / kh + 1 / km) + kw);
@@ -259,8 +255,7 @@ static double pairRate(const Vessel *b, const Result *R, const Pair *pr) {
     int k = -1; double coef = 1;
     for (int i = 0; i < A->ox.len; i++) if (A->ox.k[i] != B_H && A->ox.k[i] < TERM_EL) { k = A->ox.k[i]; coef = A->ox.v[i]; break; }
     if (k < 0) return 0;
-    const ElSolid *E = &H->els[pr->metal];
-    double km = H->diffusion(k, t) * (2 / fmax(E->size > 0 ? E->size : .05, 1e-4) + 1 / layerOf(b));
+    double km = H->diffusion(k, t) * (2 / fmax(metalSizeIn(b, pr->metal), 1e-4) + 1 / layerOf(b));
     double f = !strcmp(A->id, "NO3") ? rl("redox.NO3+metal", 0, .1) : 1;
     return metalArea(b, pr->metal) * km * tot(R, k, v) * A->n / coef * f;
   }

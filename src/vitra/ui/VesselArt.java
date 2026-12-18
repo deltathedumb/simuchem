@@ -146,12 +146,7 @@ public final class VesselArt {
         }
       }
     }
-    double sediment = v.v() > 0 || v.read().mass() > 0 ? v.read().mass() * (1 - v.susp()) + v.elMass() : v.elMass();
-    if (sediment > 1e-5) {
-      double bed = 230 - Math.max(2, Math.min(40, Math.cbrt(sediment) * 1.15));
-      g.setColor(new Color((int) sh[4], (int) sh[5], (int) sh[6]));
-      Path2D sd = new Path2D.Double(); sd.moveTo(0, 238); sd.lineTo(0, bed); sd.quadTo(44, bed - 5, 88, bed); sd.quadTo(158, bed + 5, 228, bed); sd.lineTo(228, 238); sd.closePath(); g.fill(sd);
-    }
+    Solids.paint(g, v, P.r(4), new Color((int) sh[4], (int) sh[5], (int) sh[6]));
     if (v.rpm() > 0) {
       double a = phase * 18; g.setColor(Color.WHITE);
       AffineTransform keep = g.getTransform(); g.translate(110, 222); g.scale(Math.cos(a), 1);

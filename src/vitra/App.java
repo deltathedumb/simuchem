@@ -15,10 +15,11 @@ public final class App {
     boolean safe = false; Path sim = null;
     for (int i = 0; i < args.length; i++) {
       if (args[i].equals("--safe")) safe = true;
-      else if (args[i].equals("--sim") && i + 1 < args.length) sim = Path.of(args[++i]);
+      else if ((args[i].equals("--include") || args[i].equals("--sim")) && i + 1 < args.length) sim = Path.of(args[++i]);
     }
     if (sim == null && System.getProperty("vitra.sim") != null) sim = Path.of(System.getProperty("vitra.sim"));
-    if (sim == null) sim = programDir().resolve("sim");
+    /* 0.2.0.0: include/base/ (built-in pack) and include/<addon>/; an older sim/ folder still works */
+    if (sim == null) sim = Files.isDirectory(programDir().resolve("include")) || !Files.isDirectory(programDir().resolve("sim")) ? programDir().resolve("include") : programDir().resolve("sim");
     System.setProperty("awt.useSystemAAFontSettings", "lcd"); System.setProperty("swing.aatext", "true");
     final Path simDir = sim; final boolean safeMode = safe;
     SwingUtilities.invokeLater(() -> start(simDir, safeMode));
@@ -57,7 +58,7 @@ public final class App {
       System.exit(1);
     }
     for (var m : Sim.cat.modules) if (!m.builtin() && !m.loaded() && !m.status().startsWith("skipped") && !m.kind().equals("library"))
-      System.err.println("Mod " + m.name() + " was not loaded: " + m.status());
+      System.err.println("Addon " + m.name() + (m.pack().isEmpty() ? "" : " (" + m.pack() + ")") + " was not loaded: " + m.status());
     Path data = dataDir(), saved = data.resolve("session.json");
     Lab lab = null; String restoreError = null;
     try { if (Files.exists(saved)) lab = Lab.fromJson(Files.readString(saved)); }
@@ -67,8 +68,8 @@ public final class App {
     Workbench w = new Workbench(session, data);
     w.setVisible(true);
     if (restoreError != null) w.toast(restoreError, true);
-    long failed = Sim.cat.modules.stream().filter(m -> !m.builtin() && m.kind().equals("mod") && !m.loaded() && !m.status().startsWith("skipped")).count();
-    if (failed > 0) w.toast(failed + " mod" + (failed > 1 ? "s" : "") + " could not be loaded. See Help › Modules.", true);
-    else if (safe) w.toast("Safe mode: mods are disabled.", false);
+    long failed = Sim.cat.modules.stream().filter(m -> !m.builtin() && m.kind().equals("addon") && !m.loaded() && !m.status().startsWith("skipped")).count();
+    if (failed > 0) w.toast(failed + " addon" + (failed > 1 ? "s" : "") + " could not be loaded. See Help › Modules.", true);
+    else if (safe) w.toast("Safe mode: addons are disabled.", false);
   }
 }

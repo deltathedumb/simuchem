@@ -63,8 +63,14 @@ static void curve(const char *rid, const char *label, double mw, int ions, const
   for (int i = 0; i < nu.len; i++) if (nu.k[i] < TERM_EL) h -= H->basis[nu.k[i]].z * nu.v[i];
   if (fabs(h) > 1e-9) { if (nu.len >= MAXNU) return; nu.k[nu.len] = B_Hh; nu.v[nu.len] = h; nu.len++; }
   char id[64]; snprintf(id, sizeof id, "sol:%s", rid);
-  Mineral *M = H->addMineral(id, label, nu, 0, mw, NULL, 0, 0);
+  /* 0.2.0.0: crystal colours of the coloured salts (the form a bottle holds) */
+  static const char *COL[][2] = {{"CuSO4", "#3b8fe0"}, {"CuNit", "#3f86d8"}, {"CuCl2", "#3fb0a0"}, {"NiSO4", "#3fae8a"}, {"NiCl2", "#4caf6a"},
+    {"CoCl2", "#d0506f"}, {"CoNit", "#c43c5c"}, {"FeSO4", "#a8d8a0"}, {"FeCl3", "#c8902a"}, {"FeNit", "#d8c8e4"}, {"CrNit", "#5a3a7a"},
+    {"K2CrO4", "#f0d030"}, {"K2Cr2O7", "#e0602a"}, {"KMnO4", "#4a1050"}, {"MnSO4", "#f2d6d6"}, {"FeCl2", "#9fc8a0"}};
+  const char *color = NULL; for (size_t i = 0; i < sizeof COL / sizeof *COL; i++) if (!strcmp(COL[i][0], rid)) color = COL[i][1];
+  Mineral *M = H->addMineral(id, label, nu, 0, mw, color, 0, 0);
   M->hasPoints = 1; memcpy(M->points, p, sizeof p); M->ions = ions; M->rho = rho; M->size0 = .03;
+  if (h < -1e-9) M->oh = -h;   /* a hydroxide: its ion product is written with H⁺, so it carries pKw */
   if (shift) { M->shift = H->speciesIndex(shift); M->shiftN = shiftN; }
   R->phase = (int)(M - H->mins);
   C("mineral", id, "wiki-sol", "Solubility 0–100 °C, g per 100 mL water (%s)", label);
@@ -240,7 +246,11 @@ static void data(void) {
     {"KIO3", "KIO₃", 214.0, 2, NULL, 1, {4.6, 6.27, 8.08, 10.3, 12.6, 14, 18.3, X, 24.8, X, 32.3}, 3.89},
     {"Na2S2O3", "Na₂S₂O₃", 158.11, 3, NULL, 1, {71.5, X, 73, X, 77.6, X, X, X, 90.8, X, 97.2}, 1.67},
     {"NaBr", "NaBr", 102.894, 2, NULL, 1, {80.2, 85.2, 90.8, 98.4, 107, X, 118, X, 120, 121, 121}, 3.21},
-    {"Fru", "C₆H₁₂O₆ (fructose)", 180.16, 1, NULL, 1, {X, X, 375.0, X, 538.0, X, X, X, X, X, X}, 1.69}};
+    {"Fru", "C₆H₁₂O₆ (fructose)", 180.16, 1, NULL, 1, {X, X, 375.0, X, 538.0, X, X, X, X, X, X}, 1.69},
+    /* 0.2.0.0: the hydroxides as solids (pellets that take time to dissolve; residue when dried) */
+    {"NaOH", "NaOH", 40.00, 2, NULL, 1, {42, 51.5, 109, 119, 129, 145, 174, X, 313, X, 347}, 2.13},
+    {"KOH", "KOH", 56.11, 2, NULL, 1, {97, 103, 112, 126, 134, 140, 154, X, 160, X, 178}, 2.12},
+    {"LiOH", "LiOH", 23.95, 2, NULL, 1, {12.7, 12.7, 12.8, 12.9, 13.0, X, 13.8, X, 15.3, X, 17.5}, 1.46}};
   for (size_t i = 0; i < sizeof CV / sizeof *CV; i++) curve(CV[i].rid, CV[i].label, CV[i].mw, CV[i].ions, CV[i].shift, CV[i].shiftN, CV[i].p, CV[i].rho);
 
   /* ---------- crystal densities (g/cm³) ---------- */

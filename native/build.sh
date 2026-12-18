@@ -1,9 +1,9 @@
 #!/bin/sh
-# Builds sim/core and every module in native/modules into $1 (default: ../build/sim).
+# Builds sim/core and every module in native/modules into $1 (default: ../build/include/base).
 # Linux and macOS. Windows: native/build.bat. JAVA_HOME must point to a JDK (for jni.h).
 set -e
 cd "$(dirname "$0")"
-OUT=${1:-../build/sim}
+OUT=${1:-../build/include/base}
 mkdir -p "$OUT"
 case "$(uname)" in Darwin) EXT=dylib; SHARED="-dynamiclib -undefined dynamic_lookup"; JINC="$JAVA_HOME/include/darwin";;
                    *) EXT=so; SHARED="-shared"; JINC="$JAVA_HOME/include/linux";; esac

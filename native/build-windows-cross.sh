@@ -2,10 +2,10 @@
 # Cross-compiles the Windows x64 sim DLLs on Linux with clang + lld-link, without Visual Studio or MinGW.
 # The DLLs import only kernel32.dll and ucrtbase.dll (included with Windows 10 and later).
 # win/ holds the small C runtime headers, setjmp/longjmp and stack probe this needs.
-# Usage: native/build-windows-cross.sh [OUT]   (default ../build/sim-win)
+# Usage: native/build-windows-cross.sh [OUT]   (default ../build/include-win/base)
 set -e
 cd "$(dirname "$0")"
-OUT=${1:-../build/sim-win}
+OUT=${1:-../build/include-win/base}
 JAVA_HOME=${JAVA_HOME:-$(dirname "$(dirname "$(readlink -f "$(command -v javac)")")")}
 TMP=$(mktemp -d)
 mkdir -p "$OUT"

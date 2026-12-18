@@ -35,6 +35,10 @@ public final class Ops {
   public static void weigh(Lab l, Vessel b, String id, double mg) { int r = reagent(id); portions(b, mg, x -> Sim.op("weigh", l, v(b), r, x)); }
   /** A hydrate or a reagent of less than 100 % assay: the crystal water and moisture go into the sample too. */
   public static void weigh(Lab l, Vessel b, String id, double mg, double waters, double assay) { int r = reagent(id); portions(b, mg, x -> Sim.op("weigh", l, v(b), r, x, waters, assay)); }
+  /** 0.2.0.0: weighs a solid in a given physical form: size is the particle diameter, sheet thickness or wire diameter (cm,
+   *  0: the stock's default), form a code from {@link Catalog#FORMS}. */
+  public static void weigh(Lab l, Vessel b, String id, double mg, double waters, double assay, double size, int form) {
+    int r = reagent(id); portions(b, mg, x -> Sim.op("weigh", l, v(b), r, x, waters, assay > 0 ? assay : 1, size, form)); }
   /** A concentrated stock: dilH (kJ/mol, negative) is released as it mixes. */
   public static void dose(Lab l, Vessel b, String id, double vol, double M, double t, double dilH) { int r = reagent(id); portions(b, vol, x -> Sim.op("dose", l, v(b), r, x, M, t, dilH)); }
   public static void transfer(Lab l, Vessel b, Vessel d, double vol, int mode, double retention) { Sim.op("transfer", l, v(b, d), vol, mode, retention); }
@@ -105,7 +109,11 @@ public final class Ops {
   public record SolidMethod(String id, String name, boolean weighed, double readabilityMg, double scatter, double mgPerSec, String note) {}
   public static final java.util.List<SolidMethod> SOLID_METHODS = java.util.List.of(
     new SolidMethod("balance", "Analytical balance", true, .1, 0, 500, "0.1 mg readability; weighed in a boat, then tipped in"),
+    new SolidMethod("precision", "Precision balance (1 mg)", true, 1, 0, 1500, "1 mg readability; weighed in a boat, settles quickly"),
     new SolidMethod("toploader", "Top-loading balance", true, 10, 0, 2000, "0.01 g readability; quick, for larger amounts"),
+    new SolidMethod("tared", "Top-loader, straight into the vessel", true, 10, 0, 8000, "the vessel sits tared on a 0.01 g balance and the solid is scooped or poured in until it reads right"),
+    new SolidMethod("bench", "Bench scale (1 g), poured", true, 1000, 0, 50000, "1 g readability; poured from the jar onto a tared scale"),
+    new SolidMethod("platform", "Platform scale (10 g), from the sack", true, 10000, 0, 300000, "10 g readability; kilograms at a time"),
     new SolidMethod("spatula", "Spatula (unweighed)", false, 0, .30, 300, "a spatula tip at a time: the amount is a guess, ±30 %"),
     new SolidMethod("scoop", "Scoop (unweighed)", false, 0, .20, 2000, "heaped scoops: ±20 %"),
     new SolidMethod("pour", "Pour from the bottle (unweighed)", false, 0, .25, 20000, "fast and rough: ±25 %"));
@@ -129,12 +137,12 @@ public final class Ops {
   /** An addition from a stock bottle that flows in as the clock runs. powder: mass in mg; else volume in mL. */
   public static final class Addition implements Lab.Job {
     final char to; final String stock, what; final double total, M, T, rate; final boolean powder; double done;
-    double waters, assay = 1, dilH;   /* bottle details: hydrate water and assay for solids, heat of dilution for concentrates */
+    double waters, assay = 1, dilH, size; int form;   /* bottle details: hydrate water, assay and form for solids, heat of dilution for concentrates */
     boolean spill; double spilled;      /* 0.2.0.0: keep pouring once the vessel is full; the excess runs over the rim */
     public Addition overflowing() { spill = true; return this; }
     public Addition(char to, String stock, double total, double M, double T, double rate, boolean powder, String what) {
       this.to = to; this.stock = stock; this.total = total; this.M = M; this.T = T; this.rate = rate; this.powder = powder; this.what = what; }
-    public Addition bottle(Catalog.Bottle b) { if (b != null) { waters = b.waters(); assay = b.assay() > 0 ? b.assay() : 1; dilH = b.dilH(); } return this; }
+    public Addition bottle(Catalog.Bottle b) { if (b != null) { waters = b.waters(); assay = b.assay() > 0 && !b.neat() ? b.assay() : 1; dilH = b.dilH(); size = b.size(); form = b.form(); } return this; }
     public char vessel() { return to; }
     public String label() { return "Adding " + what; }
     public double fraction() { return total > 0 ? done / total : 1; }
@@ -144,7 +152,7 @@ public final class Ops {
       Vessel b = l.vessel(to); double part = Math.min(total - done, rate * sec);
       if (spill && !powder && part > b.space()) { double over = part - Math.max(0, b.space()); spilled += over; done += over; part -= over; }
       if (part > 1e-12) {
-        if (powder) { if (waters > 0 || assay < 1) weigh(l, b, stock, part, waters, assay); else weigh(l, b, stock, part); }
+        if (powder) { if (size > 0 || form > 0) weigh(l, b, stock, part, waters, assay, size, form); else if (waters > 0 || assay < 1) weigh(l, b, stock, part, waters, assay); else weigh(l, b, stock, part); }
         else if (dilH < 0) dose(l, b, stock, part, M, T, dilH); else dose(l, b, stock, part, M, T);
         done += part; }
       return done >= total - 1e-12;

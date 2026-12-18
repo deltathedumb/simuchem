@@ -44,7 +44,7 @@ typedef struct {
   Electrode electrodes[16]; int NEL;
   Source sources[256]; int NSRC;
   Cite cites[4096]; int NCITE;
-  struct { const char *table, *line; } info[1024]; int NINFO;
+  struct { const char *table, *line; } info[4096]; int NINFO;
   TagGroup tgroups[NTG_MAX]; int NTG; Tag tags[NT_MAX]; int NTAG;
   RateLaw rates[96]; int NRATE;
 } Tables;
@@ -63,7 +63,7 @@ static OpEntry opsSnap[MAX_OPS]; static int nopsSnap;
 static ServEntry servsSnap[MAX_SERV]; static int nservsSnap;
 static HookEntry hooksSnap[MAX_HOOKS]; static int nhooksSnap;
 
-typedef struct { char name[32], version[24], file[512], kind[8], status[160], description[200]; } ModRec;
+typedef struct { char name[32], version[24], file[512], kind[12], status[160], description[200], pack[64]; } ModRec;
 static ModRec modrec[64]; static int nmod;
 static char report[16384];
 static char curModule[32] = "core";
@@ -339,7 +339,7 @@ static void solve(const double *n, double v, double t, int ideal, const ExtraRow
       double tt = fmin(100, fmax(0, t)); int i = (int)fmin(9, floor(tt / 10)); double u = tt / 10 - i;
       double sol = (M->points[i] * (1 - u) + M->points[i + 1] * u) * 10 / M->mw;
       int mm = M->ions ? M->ions : r->np;
-      K = mm * (log10(sol) + (ideal || mm == 1 ? 0 : logGamma(sol, t)));
+      K = mm * (log10(sol) + (ideal || mm == 1 ? 0 : logGamma(sol, t))) + M->oh * pk;   /* oh: hydroxides (IAP written with H⁺) */
       if (M->shift >= 0) K -= (M->shiftN ? M->shiftN : 1) * speciesK(M->shift, t);
     }
     r->K = r->b = K; r->kind = 1; r->ref = m; r->nu = &M->nu; r->nuScale = 1; r->amount = 0; r->z = 0; r->lambda = 0;
@@ -545,12 +545,13 @@ static int addTag(const char *id, const char *label, int group) {
   return T.NTAG++;
 }
 static void addInfo(const char *table, const char *line) {
-  if (T.NINFO >= 1024) vfail("Too many reference rows.");
+  if (T.NINFO >= 4096) vfail("Too many reference rows.");
   T.info[T.NINFO].table = dup(table); T.info[T.NINFO].line = dup(line); T.NINFO++;
 }
 static void clean(Vessel *b) {
   double *arr[] = {b->n, b->dye, b->cake, b->el}; int len[] = {T.NB, T.ND, T.NP, T.NE};
-  for (int m = 0; m < T.NP; m++) if (!(b->cake[m] > 1e-13)) { b->cake[m] = 0; b->size[m] = 0; }
+  for (int m = 0; m < T.NP; m++) if (!(b->cake[m] > 1e-13)) { b->cake[m] = 0; b->size[m] = 0; b->form[m] = 0; }
+  for (int e = 0; e < T.NE; e++) if (!(b->el[e] > 0)) { b->elA[e] = 0; b->elForm[e] = 0; }
   int solid[NP_MAX], nsolid = 0;
   for (int m = 0; m < T.NP; m++) if (b->cake[m] > 0) solid[nsolid++] = m;
   /* The solids present can never hold more of a component than the vessel contains. If a process
@@ -568,7 +569,8 @@ static void clean(Vessel *b) {
     }
     if (!trimmed) break;
   }
-  for (int m = 0; m < T.NP; m++) if (!(b->cake[m] > 1e-13)) { b->cake[m] = 0; b->size[m] = 0; }
+  for (int m = 0; m < T.NP; m++) if (!(b->cake[m] > 1e-13)) { b->cake[m] = 0; b->size[m] = 0; b->form[m] = 0; }
+  for (int e = 0; e < T.NE; e++) if (!(b->el[e] > 0)) { b->elA[e] = 0; b->elForm[e] = 0; }
   for (int a = 0; a < 4; a++) for (int k = 0; k < len[a]; k++) {
     if (!(arr[a][k] >= -1e-7)) vfail("Material balance failed.");
     /* Trace components (radioelements, superheavy atoms) are kept down to a fraction of one atom. */
@@ -681,11 +683,11 @@ static void rollback(void) {
   memcpy(servs, servsSnap, sizeof servs); nservs = nservsSnap;
   memcpy(hooks, hooksSnap, sizeof hooks); nhooks = nhooksSnap;
 }
-/* Returns 0 on success. Built-ins that fail abort the boot; mods are rolled back and skipped. */
-static int loadModule(const char *path, const char *expect, int builtin) {
+/* Returns 0 on success. Built-ins that fail abort the boot; addons are rolled back and skipped. */
+static int loadModule(const char *path, const char *expect, int builtin, const char *pack) {
   ModRec *rec = &modrec[nmod++];
-  memset(rec, 0, sizeof *rec);
-  snprintf(rec->file, sizeof rec->file, "%s", path); snprintf(rec->kind, sizeof rec->kind, "%s", builtin ? "builtin" : "mod");
+  memset(rec, 0, sizeof *rec); snprintf(rec->pack, sizeof rec->pack, "%s", pack);
+  snprintf(rec->file, sizeof rec->file, "%s", path); snprintf(rec->kind, sizeof rec->kind, "%s", builtin ? "builtin" : "addon");
   snprintf(rec->name, sizeof rec->name, "%s", expect);
   void *lib = libOpen(path);
   if (!lib) { snprintf(rec->status, sizeof rec->status, builtin ? "missing" : "not a loadable library"); return 1; }
@@ -726,54 +728,98 @@ static int loadModule(const char *path, const char *expect, int builtin) {
   return 0;
 }
 static int cmpStr(const void *a, const void *b) { return strcmp(*(char *const *)a, *(char *const *)b); }
-static int booted; static char bootError[1024];
-/* Load every library in simDir. safeMode skips mods. Returns NULL or a fatal error. */
-const char *vitra_boot(const char *simDir, int safeMode) {
-  if (booted) return bootError[0] ? bootError : NULL;
-  booted = 1; initHost();
-  addOp("solve", opSolve); addOp("clean", opClean); addOp("scale", opScale);
+/* Libraries in one folder. */
+static void listLibs(const char *dirPath, char **names, int max, int *nn) {
   char path[1024];
-  for (int i = 0; i < NBUILTIN; i++) {
-    snprintf(path, sizeof path, "%s/%s%s", simDir, BUILTINS[i], LIBEXT);
-    if (loadModule(path, BUILTINS[i], 1)) {
-      snprintf(bootError, sizeof bootError, "Built-in module %s could not be loaded (%s). The installation is damaged; reinstall Vitra.", BUILTINS[i], modrec[nmod - 1].status);
-      return bootError;
-    }
-  }
-  /* Mods: every other library in sim/, alphabetical. */
-  char *names[256]; int nn = 0;
 #if defined(_WIN32)
-  WIN32_FIND_DATAW fd; WCHAR wpath[1024]; snprintf(path, sizeof path, "%s/*%s", simDir, LIBEXT);
+  WIN32_FIND_DATAW fd; WCHAR wpath[1024]; snprintf(path, sizeof path, "%s/*%s", dirPath, LIBEXT);
   HANDLE h = MultiByteToWideChar(CP_UTF8, 0, path, -1, wpath, 1024) ? FindFirstFileW(wpath, &fd) : INVALID_HANDLE_VALUE;
   if (h != INVALID_HANDLE_VALUE) { do { char u[1024];
       size_t l, el = strlen(LIBEXT);
       /* The pattern also matches 8.3 short names, so check the real suffix. File names are case-insensitive. */
-      if (nn < 256 && WideCharToMultiByte(CP_UTF8, 0, fd.cFileName, -1, u, sizeof u, NULL, NULL) && (l = strlen(u)) > el) {
+      if (*nn < max && WideCharToMultiByte(CP_UTF8, 0, fd.cFileName, -1, u, sizeof u, NULL, NULL) && (l = strlen(u)) > el) {
         int ok = 1; for (size_t k = 0; k < el; k++) { char c = u[l - el + k]; if (c >= 'A' && c <= 'Z') c += 32; if (c != LIBEXT[k]) ok = 0; }
-        if (ok) names[nn++] = dup(u);
+        if (ok) names[(*nn)++] = dup(u);
       }
     } while (FindNextFileW(h, &fd)); FindClose(h); }
 #else
-  DIR *dir = opendir(simDir);
+  (void)path;
+  DIR *dir = opendir(dirPath);
   if (dir) { struct dirent *e; size_t el = strlen(LIBEXT);
-    while ((e = readdir(dir))) { size_t l = strlen(e->d_name); if (l > el && !strcmp(e->d_name + l - el, LIBEXT) && nn < 256) names[nn++] = dup(e->d_name); }
+    while ((e = readdir(dir))) { size_t l = strlen(e->d_name); if (l > el && !strcmp(e->d_name + l - el, LIBEXT) && *nn < max) names[(*nn)++] = dup(e->d_name); }
     closedir(dir); }
 #endif
-  qsort(names, nn, sizeof *names, cmpStr);
-  for (int i = 0; i < nn; i++) {
-    char base[256]; snprintf(base, sizeof base, "%s", names[i]); base[strlen(base) - strlen(LIBEXT)] = 0;
+}
+static int isDir(const char *p) {
 #if defined(_WIN32)
-    for (char *c = base; *c; c++) if (*c >= 'A' && *c <= 'Z') *c += 32;
+  WCHAR w[1024]; if (!MultiByteToWideChar(CP_UTF8, 0, p, -1, w, 1024)) return 0;
+  DWORD a = GetFileAttributesW(w); return a != INVALID_FILE_ATTRIBUTES && (a & FILE_ATTRIBUTE_DIRECTORY);
+#else
+  DIR *d = opendir(p); if (!d) return 0; closedir(d); return 1;
 #endif
-    int isBuiltin = !strcmp(base, "core");
-    for (int j = 0; j < NBUILTIN; j++) if (!strcmp(base, BUILTINS[j])) isBuiltin = 1;
-    if (isBuiltin) continue;
-    if (safeMode) { ModRec *r = &modrec[nmod++]; memset(r, 0, sizeof *r); snprintf(r->name, 32, "%s", base); snprintf(r->kind, 8, "mod");
-      snprintf(r->file, sizeof r->file, "%s/%s", simDir, names[i]); snprintf(r->status, sizeof r->status, "skipped (safe mode)"); continue; }
-    snprintf(path, sizeof path, "%s/%s", simDir, names[i]);
-    loadModule(path, base, 0);
+}
+/* Sub-folders of a folder (addon packs). Returns 0. */
+static int listDirs(const char *dirPath, char **names, int max, int *nn) {
+  char path[1024];
+#if defined(_WIN32)
+  WIN32_FIND_DATAW fd; WCHAR wpath[1024]; snprintf(path, sizeof path, "%s/*", dirPath);
+  HANDLE h = MultiByteToWideChar(CP_UTF8, 0, path, -1, wpath, 1024) ? FindFirstFileW(wpath, &fd) : INVALID_HANDLE_VALUE;
+  if (h != INVALID_HANDLE_VALUE) { do { char u[512];
+      if ((fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) && *nn < max && WideCharToMultiByte(CP_UTF8, 0, fd.cFileName, -1, u, sizeof u, NULL, NULL) && u[0] != '.') names[(*nn)++] = dup(u);
+    } while (FindNextFileW(h, &fd)); FindClose(h); }
+#else
+  DIR *dir = opendir(dirPath);
+  if (dir) { struct dirent *e;
+    while ((e = readdir(dir))) { if (e->d_name[0] == '.' || *nn >= max) continue; snprintf(path, sizeof path, "%s/%s", dirPath, e->d_name); if (isDir(path)) names[(*nn)++] = dup(e->d_name); }
+    closedir(dir); }
+#endif
+  return 0;
+}
+static int booted; static char bootError[1024];
+/* Load the built-in pack and every addon from the include folder. safeMode skips addons. Returns NULL or a fatal error. */
+const char *vitra_boot(const char *simDir, int safeMode) {
+  if (booted) return bootError[0] ? bootError : NULL;
+  booted = 1; initHost();
+  addOp("solve", opSolve); addOp("clean", opClean); addOp("scale", opScale);
+  /* 0.2.0.0 layout: include/base/ holds the built-in pack; every other folder in include/ is an addon,
+     loaded folder by folder (alphabetical), its libraries alphabetical. Without base/ the old flat layout
+     (every library directly in the folder) is read. */
+  char path[1024], baseDir[1024]; int packs = 0;
+  snprintf(baseDir, sizeof baseDir, "%s/base", simDir);
+  packs = isDir(baseDir);
+  const char *bdir = packs ? baseDir : simDir;
+  for (int i = 0; i < NBUILTIN; i++) {
+    snprintf(path, sizeof path, "%s/%s%s", bdir, BUILTINS[i], LIBEXT);
+    if (loadModule(path, BUILTINS[i], 1, "base")) {
+      snprintf(bootError, sizeof bootError, "Built-in module %s could not be loaded (%s). The installation is damaged; reinstall Simuchem.", BUILTINS[i], modrec[nmod - 1].status);
+      return bootError;
+    }
   }
-  for (int i = 0; i < nn; i++) free(names[i]);
+  /* addons */
+  char *dirs[128]; int nd = 0;
+  if (packs) listDirs(simDir, dirs, 128, &nd); else { dirs[0] = dup("."); nd = 1; }
+  qsort(dirs, nd, sizeof *dirs, cmpStr);
+  for (int d = 0; d < nd; d++) {
+    char dirPath[1024]; snprintf(dirPath, sizeof dirPath, "%s/%s", simDir, dirs[d]);
+    const char *pack = packs ? dirs[d] : "";
+    char *names[256]; int nn = 0; listLibs(dirPath, names, 256, &nn);
+    qsort(names, nn, sizeof *names, cmpStr);
+    for (int i = 0; i < nn; i++) {
+      char base[256]; snprintf(base, sizeof base, "%s", names[i]); base[strlen(base) - strlen(LIBEXT)] = 0;
+#if defined(_WIN32)
+      for (char *c = base; *c; c++) if (*c >= 'A' && *c <= 'Z') *c += 32;
+#endif
+      int isBuiltin = !strcmp(base, "core");
+      for (int j = 0; j < NBUILTIN; j++) if (!strcmp(base, BUILTINS[j])) isBuiltin = 1;
+      if (isBuiltin && (!packs || !strcmp(dirs[d], "base"))) continue;
+      if (safeMode) { ModRec *r = &modrec[nmod++]; memset(r, 0, sizeof *r); snprintf(r->name, 32, "%s", base); snprintf(r->kind, sizeof r->kind, "addon"); snprintf(r->pack, sizeof r->pack, "%s", pack);
+        snprintf(r->file, sizeof r->file, "%s/%s", dirPath, names[i]); snprintf(r->status, sizeof r->status, "skipped (safe mode)"); continue; }
+      snprintf(path, sizeof path, "%s/%s", dirPath, names[i]);
+      loadModule(path, base, 0, packs && !strcmp(dirs[d], "base") ? "base" : pack);
+    }
+    for (int i = 0; i < nn; i++) free(names[i]);
+  }
+  for (int d = 0; d < nd; d++) free(dirs[d]);
   B_H = basisIndex("H");
   if (B_H < 0) { snprintf(bootError, sizeof bootError, "No hydrogen component was registered. The installation is damaged."); return bootError; }
   /* Every powder lands as a solid and dissolves over time. A powder with no solid phase of its own
@@ -827,18 +873,18 @@ static void nu(const Nu *n) { for (int i = 0; i < n->len; i++) out("%s%d:%s", i 
 const char *vitra_catalog(void) {
   free(cat); ccap = 1 << 18; cat = malloc(ccap); clen = 0; cat[0] = 0;
   out("VERSION\t%s\t%d\n", VITRA_VERSION, VITRA_ABI);
-  out("VESSEL\t%d\ttype=%d\tcap=%d\tv=%d\tt=%d\tsusp=%d\trpm=%d\ttarget=%d\tair=%d\tgas=%d\tq=%d\tfizz=%d\torgKind=%d\torgV=%d\torgWater=%d\torgN=%d\tn=%d\tdye=%d\tcake=%d\tel=%d\tgasOut=%d\tkin=%d\tstep=%d\tnuc=%d\tsize=%d\ttag=%d\ttagInt=%d\thead=%d\tclosure=%d\tpHead=%d\tbubble=%d\tsteam=%d\tsmoke=%d\tboiling=%d\theater=%d\tfume=%d\tvent=%d\tvented=%d\thxN=%d\thxK=%d\tice=%d\n",
+  out("VESSEL\t%d\ttype=%d\tcap=%d\tv=%d\tt=%d\tsusp=%d\trpm=%d\ttarget=%d\tair=%d\tgas=%d\tq=%d\tfizz=%d\torgKind=%d\torgV=%d\torgWater=%d\torgN=%d\tn=%d\tdye=%d\tcake=%d\tel=%d\tgasOut=%d\tkin=%d\tstep=%d\tnuc=%d\tsize=%d\ttag=%d\ttagInt=%d\thead=%d\tclosure=%d\tpHead=%d\tbubble=%d\tsteam=%d\tsmoke=%d\tboiling=%d\theater=%d\tfume=%d\tvent=%d\tvented=%d\thxN=%d\thxK=%d\tice=%d\telA=%d\tform=%d\telForm=%d\n",
       VSIZE, OFF(Vessel, type), OFF(Vessel, cap), OFF(Vessel, v), OFF(Vessel, t), OFF(Vessel, susp), OFF(Vessel, rpm), OFF(Vessel, target), OFF(Vessel, air),
       OFF(Vessel, gas), OFF(Vessel, q), OFF(Vessel, fizz), OFF(Vessel, orgKind), OFF(Vessel, orgV), OFF(Vessel, orgWater), OFF(Vessel, orgN), OFF(Vessel, n),
       OFF(Vessel, dye), OFF(Vessel, cake), OFF(Vessel, el), OFF(Vessel, gasOut), OFF(Vessel, kin), OFF(Vessel, step), OFF(Vessel, nuc), OFF(Vessel, size), OFF(Vessel, tag), OFF(Vessel, tagInt),
-      OFF(Vessel, head), OFF(Vessel, closure), OFF(Vessel, pHead), OFF(Vessel, bubble), OFF(Vessel, steam), OFF(Vessel, smoke), OFF(Vessel, boiling), OFF(Vessel, heater), OFF(Vessel, fume), OFF(Vessel, vent), OFF(Vessel, vented), OFF(Vessel, hxN), OFF(Vessel, hxK), OFF(Vessel, ice));
+      OFF(Vessel, head), OFF(Vessel, closure), OFF(Vessel, pHead), OFF(Vessel, bubble), OFF(Vessel, steam), OFF(Vessel, smoke), OFF(Vessel, boiling), OFF(Vessel, heater), OFF(Vessel, fume), OFF(Vessel, vent), OFF(Vessel, vented), OFF(Vessel, hxN), OFF(Vessel, hxK), OFF(Vessel, ice), OFF(Vessel, elA), OFF(Vessel, form), OFF(Vessel, elForm));
   out("PUMP\t%d\tfrom=%d\tto=%d\td=%d\tlength=%d\trate=%d\tpress=%d\tmode=%d\ttarget=%d\tlimit=%d\ttotal=%d\ton=%d\tnplugs=%d\tplugs=%d\tplug=%d\tplugV=%d\tplugT=%d\tplugN=%d\tplugDye=%d\tplugMax=%d\n",
       PSIZE, OFF(Pump, from), OFF(Pump, to), OFF(Pump, d), OFF(Pump, length), OFF(Pump, rate), OFF(Pump, press), OFF(Pump, mode), OFF(Pump, target), OFF(Pump, limit),
       OFF(Pump, total), OFF(Pump, on), OFF(Pump, nplugs), OFF(Pump, plugs), (int)(sizeof(Plug) / sizeof(double)), OFF(Plug, v), OFF(Plug, t), OFF(Plug, n), OFF(Plug, dye), PLUG_MAX);
   out("RESULT\t%d\tp=%d\tpk=%d\tlg=%d\tI=%d\tq=%d\tmass=%d\titerations=%d\tresidual=%d\terr=%d\tosm=%d\tec=%d\textra=%d\tc=%d\ta=%d\ts=%d\tsi=%d\tksp=%d\taqTotals=%d\n",
       RSIZE, OFF(Result, p), OFF(Result, pk), OFF(Result, lg), OFF(Result, I), OFF(Result, q), OFF(Result, mass), OFF(Result, iterations), OFF(Result, residual),
       OFF(Result, err), OFF(Result, osm), OFF(Result, ec), OFF(Result, extra), OFF(Result, c), OFF(Result, a), OFF(Result, s), OFF(Result, si), OFF(Result, ksp), OFF(Result, aqTotals));
-  for (int i = 0; i < nmod; i++) out("MODULE\t%s\t%s\t%s\t%s\t%s\t%s\n", modrec[i].name, modrec[i].version, modrec[i].kind, modrec[i].status, modrec[i].file, modrec[i].description);
+  for (int i = 0; i < nmod; i++) out("MODULE\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n", modrec[i].name, modrec[i].version, modrec[i].kind, modrec[i].status, modrec[i].file, modrec[i].description, modrec[i].pack);
   { char *rep = dup(report); for (char *l = strtok(rep, "\n"); l; l = strtok(NULL, "\n")) out("REPORT\t%s\n", l); free(rep); }
   for (int i = 0; i < nops; i++) out("OP\t%s\t%d\t%s\n", ops[i].name, i, ops[i].module);
   for (int i = 0; i < nservs; i++) out("SERVICE\t%s\t%s\n", servs[i].name, servs[i].module);

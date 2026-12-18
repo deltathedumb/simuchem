@@ -27,6 +27,7 @@ static void solidsN(const double *s, double *out) {
    enthalpy before and after is compared and the difference heats the sample. So 96 % H₂SO₄ poured into an
    empty beaker stays put, and water poured onto it then makes it hot. */
 static ClampFn clampT;
+static const double *formsIn;  /* forms of the solids arriving with a slurry (set by transfer) */
 static double hxInN, hxInK;   /* dilution heat carried by the liquid being added (set by the caller) */
 static double hxH(double N, double K, double V) { return V > 0 && N > 0 && K > 0 ? K * N * N / V / 1000 : 0; }   /* kJ */
 static void hxHeat(Vessel *b, double kJ, int slot) {
@@ -53,7 +54,9 @@ static void mixSlurry(Vessel *b, double v, const double *n, double t, const doub
     double s0 = b->cake[m]; b->cake[m] += solids[m];
     double d = sizes && sizes[m] > 0 ? sizes[m] : b->size[m];
     b->size[m] = s0 > 0 && b->size[m] > 0 ? (b->size[m] * s0 + d * solids[m]) / b->cake[m] : d;
+    if (formsIn && solids[m] >= s0) b->form[m] = formsIn[m];
   }
+  formsIn = NULL;
   H->runHooks("phase", b, slot);
   double tt, qq; solveHeat(b, b->t, cupCapacity(b), h, &tt, &qq);
   b->t = tt; b->q = qq;
@@ -89,13 +92,17 @@ static void dose(Vessel *b, int id, double v, double M, double t, int slot) {
   if (sat && kO2 >= 0) n[kO2] += sat(t) * v;
   mix(b, v, n, H->oknum(t, -20, 100, "Stock temperature"), dye, 0, slot);
 }
-static void weigh(Vessel *b, int id, double mg, int slot) {
+static void weighForm(Vessel *b, int id, double mg, int slot, double size, int form);
+static void weigh(Vessel *b, int id, double mg, int slot) { weighForm(b, id, mg, slot, 0, 0); }
+/* size: particle diameter, sheet thickness or wire diameter (cm, 0: the stock's default); form: VITRA_FORM_*. */
+static void weighForm(Vessel *b, int id, double mg, int slot, double size, int form) {
   NEED(id >= 0 && id < NR && H->rg[id].powder, "This reagent has no powder form.");
   NEED(!typeIs(b, "syringe"), "A gas syringe only collects gas: connect it with a delivery tube.");
   const Reagent *p = &H->rg[id];
   if (p->metal >= 0) {
     H->oknum(mg, 1e-6, 1e12, "Mass (mg)");
-    double m = READ(b)->mass; b->el[p->metal] += mg / p->mw;
+    double m = READ(b)->mass;
+    addMetal(b, p->metal, mg / p->mw, size > 0 || form ? metalAreaPer(&H->els[p->metal], size, form) : 0, form);
     settleAfter(b, m, slot); return;
   }
   H->oknum(mg, 1e-6, 1e12, "Mass (mg)");
@@ -105,9 +112,8 @@ static void weigh(Vessel *b, int id, double mg, int slot) {
   /* The powder lands as a solid and dissolves over time (heat follows as it dissolves). */
   if (p->phase >= 0) {
     const Mineral *M = &H->mins[p->phase];
-    double d = p->size > 0 ? p->size : M->size0 > 0 ? M->size0 : .015, s0 = b->cake[p->phase];
-    b->cake[p->phase] += mmol;
-    b->size[p->phase] = s0 > 0 && b->size[p->phase] > 0 ? (b->size[p->phase] * s0 + d * mmol) / b->cake[p->phase] : d;
+    double d = size > 0 ? size : p->size > 0 ? p->size : M->size0 > 0 ? M->size0 : .015;
+    addSolid(b, p->phase, mmol, d, form);
   } else if (b->v > 0 && p->hasSolutionH) {
     double h = bindingHeat(b) + powderH(id, mg) - 0, tt, qq;
     solveHeat(b, b->t, cupCapacity(b), h, &tt, &qq); b->t = tt; b->q = qq;
@@ -132,7 +138,7 @@ static void transfer(Vessel *b, Vessel *d, double v, int mode, double retention,
   for (int m = 0; m < NP; m++) carried[m] = rs[m] * f;
   memcpy(sizes, b->size, sizeof sizes);
   hxInN = b->hxN * fraction; hxInK = b->hxK;
-  mixSlurry(d, v, moved, b->t, dye, carried, sizes, rmass * f, sd);
+  formsIn = b->form; mixSlurry(d, v, moved, b->t, dye, carried, sizes, rmass * f, sd);
   b->hxN *= 1 - fraction;
   b->v -= v; plusv(b->n, moved, -1, NB_MAX); plusv(b->dye, dye, -1, ND_MAX); b->q = 0;
   for (int m = 0; m < NP; m++) b->cake[m] = fmax(0, rs[m] - carried[m]);
@@ -140,7 +146,8 @@ static void transfer(Vessel *b, Vessel *d, double v, int mode, double retention,
   if (mode == MODE_DECANT && f < 1) b->susp = vclamp((b->susp - f) / (1 - f), 0, 1);
   /* Fine redox solids (MnO₂) travel with the slurry; metal pieces stay in the source. */
   int movedEl = 0;
-  for (int k = 0; k < NE; k++) if (H->els[k].particulate && f > 0 && b->el[k] > 0) { double m = b->el[k] * f; d->el[k] += m; b->el[k] -= m; movedEl = 1; }
+  for (int k = 0; k < NE; k++) if ((H->els[k].particulate || metalSizeIn(b, k) < .01) && f > 0 && b->el[k] > 0) {   /* powders travel too */
+    double m = b->el[k] * f; addMetal(d, k, m, b->elA[k], (int)b->elForm[k]); b->el[k] -= m; movedEl = 1; }
   if (movedEl) settleAfter(d, READ(d)->mass, sd);
   H->runHooks("phase", b, sb); settleAfter(b, rmass * (1 - f), sb);
 }
@@ -191,15 +198,18 @@ OP(opDose) {
   hxInN = hxInK = 0;
   return 0;
 }
-/* p: reagent, mg [, waters of hydration per formula unit, assay (mass fraction of the reagent; the rest water)]. */
+/* p: reagent, mg [, waters of hydration per formula unit, assay (mass fraction of the reagent; the rest water),
+   particle size or piece thickness (cm, 0: default), form (VITRA_FORM_*)]. */
 OP(opWeigh) {
   UNUSED_OP; Vessel *b = vs[0]; int id = (int)p[0]; double mg = p[1], w = np > 2 ? p[2] : 0, assay = np > 3 && p[3] > 0 ? p[3] : 1;
   NEED(w >= 0 && w <= 24 && assay > 0 && assay <= 1, "Bad hydrate or assay.");
-  if (w == 0 && assay == 1) { weigh(b, id, mg, sl[0]); return 0; }
+  double size = np > 4 ? p[4] : 0; int form = np > 5 ? (int)p[5] : 0;
+  NEED(size >= 0 && size < 20 && form >= 0 && form < VITRA_FORM_COUNT, "Bad particle size or form.");
+  if (w == 0 && assay == 1) { weighForm(b, id, mg, sl[0], size, form); return 0; }
   NEED(id >= 0 && id < NR, "Choose a reagent.");
   const Reagent *a = &H->rg[id];
   double mmol = mg * assay / (a->mw + 18.015 * w), waterMg = mg - mmol * a->mw;   /* crystal water and moisture */
-  weigh(b, id, mmol * a->mw, sl[0]);
+  weighForm(b, id, mmol * a->mw, sl[0], size, form);
   if (waterMg > 0 && b->v > 0) { double h0 = hxH(b->hxN, b->hxK, b->v); b->v += waterMg / 1000; b->kin = 1; hxHeat(b, h0 - hxH(b->hxN, b->hxK, b->v), sl[0]); }
   return 0;
 }
@@ -211,11 +221,8 @@ OP(opMoveCake) {
   H->oknum(f, 1e-6, 1, "Fraction");
   double m = READ(d)->mass;
   plusv(d->n, b->n, f, NB_MAX); for (int k = 0; k < NB_MAX; k++) b->n[k] *= 1 - f;
-  plusv(d->el, b->el, f, NE_MAX); for (int k = 0; k < NE_MAX; k++) b->el[k] *= 1 - f;
-  for (int k = 0; k < NP; k++) if (b->cake[k] > 0) {
-    double s0 = d->cake[k], add = b->cake[k] * f; d->cake[k] += add;
-    d->size[k] = s0 > 0 && d->size[k] > 0 ? (d->size[k] * s0 + b->size[k] * add) / d->cake[k] : b->size[k];
-  }
+  for (int k = 0; k < NE; k++) if (b->el[k] > 0) { addMetal(d, k, b->el[k] * f, b->elA[k], (int)b->elForm[k]); b->el[k] *= 1 - f; }
+  for (int k = 0; k < NP; k++) if (b->cake[k] > 0) addSolid(d, k, b->cake[k] * f, b->size[k], (int)b->form[k]);
   for (int k = 0; k < NP_MAX; k++) b->cake[k] *= 1 - f;
   H->clean(b); settleAfter(d, m, sl[1]); return 0;
 }

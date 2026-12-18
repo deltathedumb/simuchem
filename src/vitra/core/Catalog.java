@@ -53,7 +53,8 @@ public final class Catalog {
   public record Meter(int index, String id, String name, double lo, double hi, double step, double e, double[] fixed) {}
   public record Electrode(int index, String id, double E, int z, double mw, int basis) {}
   public record Marker(int index, String key, String name, String formula, double mw, double pKa, double logP, int basis) {}
-  public record Module(String name, String version, String kind, String status, String file, String description) {
+  /** pack: the include/ folder the library came from ("base" for the built-in pack, else the addon's folder). */
+  public record Module(String name, String version, String kind, String status, String file, String description, String pack) {
     public boolean builtin() { return kind.equals("builtin"); }
     public boolean loaded() { return status.equals("loaded"); }
   }
@@ -102,25 +103,52 @@ public final class Catalog {
     public double madePerHour() { double s = 0; for (Channel c : channels) s += c.perHour(); return s; }
   }
   public final Map<Integer, Production> production = new HashMap<>();
-  /** 0.2.0.0: a container on the stockroom shelf. kind: solid | conc | bench | prep | gas. M for liquids; waters of
-   *  hydration and assay for solids; heat of dilution (kJ/mol, negative releases heat) for concentrated liquids. */
-  public record Bottle(String reagent, String kind, String label, double M, double density, double pct, double waters, double assay, double dilH, String look, String hazard) {
+  /** 0.2.0.0: a container on the stockroom shelf. kind: solid | conc | bench | prep | neat (a pure liquid measured by
+   *  volume) | gas (a cylinder). M for liquids; waters of hydration and assay for solids; heat of dilution (kJ/mol, negative
+   *  releases heat) for concentrated liquids; size (particle diameter, sheet thickness or wire diameter, cm, 0: default) and
+   *  form (one of {@link #FORMS}) for solids. */
+  public record Bottle(String reagent, String kind, String label, double M, double density, double pct, double waters, double assay, double dilH, String look, String hazard, double size, int form) {
+    public Bottle(String reagent, String kind, String label, double M, double density, double pct, double waters, double assay, double dilH, String look, String hazard) {
+      this(reagent, kind, label, M, density, pct, waters, assay, dilH, look, hazard, 0, 0); }
     public boolean solid() { return kind.equals("solid"); }
     public boolean custom() { return kind.equals("prep"); }
+    public boolean neat() { return kind.equals("neat"); }
+    public boolean gas() { return kind.equals("gas"); }
     public double mw(Reagent r) { return (r.mw() + 18.015 * waters) / assay; }   /* mass taken per mmol of reagent */
   }
+  /** Form codes shared with the core (VITRA_FORM_* in vitra.h). */
+  public static final String[] FORMS = {"auto", "powder", "crystals", "granules", "pellets", "flakes", "lumps", "cubes", "beads",
+    "sheet", "wire", "turnings", "shot", "mossy", "wool", "sponge", "chips", "liquid"};
+  public static int form(String name) { return Arrays.asList(FORMS).indexOf(name); }
+  /** Stockroom shelves: how each stock is kept. */
+  public enum State { SOLID("Solids"), LIQUID("Liquids"), GAS("Gases"); public final String label; State(String l) { label = l; } }
+  public final Map<String, State> states = new HashMap<>();
+  public State state(Reagent r) {
+    State s = states.get(r.id()); if (s != null) return s;
+    return r.powder() || r.metal() >= 0 ? State.SOLID : State.LIQUID;
+  }
+  /** A gas cylinder on the rack. */
+  public record Cylinder(String gas, String name, String grade, String look, String hazard) {}
+  public final List<Cylinder> cylinders = new ArrayList<>();
   public final Map<String, List<Bottle>> bottleRows = new HashMap<>();
   /** The shelf for a stock: explicit bottles first, then the forms every lab has (powder, bench solutions, a prep-room order). */
   public List<Bottle> bottles(Reagent r) {
     List<Bottle> out = new ArrayList<>(bottleRows.getOrDefault(r.id(), List.of()));
-    boolean hasSolid = out.stream().anyMatch(Bottle::solid);
-    if (r.powder() && !hasSolid) out.add(0, new Bottle(r.id(), "solid", r.metal() >= 0 ? "Granules / turnings" : "Powder / crystals", 0, 0, 0, 0, 1, 0, "", ""));
+    boolean hasSolid = out.stream().anyMatch(Bottle::solid), formed = out.stream().anyMatch(b -> b.solid() && (b.form() > 0 || b.size() > 0));
+    boolean solidShelf = state(r) == State.SOLID;
+    if (r.powder() && !hasSolid && solidShelf) out.add(0, new Bottle(r.id(), "solid", r.metal() >= 0 ? "As stocked" : "Powder / crystals", 0, 0, 0, 0, 1, 0, "", ""));
+    /* every powder can be ground finer or bought coarser (finer grains dissolve and react faster) */
+    if (r.powder() && solidShelf && !formed && r.dye() < 0) {
+      if (r.metal() >= 0) { if (!r.name().contains("under ")) out.add(new Bottle(r.id(), "solid", "Powder (filed or ground, about 50 µm)", 0, 0, 0, 0, 1, 0, "", "Fine metal powders can be pyrophoric", .005, 1)); }
+      else { out.add(new Bottle(r.id(), "solid", "Ground fine (mortar, about 30 µm)", 0, 0, 0, 0, 1, 0, "", "", .003, 1));
+             out.add(new Bottle(r.id(), "solid", "Coarse crystals (about 2 mm)", 0, 0, 0, 0, 1, 0, "", "", .2, 2)); }
+    }
     if (r.id().equals("water")) { out.add(new Bottle(r.id(), "bench", "Deionized water", 0, 1, 0, 0, 1, 0, "", "")); return out; }
     if (r.max() > 0 && r.dye() < 0 && !r.indicator() && !r.id().equals("Tol")) {
       for (double M : new double[]{6, 2, 1, .5, .1, .01}) if (M <= r.max() + 1e-9 && out.stream().noneMatch(b -> Math.abs(b.M() - M) < 1e-9))
         out.add(new Bottle(r.id(), "bench", (M >= 1 ? Fmt.num(M) : Fmt.num(M, 2)) + " M solution", M, 1, 0, 0, 1, 0, "", ""));
       out.add(new Bottle(r.id(), "prep", "Custom concentration (prep room)", 0, 1, 0, 0, 1, 0, "", ""));
-      out.sort(Comparator.comparingInt(b -> List.of("solid", "conc", "bench", "prep").indexOf(b.kind())));
+      out.sort(Comparator.comparingInt(b -> List.of("gas", "neat", "solid", "conc", "bench", "prep").indexOf(b.kind())));
     } else if (r.max() > 0 && out.stream().noneMatch(b -> !b.solid())) out.add(new Bottle(r.id(), "bench", r.dye() >= 0 ? "Dropper bottle" : "Stock bottle", r.dye() >= 0 ? .001 : r.max(), 1, 0, 0, 1, 0, "", ""));
     return out;
   }
@@ -147,7 +175,7 @@ public final class Catalog {
         case "VESSEL" -> { vs = Integer.parseInt(f[1]); layout(f, V); }
         case "PUMP" -> { ps = Integer.parseInt(f[1]); layout(f, P); plug = P.get("plug"); pmax = P.get("plugMax"); }
         case "RESULT" -> { rs = Integer.parseInt(f[1]); layout(f, R); }
-        case "MODULE" -> modules.add(new Module(f[1], f[2], f[3], f[4], f[5], f[6]));
+        case "MODULE" -> modules.add(new Module(f[1], f[2], f[3], f[4], f[5], f[6], f.length > 7 ? f[7] : ""));
         case "REPORT" -> report.add(line.substring(7));
         case "OP" -> ops.put(f[1], new Op(f[1], Integer.parseInt(f[2]), f[3]));
         case "SERVICE" -> services.put(f[1], f[2]);
@@ -160,7 +188,10 @@ public final class Catalog {
             List<String[]> ms = new ArrayList<>(); for (int j = 7; j + 5 <= f.length; j += 5) ms.add(Arrays.copyOfRange(f, j, j + 5));
             nuclides.put(f[2], new Nuclide(f[2], Integer.parseInt(f[3]), Integer.parseInt(f[4]), dnum(f[5]), f[6].equals("1"), ms)); }
           if (f[1].equals("isotopes") && f.length >= 4) isotopes.put(Integer.parseInt(f[2]), List.of(Arrays.copyOfRange(f, 3, f.length)));
-          if (f[1].equals("bottle") && f.length >= 11) bottleRows.computeIfAbsent(f[2], k -> new ArrayList<>()).add(new Bottle(f[2], f[3], f[4], dnum(f[5]), dnum(f[6]), dnum(f[7]), dnum(f[8]), dnum(f[9]), dnum(f[10]), f.length > 11 ? f[11] : "", f.length > 12 ? f[12] : ""));
+          if (f[1].equals("bottle") && f.length >= 11) bottleRows.computeIfAbsent(f[2], k -> new ArrayList<>()).add(new Bottle(f[2], f[3], f[4], dnum(f[5]), dnum(f[6]), dnum(f[7]), dnum(f[8]), dnum(f[9]), dnum(f[10]), f.length > 11 ? f[11] : "", f.length > 12 ? f[12] : "",
+              f.length > 13 ? dnum(f[13]) : 0, f.length > 14 ? Integer.parseInt(f[14].trim()) : 0));
+          if (f[1].equals("state") && f.length >= 4) states.put(f[2], switch (f[3]) { case "gas" -> State.GAS; case "liquid" -> State.LIQUID; default -> State.SOLID; });
+          if (f[1].equals("cylinder") && f.length >= 7) cylinders.add(new Cylinder(f[2], f[3], f[4], f[5], f[6]));
           if (f[1].equals("production") && f.length >= 11) {
             List<Channel> ch = new ArrayList<>(); for (int j = 11; j + 3 <= f.length; j += 3) ch.add(new Channel(f[j], dnum(f[j + 1]), dnum(f[j + 2])));
             int z = Integer.parseInt(f[2]);
