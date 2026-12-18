@@ -170,6 +170,10 @@ static void phaseHook(Vessel *b, int slot) {
       double room = roomAmount(g, vh, b->t), d = (b->head[g] - room) * f;
       b->head[g] -= d; if (d > 0) b->fume[g] = d / dt;
     }
+    /* an open vessel cannot hold more than room pressure: gas pouring off the liquid pushes the rest out */
+    double nt = 0; for (int g = 0; g < NG; g++) nt += fmax(0, b->head[g]);
+    double cap1 = vh / (RGAS * T);
+    if (nt > cap1) { double f2 = cap1 / nt; for (int g = 0; g < NG; g++) if (b->head[g] > 0) { double x = b->head[g] * (1 - f2); b->head[g] -= x; b->fume[g] += x / dt; } }
     b->pHead = 1;
   }
   b->bubble = bubbleMl / dt; b->smoke = smoke;

@@ -196,6 +196,7 @@ public final class Workbench extends JFrame {
     JMenu tools = new JMenu("Instruments");
     for (String[] g : Instruments.GROUPS) if (g.length > 1 && !g[0].equals("glass")) tools.add(item(g[1], null, () -> openInstrument(g[0])));
     m.add(tools);
+    m.add(gasMenu(v));
     m.add(inspector.removeMenu(v));
     m.addSeparator();
     m.add(item("Full analysis", null, () -> openInstrument("analysis")));
@@ -207,6 +208,48 @@ public final class Workbench extends JFrame {
     m.add(item("Empty…", null, this::emptyDialog));
     JMenuItem rem = item("Remove from bench", null, this::removeVessel); rem.setEnabled(v.empty() && session.lab.b.indexOf(v) >= 3); m.add(rem);
     return m;
+  }
+  /** 0.2.0.0: closures, delivery tubes, gas cylinders and the hot plate. */
+  JMenu gasMenu(Vessel v) {
+    char id = v.id; Lab lab = session.lab; JMenu m = new JMenu("Stopper, tubing & gas");
+    JMenu close = new JMenu("Closure");
+    for (int i = 0; i < Vessel.CLOSURES.length; i++) { int c = i;
+      JMenuItem it = item((v.closure() == c ? "● " : "") + Vessel.CLOSURES[c], null, () -> session.apply(() -> {
+        Vessel b = session.lab.vessel(id); if (c < 2 && session.lab.lineFrom(id) != null) Ops.disconnect(session.lab, b);
+        Ops.close(session.lab, b, c, session.lab.lineFrom(id) != null); return b.label() + ": " + Vessel.CLOSURES[c].toLowerCase(); }));
+      close.add(it); }
+    m.add(close);
+    if (lab.lineFrom(id) == null) {
+      JMenu tube = new JMenu("Delivery tube to");
+      for (Vessel o : lab.b) if (o.id != id) {
+        tube.add(item(o.label() + ": bubble into the liquid", null, () -> session.apply(() -> { Ops.connect(session.lab, session.lab.vessel(id), session.lab.vessel(o.id), true); return "Delivery tube " + id + " → " + o.id + " (into the liquid)"; })));
+        tube.add(item(o.label() + ": into the gas space", null, () -> session.apply(() -> { Ops.connect(session.lab, session.lab.vessel(id), session.lab.vessel(o.id), false); return "Delivery tube " + id + " → " + o.id + " (gas space)"; })));
+      }
+      tube.setEnabled(tube.getItemCount() > 0); m.add(tube);
+    } else m.add(item("Remove the delivery tube", null, () -> session.apply(() -> { Ops.disconnect(session.lab, session.lab.vessel(id)); return "Delivery tube removed from " + id; })));
+    JMenu cyl = new JMenu("Gas cylinder");
+    String[][] gases = {{"N2", "Nitrogen"}, {"O2", "Oxygen"}, {"CO2", "Carbon dioxide"}, {"H2", "Hydrogen"}, {"Ar", "Argon"}, {"He", "Helium"}, {"NH3", "Ammonia (anhydrous)"}, {"HCl", "Hydrogen chloride"}, {"Cl2", "Chlorine"}, {"H2S", "Hydrogen sulfide"}};
+    for (String[] gs : gases) if (Sim.cat.gas(gs[0]) >= 0) cyl.add(item(gs[1], null, () -> gasFeedDialog(id, gs[0], gs[1])));
+    if (lab.feed(id) != null) { cyl.addSeparator(); cyl.add(item("Close the cylinder valve", null, () -> session.apply(() -> { session.lab.feeds.remove(session.lab.feed(id)); return "Gas off to " + id; }))); }
+    m.add(cyl);
+    JMenu hp = new JMenu("Hot plate");
+    for (int w : new int[]{0, 50, 100, 200, 300, 500, 800}) hp.add(item((Math.round(v.heater()) == w ? "● " : "") + (w == 0 ? "Off" : w + " W"), null, () -> session.apply(() -> {
+      Vessel b = session.lab.vessel(id); if (w > 0 && !Double.isNaN(b.target())) b.set("target", Double.NaN); b.set("heater", w); b.set("kin", 1);
+      return w == 0 ? "Hot plate off under " + id : "Hot plate " + w + " W under " + id; })));
+    m.add(hp);
+    return m;
+  }
+  private void gasFeedDialog(char id, String gas, String name) {
+    JTextField flow = new JTextField("50", 6); JCheckBox into = new JCheckBox("Bubble through the liquid (else fill the gas space)", true);
+    JPanel p = new JPanel(new GridLayout(0, 1, 4, 4)); p.add(new JLabel(name + " flow · mL/min (at 25 °C, 1 atm)")); p.add(flow); p.add(into);
+    if (JOptionPane.showConfirmDialog(this, p, name + " cylinder → " + id, JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE) != JOptionPane.OK_OPTION) return;
+    session.apply(() -> {
+      double f; try { f = Double.parseDouble(flow.getText().trim()); } catch (NumberFormatException e) { throw new VitraException("Enter a flow rate."); }
+      if (!(f > 0 && f <= 2000)) throw new VitraException("Flow must be between 0 and 2000 mL/min.");
+      Lab.GasFeed old = session.lab.feed(id); if (old != null) session.lab.feeds.remove(old);
+      session.lab.feeds.add(new Lab.GasFeed(id, gas, f, into.isSelected() && session.lab.vessel(id).v() > 0));
+      return name + " " + Fmt.num(f) + " mL/min → " + id + (into.isSelected() ? " (bubbling)" : "");
+    });
   }
   JPopupMenu benchMenu() {
     JPopupMenu m = new JPopupMenu();

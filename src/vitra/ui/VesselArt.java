@@ -48,6 +48,15 @@ public final class VesselArt {
     });
   }
 
+  /** Screen points of the mouth (top centre of the glass) and of the liquid surface, for a vessel drawn
+   *  into box (x, y, w, h): {mouthX, mouthY, surfaceY}. Used to draw tubes between vessels. */
+  public static double[] anchors(Vessel v, double x, double y, double w, double h) {
+    Profile P = profile(v.glass().id());
+    double s = Math.min(w / 220, h / 254), scale = Math.max(.68, Math.min(1.09, Math.pow(v.cap() / 250, .13)));
+    double ox = x + (w - 220 * s) / 2, oy = y + (h - 254 * s);
+    double topY = 230 - P.height, surf = 230 - P.level(Math.min(1, v.v() / v.cap()));
+    return new double[]{ox + 110 * s, oy + (230 + (topY - 230) * scale) * s, oy + (230 + (surf - 230) * scale) * s};
+  }
   /** Color of the contents: cached per composition, because it needs a spectrum. */
   private static final Map<Vessel, Object[]> SHADE = new WeakHashMap<>();
   public static double[] shade(Vessel v) {
@@ -106,13 +115,23 @@ public final class VesselArt {
       double depth = type.equals("cell") ? 2 : Math.max(2, width * .108);
       g.setColor(new Color(col.getRed(), col.getGreen(), col.getBlue(), (int) (alpha * 255))); g.fill(new Ellipse2D.Double(110 - width, top - depth, 2 * width, 2 * depth));
       g.setColor(new Color(213, 250, 255, 196)); g.setStroke(new BasicStroke(1)); g.draw(new Ellipse2D.Double(110 - width, top - depth, 2 * width, 2 * depth));
-      boolean bubbles = v.fizz() > 0 || v.t() > 75 || v.air() && v.read().c("CO2") > .0002;
-      if (bubbles) {
-        g.setColor(new Color(255, 255, 255, 170)); g.setStroke(new BasicStroke(1));
-        for (int i = 0; i < 12; i++) {
-          double t = (phase * .5 + i * .165) % 1, by = 222 - t * Math.min(75, hl);
-          double bx = 110 + width * .76 * Math.sin(17 * i) + Math.sin(phase * 3 + i) * 2, r = 1 + i % 3;
-          g.draw(new Ellipse2D.Double(bx - r, by - r, 2 * r, 2 * r));
+      /* Bubbles follow the gas actually leaving the liquid (mL/s); boiling gives big rolling steam bubbles. */
+      double flux = v.bubble() + (v.fizz() > 0 ? .3 : 0);
+      boolean boiling = v.steam() > 20 && v.t() > 99;
+      int nb = flux <= 1e-3 ? 0 : (int) Math.min(46, 6 + 9 * Math.log10(1 + flux * 20));
+      if (nb > 0) {
+        g.setStroke(new BasicStroke(1));
+        for (int i = 0; i < nb; i++) {
+          double speed = boiling ? 1.4 : .5 + .25 * Math.log10(1 + flux), t = (phase * speed + i * .6180339) % 1, by = 224 - t * Math.max(4, hl - 2);
+          double bx = 110 + width * .82 * Math.sin(17.3 * i) + Math.sin(phase * 3 + i) * 2, r = boiling ? 2 + (i % 4) * 1.6 * (.4 + t) : 1 + i % 3 * (.5 + t * .6);
+          g.setColor(new Color(40, 70, 95, 90)); g.draw(new Ellipse2D.Double(bx - r - .6, by - r - .6, 2 * r + 1.2, 2 * r + 1.2));   /* rim, visible on milky liquids */
+          g.setColor(new Color(255, 255, 255, boiling ? 150 : 175)); g.draw(new Ellipse2D.Double(bx - r, by - r, 2 * r, 2 * r));
+          if (r > 2.5) { g.setColor(new Color(255, 255, 255, 60)); g.fill(new Ellipse2D.Double(bx - r * .4, by - r * .6, r * .5, r * .5)); }
+        }
+        if (flux > 4 || boiling) {   /* froth on the surface */
+          int k = (int) Math.min(30, 8 + flux); g.setColor(new Color(245, 250, 255, boiling ? 110 : 150));
+          for (int i = 0; i < k; i++) { double fx = 110 - width * .9 + (i + .5) / k * width * 1.8, fr = 2.2 + 1.8 * Math.abs(Math.sin(i * 7.1 + phase * 4));
+            g.fill(new Ellipse2D.Double(fx - fr, top - depth * .4 - fr, 2 * fr, 2 * fr)); }
         }
       }
     }
@@ -148,11 +167,60 @@ public final class VesselArt {
     g.setColor(new Color(40, 54, 71, 153)); g.fill(new Ellipse2D.Double(110 - rw - 3, topY - Math.max(3, rw * .105), 2 * rw + 6, 2 * Math.max(3, rw * .105)));
     g.setColor(new Color(0xd6e3eb)); g.setStroke(new BasicStroke(2.5f)); g.draw(new Ellipse2D.Double(110 - rw - 3, topY - Math.max(3, rw * .105), 2 * rw + 6, 2 * Math.max(3, rw * .105)));
     if (type.equals("vial")) { g.setColor(new Color(0xd2e4f1)); g.setStroke(new BasicStroke(2)); for (int yy : new int[]{92, 96, 100}) g.draw(new Line2D.Double(80, yy, 140, yy)); }
+    closure(g, v, topY, rw);
+    effects(g, v, topY, rw, phase);
     if (type.equals("funnel")) {
       g.setColor(new Color(0x87e5de)); g.setStroke(new BasicStroke(6)); g.draw(new Line2D.Double(85, 206, 135, 206));
       g.setColor(new Color(0x92a3b7)); g.setStroke(new BasicStroke(7)); Path2D st = new Path2D.Double(); st.moveTo(20, 220); st.lineTo(20, 90); st.lineTo(52, 90); g.draw(st); g.draw(new Line2D.Double(14, 220, 69, 220));
     }
     g.dispose();
+  }
+  /** Cork, stopper, septum or cap in the mouth; a delivery tube when gas is piped away. */
+  private static void closure(Graphics2D g, Vessel v, double topY, double rw) {
+    int c = v.closure(); if (c == 0) return;
+    double w = Math.max(10, rw + 3);
+    if (c == 1) {   /* watch glass resting on the rim */
+      g.setColor(new Color(220, 240, 250, 90)); g.fill(new Arc2D.Double(110 - w * 1.25, topY - 9, w * 2.5, 14, 0, 180, Arc2D.CHORD));
+      g.setColor(new Color(0xd6e3eb)); g.setStroke(new BasicStroke(1.6f)); g.draw(new Arc2D.Double(110 - w * 1.25, topY - 9, w * 2.5, 14, 0, 180, Arc2D.OPEN)); return;
+    }
+    Color body = switch (c) { case 2 -> new Color(0xc89b6a); case 3 -> new Color(0x4b5563); case 4 -> new Color(200, 230, 245, 170); case 5 -> new Color(0xc0392b); default -> new Color(0x2f6fd0); };
+    Path2D plug = new Path2D.Double();
+    if (c == 6) { plug.append(new RoundRectangle2D.Double(110 - w - 3, topY - 16, 2 * w + 6, 18, 5, 5), false); }
+    else { plug.moveTo(110 - w * .86, topY + 9); plug.lineTo(110 + w * .86, topY + 9); plug.lineTo(110 + w * 1.08, topY - 13); plug.lineTo(110 - w * 1.08, topY - 13); plug.closePath(); }
+    g.setColor(body); g.fill(plug);
+    if (c == 2) { g.setColor(new Color(0x9c7446)); for (int i = 0; i < 9; i++) g.fill(new Ellipse2D.Double(110 - w * .8 + (i * 37 % 17) / 17.0 * w * 1.6, topY - 10 + (i * 13 % 7) * 2.6, 2, 2)); }
+    if (c == 4) { g.setColor(new Color(200, 230, 245, 200)); g.fill(new Ellipse2D.Double(110 - 9, topY - 24, 18, 13)); }
+    g.setColor(new Color(0, 0, 0, 90)); g.setStroke(new BasicStroke(1)); g.draw(plug);
+    if (v.get("vent") > 0) {   /* delivery tube: up through the stopper, then off to the side */
+      Path2D t = new Path2D.Double(); t.moveTo(110, topY + 6); t.lineTo(110, topY - 30);
+      g.setColor(new Color(220, 240, 250, 200)); g.setStroke(new BasicStroke(5, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND)); g.draw(t);
+      g.setColor(new Color(150, 180, 200)); g.setStroke(new BasicStroke(1)); g.draw(t);
+    }
+  }
+  /** Steam, coloured fumes and smoke above the mouth, from the rates the simulation reports. */
+  private static void effects(Graphics2D g, Vessel v, double topY, double rw, double phase) {
+    if (v.closure() >= 2) return;   /* nothing escapes a sealed vessel */
+    record Plume(Color c, double amount) {}
+    java.util.List<Plume> plumes = new ArrayList<>();
+    if (v.steam() > 1.5 && v.t() > 45) plumes.add(new Plume(new Color(240, 245, 250), Math.min(1, Math.log10(v.steam()) / 2.2)));
+    for (var gas : Sim.cat.gases) {
+      double f = v.fume(gas.index()); if (!(f > 0)) continue;
+      Color c = switch (gas.id()) { case "Cl2" -> new Color(196, 232, 92); case "Br2" -> new Color(178, 72, 34); case "NO2" -> new Color(160, 86, 34);
+        case "I2" -> new Color(150, 70, 190); case "HCl" -> new Color(236, 240, 244); default -> null; };
+      if (c == null) continue;
+      double amt = Math.min(1, Math.log10(1 + f * 2e4) / 3);   /* mmol/s → how dense it looks */
+      if (amt > .05) plumes.add(new Plume(c, amt));
+    }
+    if (v.smoke() > 1e-4) plumes.add(new Plume(new Color(250, 250, 250), Math.min(1, Math.log10(1 + v.smoke() * 1e3) / 2)));
+    for (Plume pl : plumes) {
+      int n = (int) (6 + 14 * pl.amount());
+      for (int i = 0; i < n; i++) {
+        double t = (phase * .35 + i * .37) % 1, rise = t * 70, drift = Math.sin(phase * 1.3 + i * 2.1) * (6 + 14 * t);
+        double r = 6 + 16 * t, a = pl.amount() * (1 - t) * (1 - t) * 120;
+        g.setColor(new Color(pl.c().getRed(), pl.c().getGreen(), pl.c().getBlue(), (int) Math.max(0, Math.min(255, a))));
+        g.fill(new Ellipse2D.Double(110 + drift + Math.sin(i * 3.7) * rw * .4 - r, topY - 6 - rise - r, 2 * r, 2 * r));
+      }
+    }
   }
   private static Color wa(double a) { return new Color(225, 247, 255, (int) (a * 255)); }
   private static AffineTransform scaleAbout(double cx, double cy, double sx, double sy) {

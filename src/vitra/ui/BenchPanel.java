@@ -69,7 +69,11 @@ public final class BenchPanel extends JComponent {
   }
   private static Action act(Runnable r) { return new AbstractAction() { @Override public void actionPerformed(ActionEvent e) { r.run(); } }; }
   private void step(int d) { Lab l = app.session.lab; if (l.b.isEmpty()) return; app.session.select(l.b.get(Math.floorMod(l.sel + d, l.b.size()))); }
-  private boolean animating() { for (Vessel v : app.session.lab.b) if (v.fizz() > 0 || v.rpm() > 0 || v.t() > 75 || v.air()) return true; return dragging != null; }
+  private boolean animating() {
+    for (Vessel v : app.session.lab.b) { if (v.fizz() > 0 || v.rpm() > 0 || v.bubble() > 1e-3 || v.steam() > 1.5 || v.smoke() > 0) return true;
+      for (var gas : Sim.cat.gases) if (v.fume(gas.index()) > 1e-6) return true; }
+    return dragging != null || !app.session.lab.feeds.isEmpty();
+  }
   private void popup(MouseEvent e, Vessel v) { if (v != null) app.vesselMenu(v).show(this, e.getX(), e.getY()); else app.benchMenu().show(this, e.getX(), e.getY()); }
   private String tooltip(Vessel v) {
     Result r = v.read();
@@ -112,6 +116,7 @@ public final class BenchPanel extends JComponent {
     Lab lab = app.session.lab;
     if (lab.b.isEmpty()) { g.setColor(Theme.DIM); g.setFont(Theme.UI); g.drawString("The bench is empty. Double-click to add glassware.", 30, 40); }
     for (Vessel v : lab.b) if (v != dragging || !moved) paintVessel(g, v, cell(v), v == lab.selected(), v == hoverTarget);
+    paintLines(g, lab);
     if (dragging != null && moved) {
       Rectangle r = new Rectangle(dragPos.x - dragOffset.x, dragPos.y - dragOffset.y, CW, CH);
       Composite c = g.getComposite(); g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, .8f));
@@ -125,6 +130,33 @@ public final class BenchPanel extends JComponent {
       }
     }
     g.dispose();
+  }
+  /** Delivery tubes between vessels and cylinder lines, drawn as glass tubing over the bench. */
+  private void paintLines(Graphics2D g, Lab lab) {
+    Stroke glass = new BasicStroke(6, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND), edge = new BasicStroke(1.2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND);
+    for (Lab.GasLine ln : lab.lines) {
+      Vessel a = lab.vessel(ln.from()), b = lab.vessel(ln.to()); if (a == null || b == null || (moved && (a == dragging || b == dragging))) continue;
+      Rectangle ra = cell(a), rb = cell(b);
+      double[] pa = VesselArt.anchors(a, ra.x + 6, ra.y + 4, ra.width - 12, ART_H), pb = VesselArt.anchors(b, rb.x + 6, rb.y + 4, rb.width - 12, ART_H);
+      double up = Math.min(pa[1], pb[1]) - 34, end = ln.intoLiquid() && b.v() > 0 ? Math.max(pb[2] + 14, pb[1] + 10) : pb[1] + 6;
+      Path2D t = new Path2D.Double(); t.moveTo(pa[0], pa[1] - 14); t.lineTo(pa[0], up + 10); t.quadTo(pa[0], up, pa[0] + Math.signum(pb[0] - pa[0]) * 10, up);
+      t.lineTo(pb[0] - Math.signum(pb[0] - pa[0]) * 10, up); t.quadTo(pb[0], up, pb[0], up + 10); t.lineTo(pb[0], end);
+      g.setColor(new Color(214, 236, 248, 150)); g.setStroke(glass); g.draw(t);
+      g.setColor(new Color(150, 186, 206)); g.setStroke(edge); g.draw(t);
+      if (ln.intoLiquid() && b.v() > 0 && b.bubble() > 1e-3) {   /* bubbles leaving the tube tip */
+        g.setColor(new Color(255, 255, 255, 190));
+        for (int i = 0; i < 5; i++) { double tt = (phase * .9 + i * .2) % 1, y = end - tt * Math.max(6, end - pb[2]), r = 1.5 + i % 2; g.draw(new Ellipse2D.Double(pb[0] + Math.sin(i * 5 + phase * 4) * 3 - r, y - r, 2 * r, 2 * r)); }
+      }
+    }
+    for (Lab.GasFeed f : lab.feeds) {
+      Vessel b = lab.vessel(f.to); if (b == null || (moved && b == dragging)) continue;
+      Rectangle rb = cell(b); double[] pb = VesselArt.anchors(b, rb.x + 6, rb.y + 4, rb.width - 12, ART_H);
+      double end = f.intoLiquid && b.v() > 0 ? Math.max(pb[2] + 14, pb[1] + 10) : pb[1] + 6, sx = rb.x + rb.width - 10, sy = pb[1] - 30;
+      Path2D t = new Path2D.Double(); t.moveTo(sx, sy); t.lineTo(pb[0] + 10, sy); t.quadTo(pb[0], sy, pb[0], sy + 10); t.lineTo(pb[0], end);
+      g.setColor(new Color(60, 70, 80, 220)); g.setStroke(new BasicStroke(5, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND)); g.draw(t);   /* rubber tubing from the regulator */
+      g.setColor(new Color(214, 236, 248, 150)); g.setStroke(glass); g.draw(new Line2D.Double(pb[0], pb[1] - 4, pb[0], end));
+      g.setFont(Theme.SMALL); g.setColor(Theme.MINT); g.drawString(f.gas + " " + Fmt.num(f.mlPerMin) + " mL/min", (float) (pb[0] + 8), (float) (sy - 6));
+    }
   }
   private void paintVessel(Graphics2D g, Vessel v, Rectangle r, boolean selected, boolean target) {
     if (target) { g.setColor(new Color(117, 233, 202, 40)); g.fillRoundRect(r.x - 4, r.y - 4, r.width + 8, r.height + 8, 18, 18);

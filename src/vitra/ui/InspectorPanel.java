@@ -56,6 +56,7 @@ public final class InspectorPanel extends JPanel {
     JLabel ph = Theme.eyebrow("In progress"); ph.setAlignmentX(0); over.add(ph); over.add(Box.createVerticalStrut(4));
     progress.setAlignmentX(0); progress.setFont(Theme.SMALL); progress.setForeground(Theme.INK); over.add(progress);
     radio.setAlignmentX(0); radio.setFont(Theme.SMALL); radio.setForeground(Theme.WARN); over.add(radio);
+    gasInfo.setAlignmentX(0); gasInfo.setFont(Theme.SMALL); gasInfo.setForeground(Theme.INK); over.add(gasInfo);
     over.add(Box.createVerticalStrut(10));
     notes.setOpaque(false); notes.setLayout(new BoxLayout(notes, BoxLayout.Y_AXIS)); notes.setAlignmentX(0); over.add(notes);
     over.add(Box.createVerticalStrut(10));
@@ -99,6 +100,7 @@ public final class InspectorPanel extends JPanel {
     refreshEquipment(lab, v);
     progress.setText(progressText(v));
     radio.setText(radioText(v, lab.beam(v.id))); radio.setVisible(!radio.getText().isEmpty());
+    gasInfo.setText(gasText(v, lab)); gasInfo.setVisible(!gasInfo.getText().isEmpty());
     int sig = notesSignature(v, r);
     if (sig != notesSig) { notesSig = sig; rebuildNotes(v, r); }
     if (tick && tabs.getSelectedIndex() == 0) return;
@@ -234,7 +236,29 @@ public final class InspectorPanel extends JPanel {
   }
 
   private int notesSig = -1;
-  private final JLabel radio = new JLabel();
+  private final JLabel radio = new JLabel(), gasInfo = new JLabel();
+  /** Closure, headspace pressure and composition, and what the eye would see (0.2.0.0). */
+  private static String gasText(Vessel v, Lab lab) {
+    if (!Sim.cat.V.containsKey("head")) return "";
+    java.util.List<String> parts = new java.util.ArrayList<>();
+    double[] h; try { h = Ops.head(v); } catch (RuntimeException e) { return ""; }
+    String c = Vessel.CLOSURES[Math.max(0, Math.min(6, v.closure()))];
+    parts.add((v.sealed() ? c + " · " + Fmt.fixed(h[0], 2) + " atm" : c.equals("Open") ? "Open to the room" : c) + " · gas space " + Fmt.num(h[1], 2) + " mL");
+    java.util.List<String> gs = new java.util.ArrayList<>();
+    for (var g : Sim.cat.gases) { double p = 2 + g.index() < h.length ? h[2 + g.index()] : 0;
+      if (g.id().matches("N2|O2|Ar") ? v.sealed() && p > .01 : p > 1e-3) gs.add(g.label() + " " + (p >= .01 ? Fmt.fixed(p * 100 / Math.max(h[0], 1e-9), 1) + " %" : Fmt.num(p * 1e6, 2) + " ppm")); }
+    if (!gs.isEmpty()) parts.add(String.join(", ", gs));
+    java.util.List<String> seen = new java.util.ArrayList<>();
+    if (v.steam() > 20 && v.t() > 99) seen.add("boiling"); else if (v.bubble() > 2) seen.add("fizzing hard"); else if (v.bubble() > .02) seen.add("bubbling");
+    if (v.steam() > 1.5 && v.t() > 45 && !(v.steam() > 20 && v.t() > 99)) seen.add("steaming");
+    for (var g : Sim.cat.gases) if (v.fume(g.index()) > 1e-5) seen.add(g.label() + " escaping");
+    if (v.smoke() > 1e-4) seen.add("white smoke");
+    if (v.heater() > 0) seen.add("hot plate " + Math.round(v.heater()) + " W");
+    Lab.GasLine ln = lab.lineFrom(v.id); if (ln != null) seen.add("tube to " + ln.to() + (ln.intoLiquid() ? " (bubbling)" : ""));
+    Lab.GasFeed f = lab.feed(v.id); if (f != null) seen.add(f.gas + " cylinder " + Fmt.num(f.mlPerMin) + " mL/min");
+    if (!seen.isEmpty()) parts.add(String.join(" · ", seen));
+    return "<html><div style='width:220px'>⛶ " + String.join("<br>", parts) + "</div></html>";
+  }
   /** Activity, decay heat and what is decaying, with atom counts where only atoms are present. */
   private static String radioText(Vessel v, Lab.Beam beam) {
     if (!Sim.has("radiation")) return "";
