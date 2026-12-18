@@ -23,6 +23,13 @@ public final class VesselArt {
     SHAPE.put("cone", new double[][]{{0, 4}, {59, 32}, {205, 32}});
     SHAPE.put("cell", new double[][]{{0, 25}, {154, 25}});
     SHAPE.put("round", new double[][]{{0, 4}, {4, 24}, {15, 46}, {34, 63}, {58, 73}, {75, 75}, {94, 72}, {115, 63}, {135, 46}, {149, 23}, {215, 23}});
+    /* 0.2.0.0 */
+    SHAPE.put("syringe", new double[][]{{0, 6}, {14, 6}, {18, 22}, {200, 22}});
+    SHAPE.put("drechsel", new double[][]{{0, 48}, {5, 56}, {168, 56}, {182, 34}, {200, 34}});
+    SHAPE.put("threeneck", SHAPE.get("round"));
+    SHAPE.put("florence", new double[][]{{0, 46}, {5, 60}, {28, 74}, {58, 78}, {88, 71}, {116, 48}, {136, 24}, {212, 24}});
+    SHAPE.put("crucible", new double[][]{{0, 34}, {4, 40}, {60, 58}, {92, 64}});
+    SHAPE.put("crystal", new double[][]{{0, 92}, {4, 100}, {64, 100}});
   }
   private record Profile(double[][] pts, double height, double[] map, int calibrated) {
     double r(double h) {
@@ -85,7 +92,11 @@ public final class VesselArt {
       g.setColor(new Color(100, 247, 209, 140)); g.setStroke(new BasicStroke(1.5f)); g.draw(new Ellipse2D.Double(11, 216, 198, 30));
     }
     g.translate(110, 230); g.scale(scale, scale); g.translate(-110, -230);
-    boolean base = Set.of("funnel", "cylinder", "cone", "tube", "round").contains(type);
+    boolean base = Set.of("funnel", "cylinder", "cone", "tube", "round", "threeneck", "syringe").contains(type);
+    if (type.equals("threeneck")) {   /* two side necks on the shoulder */
+      for (int sgn : new int[]{-1, 1}) { Path2D nk = new Path2D.Double(); nk.moveTo(110 + sgn * 40, 112); nk.lineTo(110 + sgn * 70, 52); nk.lineTo(110 + sgn * 88, 60); nk.lineTo(110 + sgn * 60, 120); nk.closePath();
+        g.setColor(new Color(170, 203, 223, 50)); g.fill(nk); g.setColor(new Color(0xbfd7de)); g.setStroke(new BasicStroke(1.4f)); g.draw(nk); }
+    }
     if (base) {
       Path2D foot = new Path2D.Double(); foot.moveTo(57, 225); foot.lineTo(69, 216); foot.lineTo(151, 216); foot.lineTo(163, 225); foot.lineTo(163, 233); foot.lineTo(57, 233); foot.closePath();
       g.setColor(new Color(0x5c6e84)); g.fill(foot); g.setColor(new Color(0x97aabd)); g.setStroke(new BasicStroke(1)); g.draw(foot);
@@ -167,6 +178,17 @@ public final class VesselArt {
     g.setColor(new Color(40, 54, 71, 153)); g.fill(new Ellipse2D.Double(110 - rw - 3, topY - Math.max(3, rw * .105), 2 * rw + 6, 2 * Math.max(3, rw * .105)));
     g.setColor(new Color(0xd6e3eb)); g.setStroke(new BasicStroke(2.5f)); g.draw(new Ellipse2D.Double(110 - rw - 3, topY - Math.max(3, rw * .105), 2 * rw + 6, 2 * Math.max(3, rw * .105)));
     if (type.equals("vial")) { g.setColor(new Color(0xd2e4f1)); g.setStroke(new BasicStroke(2)); for (int yy : new int[]{92, 96, 100}) g.draw(new Line2D.Double(80, yy, 140, yy)); }
+    if (type.equals("syringe")) {   /* plunger: pushed out by the gas collected */
+      double gas = 0; try { double[] hd = Ops.head(v); gas = hd[1]; } catch (RuntimeException ignored) {}
+      double f = Math.max(0, Math.min(1, gas / v.cap())), py = 214 - f * 180;
+      g.setColor(new Color(225, 235, 242, 120)); g.fill(new Rectangle2D.Double(110 - 21, py, 42, 214 - py));
+      g.setColor(new Color(0x9aa9b8)); g.fill(new Rectangle2D.Double(110 - 20, py - 4, 40, 6)); g.fill(new Rectangle2D.Double(110 - 3, py - 60, 6, 58)); g.fill(new Rectangle2D.Double(110 - 16, py - 64, 32, 5));
+      g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 12)); g.setColor(new Color(0xd6e3eb)); g.drawString(Fmt.num(gas, 3) + " mL", 140, (float) Math.max(30, py));
+    }
+    if (type.equals("drechsel")) {   /* bottle head with the inlet tube reaching the bottom */
+      g.setColor(new Color(220, 240, 250, 200)); g.setStroke(new BasicStroke(4)); g.draw(new Line2D.Double(100, topY - 16, 100, 218));
+      g.setColor(new Color(0x9aa9b8)); g.fill(new RoundRectangle2D.Double(110 - rw - 6, topY - 18, 2 * rw + 12, 16, 6, 6));
+    }
     closure(g, v, topY, rw);
     effects(g, v, topY, rw, phase);
     if (type.equals("funnel")) {

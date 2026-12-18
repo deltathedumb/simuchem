@@ -218,6 +218,12 @@ OP(opGasLine) {
   double moved = 0, ml = 0;
   for (int g = 0; g < NG; g++) if (a->vented[g] > 0) { double x = a->vented[g]; a->vented[g] = 0; moved += x; ml += inject(b, g, x, into); }
   if (moved > 0) { b->bubble += ml / fmax(dt, 1e-6); b->kin = 1; }
+  if (typeIs(b, "syringe")) {   /* the plunger moves out at room pressure; at its stop the rest leaks past */
+    double n = 0; for (int g = 0; g < NG; g++) n += fmax(0, b->head[g]);
+    double vol = n * RGAS * (b->t + 273.15), over = vol - b->cap;
+    if (over > 0 && n > 0) { double f = b->cap / vol; for (int g = 0; g < NG; g++) b->head[g] *= f;
+      if (!b->pHead) H->note(sl[1], "The plunger reached its stop: further gas leaks past it."); b->pHead = 1; }
+  }
   out[0] = moved * MLPMMOL; return 1;
 }
 /* Gas from a cylinder: p: gas index, flow mL/min (at 25 °C, 1 atm), seconds, into liquid. out: mL delivered. */
@@ -232,6 +238,7 @@ OP(opGasFeed) {
 /* Headspace readout: out: pressure atm, volume mL, then partial pressure (atm) of every gas. */
 OP(opHead) {
   UNUSED_OP; Vessel *b = vs[0]; double vh = headVolume(b), T = b->t + 273.15;
+  if (typeIs(b, "syringe")) { double n = 0; for (int g = 0; g < NG; g++) n += fmax(0, b->head[g]); vh = fmax(1e-9, n * RGAS * T); }
   out[0] = b->pHead > 0 ? b->pHead : 1; out[1] = vh;
   for (int g = 0; g < NG && 2 + g < cap; g++) out[2 + g] = b->head[g] * RGAS * T / vh;
   return 2 + NG;

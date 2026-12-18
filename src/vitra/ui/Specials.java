@@ -142,9 +142,20 @@ final class Specials {
         JButton fill = Theme.button("Fill from feed", 0), drain = Theme.button("Drain into feed", 0), once = Theme.button("Deliver once", 1), flow = Theme.button("Hold to flow", 0),
             zero = Theme.button("Reset counter", 2), plot = Theme.button("Plot titration", 2);
         fill.addActionListener(e -> act(() -> { Lab l = lab(); Vessel src = f.vessel("feed", l); if (src == b()) throw new VitraException("Use a separate feed vessel.");
-          double v = f.num("draw"); Ops.transfer(l, src, u().tube, v, Ops.CLEAR, 1); return "Filled burette from " + src.id + " · " + Fmt.num(v) + " mL"; }));
+          double v = f.num("draw"); if (!(v > 0 && v <= src.v() + 1e-9)) throw new VitraException("Draw must be between 0 and " + Fmt.num(src.v()) + " mL.");
+          if (u().tube.v() + v > u().tube.cap() + 1e-9) throw new VitraException("The burette holds " + Fmt.num(u().tube.cap() - u().tube.v()) + " mL more.");
+          char sid = src.id;   /* poured in through a small funnel, ~4 mL/s */
+          l.jobs.add(new Instruments.Sliced(sid, "Filling burette from " + sid, v / 4, .25, (lab, dt, t0) -> { Vessel a = lab.vessel(sid); if (lab.burette == null || a == null) return;
+            double part = Math.min(Math.min(4 * dt, v - 4 * t0), a.v()); if (part > 1e-9) Ops.transfer(lab, a, lab.burette.tube, part, Ops.CLEAR, 1); }, null));
+          return "Filling burette from " + src.id + " · " + Fmt.num(v) + " mL (" + Fmt.num(v / 4, 2) + " s)"; }));
         drain.addActionListener(e -> act(() -> { Lab l = lab(); Vessel dst = f.vessel("feed", l); if (dst == b()) throw new VitraException("Choose a separate recovery vessel.");
-          if (u().tube.v() > 0) Ops.transfer(l, u().tube, dst, u().tube.v(), Ops.MIX, 1); if (u().tip.v() > 0) Ops.transfer(l, u().tip, dst, u().tip.v(), Ops.MIX, 1); return "Drained burette into " + dst.id; }));
+          double all = u().tube.v() + u().tip.v(); if (!(all > 0)) throw new VitraException("The burette is empty.");
+          char did = dst.id;   /* stopcock fully open, ~0.8 mL/s */
+          l.jobs.add(new Instruments.Sliced(did, "Draining burette into " + did, all / .8, .25, (lab, dt, t0) -> { Vessel d = lab.vessel(did); if (lab.burette == null || d == null) return;
+            double part = .8 * dt; Vessel tb = lab.burette.tube, tp = lab.burette.tip;
+            double x = Math.min(part, tb.v()); if (x > 1e-9) Ops.transfer(lab, tb, d, x, Ops.MIX, 1); part -= x;
+            if (part > 0 && tp.v() > 1e-9) Ops.transfer(lab, tp, d, Math.min(part, tp.v()), Ops.MIX, 1); }, null));
+          return "Draining burette into " + dst.id + " · " + Fmt.num(all) + " mL (" + Fmt.num(all / .8, 2) + " s)"; }));
         once.addActionListener(e -> act(() -> "Burette → " + b().id + " · " + Fmt.num(deliver(Double.parseDouble(f.key("shot"))), 5) + " mL"));
         zero.addActionListener(e -> act(() -> { u().receiver = b().id; u().delivered = 0; u().history.clear(); u().history.add(Ops.samplePoint(b(), 0, 1)); return "Zeroed delivered volume for " + b().id; }));
         plot.addActionListener(e -> { Scan s = new Scan("Manual titration · " + u().receiver, "Total delivered · mL", "Measured sample after each delivery.").sampleAxes("p");
@@ -417,8 +428,17 @@ final class Specials {
         ((JComboBox<?>) sep.field("layer")).addActionListener(e -> sep.set("amt", sep.key("layer").equals("top") ? b().orgV() : b().v()));
         JButton move = Theme.button("Transfer layer", 1);
         move.addActionListener(e -> app.session.apply(() -> { Lab l = lab(); Vessel v = b(), d = sep.vessel("to", l); double amt = sep.num("amt");
-          if (sep.key("layer").equals("top")) Ops.moveOrganic(l, v, d, amt); else Ops.transfer(l, v, d, amt, Ops.CLEAR, 1);
-          return "Transferred " + Fmt.num(amt) + " mL " + sep.key("layer") + " layer " + v.id + " → " + d.id; }));
+          boolean top = sep.key("layer").equals("top"); double have = top ? v.orgV() : v.v();
+          if (!(amt > 0 && amt <= have + 1e-9)) throw new VitraException("Draw must be between 0 and " + Fmt.num(have) + " mL.");
+          if (v == d) throw new VitraException("Choose a separate receiver.");
+          { Lab t = Lab.fromJson(l.toJson()); if (top) Ops.moveOrganic(t, t.vessel(v.id), t.vessel(d.id), amt); else Ops.transfer(t, t.vessel(v.id), t.vessel(d.id), amt, Ops.CLEAR, 1); }   /* checked now */
+          char vid = v.id, did = d.id; double rate = top ? 3 : 1.5;   /* lower layer through the stopcock; upper poured from the neck */
+          l.jobs.add(new Instruments.Sliced(did, (top ? "Pouring upper" : "Running off lower") + " layer " + vid + " → " + did, amt / rate, .25, (lab, dt, t0) -> {
+            Vessel a = lab.vessel(vid), r = lab.vessel(did); if (a == null || r == null) return;
+            double part = Math.min(rate * dt, amt - rate * t0);
+            if (top) { part = Math.min(part, a.orgV()); if (part > 1e-9) Ops.moveOrganic(lab, a, r, part); }
+            else { part = Math.min(part, a.v()); if (part > 1e-9) Ops.transfer(lab, a, r, part, Ops.CLEAR, 1); } }, null));
+          return "Separating " + Fmt.num(amt) + " mL " + sep.key("layer") + " layer " + v.id + " → " + d.id + " (" + Fmt.num(amt / rate, 2) + " s)"; }));
         JPanel cards = new JPanel(new GridLayout(1, 2, 12, 0)); cards.setOpaque(false);
         JPanel c1 = Theme.card(new BorderLayout(0, 8)); c1.add(Theme.label("Contact", Theme.UI_BOLD, Theme.INK), BorderLayout.NORTH); c1.add(contact); c1.add(row(mixB), BorderLayout.SOUTH);
         JPanel c2 = Theme.card(new BorderLayout(0, 8)); c2.add(Theme.label("Separate", Theme.UI_BOLD, Theme.INK), BorderLayout.NORTH); c2.add(sep); c2.add(row(move), BorderLayout.SOUTH);

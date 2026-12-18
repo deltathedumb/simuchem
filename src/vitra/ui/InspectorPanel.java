@@ -244,6 +244,7 @@ public final class InspectorPanel extends JPanel {
     if (!Sim.cat.V.containsKey("head")) return "";
     java.util.List<String> parts = new java.util.ArrayList<>();
     double[] h; try { h = Ops.head(v); } catch (RuntimeException e) { return ""; }
+    if (v.glass().id().equals("syringe")) return "<html><div style='width:220px'>⛶ Gas syringe · " + Fmt.num(h[1], 4) + " mL of gas collected (at 25 °C, 1 atm)</div></html>";
     String c = Vessel.CLOSURES[Math.max(0, Math.min(6, v.closure()))];
     parts.add((v.sealed() ? c + " · " + Fmt.fixed(h[0], 2) + " atm" : c.equals("Open") ? "Open to the room" : c) + " · gas space " + Fmt.num(h[1], 2) + " mL");
     java.util.List<String> gs = new java.util.ArrayList<>();

@@ -146,7 +146,11 @@ VITRA_EXPORT void vitra_module_init(VitraHost *host) {
     {"cylinder", "Graduated cylinder", {10, 25, 50, 100, 250, 500, 1000}, 7, .28}, {"volumetric", "Volumetric flask", {10, 25, 50, 100, 200, 250, 500, 1000}, 8, .36},
     {"vial", "Sample vial", {2, 5, 10, 20, 40, 60}, 6, .22}, {"dish", "Evaporating dish", {30, 50, 100, 150, 250}, 5, 1.95},
     {"round", "Round-bottom flask", {50, 100, 250, 500, 1000}, 5, .43}, {"cone", "Centrifuge tube", {1.5, 2, 15, 50}, 4, .18},
-    {"cell", "Cuvette", {1, 3, 4}, 3, .06}, {"sidearm", "Filter flask", {125, 250, 500, 1000}, 4, .7}};
+    {"cell", "Cuvette", {1, 3, 4}, 3, .06}, {"sidearm", "Filter flask", {125, 250, 500, 1000}, 4, .7},
+    /* 0.2.0.0 */
+    {"syringe", "Gas syringe", {50, 100}, 2, .05}, {"drechsel", "Gas-washing bottle", {125, 250, 500}, 3, .5},
+    {"threeneck", "Three-neck flask", {100, 250, 500, 1000}, 4, .43}, {"florence", "Flat-bottom flask", {100, 250, 500, 1000}, 4, .43},
+    {"crucible", "Crucible", {15, 25, 50}, 3, .6}, {"crystal", "Crystallizing dish", {100, 250, 500}, 3, 2.2}};
   for (size_t i = 0; i < sizeof T / sizeof *T; i++) H->addVType(&T[i]);
   H->addOp("timedRun", opTimedRun); H->addOp("lineInfo", opLineInfo); H->addOp("drain", opDrain);
   H->addOp("centrifuge", opCentrifuge); H->addOp("filtration", opFiltration);

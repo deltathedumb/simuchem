@@ -69,12 +69,13 @@ final class Dialogs {
       if (parts != Math.floor(parts) || parts < 1 || parts > 26 - l.b.size()) throw new VitraException("Number of portions must be a whole number between 1 and " + (26 - l.b.size()) + ".");
       var g = Sim.cat.glass.get(type.getSelectedIndex()); double cap = Double.parseDouble((String) capBox.getSelectedItem());
       if (!(vol > 0 && vol <= Math.min(src.v() / parts, cap) + 1e-9)) throw new VitraException("Portion (mL) must be between 0.0001 and " + Fmt.num(Math.min(src.v() / parts, cap), 5) + ".");
-      String mode = f.key("mode"); List<String> ids = new ArrayList<>();
+      String mode = f.key("mode"); List<String> ids = new ArrayList<>(); int m = mode.equals("mix") ? Ops.MIX : mode.equals("clear") ? Ops.CLEAR : Ops.DECANT;
+      { Lab t = Lab.fromJson(l.toJson()); Vessel ts = t.vessel(id); Vessel tp = t.add(g.id(), cap, "check"); Ops.transfer(t, ts, tp, Math.min(ts.v(), vol), m, 1); }   /* checked now */
       for (int j = 0; j < parts; j++) {
         Vessel p = l.add(g.id(), cap, (src.name.isEmpty() ? String.valueOf(src.id) : src.name) + " / " + (j + 1));
-        Ops.transfer(l, src, p, Math.min(src.v(), vol), mode.equals("mix") ? Ops.MIX : mode.equals("clear") ? Ops.CLEAR : Ops.DECANT, 1); ids.add(String.valueOf(p.id));
+        l.jobs.add(new Ops.Pour(id, p.id, vol, m, "Portion " + id + " → " + p.id)); ids.add(String.valueOf(p.id));
       }
-      return "Split " + id + " → " + String.join(", ", ids) + " · " + Fmt.num(vol, 5) + " mL each";
+      return "Splitting " + id + " → " + String.join(", ", ids) + " · " + Fmt.num(vol, 5) + " mL each, poured on the bench clock";
     });
   }
   static void compare(Workbench app, Vessel reference) {

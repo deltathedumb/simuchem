@@ -46,6 +46,7 @@ static void mixSlurry(Vessel *b, double v, const double *n, double t, const doub
 static void mix(Vessel *b, double v, const double *n, double t, const double *dye, double movedMass, int slot) { mixSlurry(b, v, n, t, dye, NULL, NULL, movedMass, slot); }
 static void dose(Vessel *b, int id, double v, double M, double t, int slot) {
   NEED(id >= 0 && id < NR && strcmp(H->rg[id].group, "Minerals"), "Choose a liquid stock.");
+  NEED(!typeIs(b, "syringe"), "A gas syringe only collects gas: connect it with a delivery tube.");
   const Reagent *a = &H->rg[id];
   /* A module may take over dispensing of a stock (toluene forms its own layer). */
   char name[64]; snprintf(name, sizeof name, "dose.%s", a->id);
@@ -64,6 +65,7 @@ static void dose(Vessel *b, int id, double v, double M, double t, int slot) {
 }
 static void weigh(Vessel *b, int id, double mg, int slot) {
   NEED(id >= 0 && id < NR && H->rg[id].powder, "This reagent has no powder form.");
+  NEED(!typeIs(b, "syringe"), "A gas syringe only collects gas: connect it with a delivery tube.");
   const Reagent *p = &H->rg[id];
   if (p->metal >= 0) {
     H->oknum(mg, .01, 100000, "Mass (mg)");
