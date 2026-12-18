@@ -4,6 +4,8 @@ import javax.swing.*;
 import javax.swing.border.*;
 import javax.swing.plaf.ColorUIResource;
 import javax.swing.plaf.basic.BasicButtonUI;
+import javax.swing.plaf.metal.DefaultMetalTheme;
+import javax.swing.plaf.metal.MetalLookAndFeel;
 import java.awt.*;
 import java.awt.geom.RoundRectangle2D;
 
@@ -21,7 +23,27 @@ public final class Theme {
     String mono = pick("Cascadia Mono", "Consolas", "JetBrains Mono", "Menlo", "DejaVu Sans Mono", Font.MONOSPACED);
     UI = new Font(family, Font.PLAIN, 13); UI_BOLD = UI.deriveFont(Font.BOLD); SMALL = UI.deriveFont(11.5f);
     MONO = new Font(mono, Font.PLAIN, 12); MONO_BIG = new Font(mono, Font.BOLD, 30); TITLE = new Font(family, Font.BOLD, 16);
-    try { UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName()); } catch (Exception ignored) {}
+    /* A flat dark Metal theme instead of Ocean: Ocean paints buttons, combo arrows and scroll bars with
+       light gradients that ignore the colours below (white buttons in dialogs). */
+    MetalLookAndFeel.setCurrentTheme(new DefaultMetalTheme() {
+      @Override public String getName() { return "Simuchem dark"; }
+      @Override protected javax.swing.plaf.ColorUIResource getPrimary1() { return new ColorUIResource(LINE_HI); }
+      @Override protected javax.swing.plaf.ColorUIResource getPrimary2() { return new ColorUIResource(MINT_DARK); }
+      @Override protected javax.swing.plaf.ColorUIResource getPrimary3() { return new ColorUIResource(MINT_DARK); }
+      @Override protected javax.swing.plaf.ColorUIResource getSecondary1() { return new ColorUIResource(LINE); }
+      @Override protected javax.swing.plaf.ColorUIResource getSecondary2() { return new ColorUIResource(LINE_HI); }
+      @Override protected javax.swing.plaf.ColorUIResource getSecondary3() { return new ColorUIResource(RAISED); }
+      @Override protected javax.swing.plaf.ColorUIResource getBlack() { return new ColorUIResource(INK); }
+      @Override protected javax.swing.plaf.ColorUIResource getWhite() { return new ColorUIResource(RAISED); }
+      @Override public javax.swing.plaf.ColorUIResource getControlTextColor() { return new ColorUIResource(INK); }
+      @Override public javax.swing.plaf.ColorUIResource getSystemTextColor() { return new ColorUIResource(INK); }
+      @Override public javax.swing.plaf.ColorUIResource getUserTextColor() { return new ColorUIResource(INK); }
+      @Override public javax.swing.plaf.ColorUIResource getInactiveControlTextColor() { return new ColorUIResource(FAINT); }
+      @Override public javax.swing.plaf.ColorUIResource getMenuForeground() { return new ColorUIResource(INK); }
+      @Override public javax.swing.plaf.ColorUIResource getWindowBackground() { return new ColorUIResource(PANEL); }
+    });
+    try { UIManager.setLookAndFeel(new MetalLookAndFeel()); } catch (Exception ignored) {}
+    UIManager.put("ButtonUI", DarkButtonUI.class.getName());
     Object[][] keys = {
       {"Panel.background", PANEL}, {"Label.foreground", INK}, {"Label.background", PANEL},
       {"Button.background", RAISED}, {"Button.foreground", INK}, {"Button.select", LINE_HI}, {"Button.focus", MINT},
@@ -85,7 +107,7 @@ public final class Theme {
       @Override public void paint(Graphics g0, JComponent c) {
         Graphics2D g = (Graphics2D) g0.create(); g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         ButtonModel m = ((AbstractButton) c).getModel();
-        Color fill = kind == 1 ? (m.isRollover() ? new Color(0x94ffe2) : MINT) : kind == 2 ? (m.isRollover() ? RAISED : null) : (m.isRollover() ? new Color(0x2c3845) : RAISED);
+        Color fill = kind == 1 ? (m.isPressed() ? new Color(0x3a9d85) : m.isRollover() ? new Color(0x5cc7ab) : new Color(0x4db69b)) : kind == 2 ? (m.isRollover() ? RAISED : null) : (m.isRollover() ? new Color(0x2c3845) : RAISED);
         if (!c.isEnabled()) fill = kind == 2 ? null : PANEL;
         var r = new RoundRectangle2D.Double(0.5, 0.5, c.getWidth() - 1, c.getHeight() - 1, 8, 8);
         if (fill != null) { g.setColor(fill); g.fill(r); }
@@ -96,11 +118,29 @@ public final class Theme {
       }
     });
     b.setOpaque(false); b.setContentAreaFilled(false); b.setRolloverEnabled(true); b.setFocusPainted(false);
-    b.setForeground(kind == 1 ? new Color(0x0a302a) : kind == 2 ? DIM : INK);
+    b.setForeground(kind == 1 ? new Color(0x06201b) : kind == 2 ? DIM : INK);
     b.setFont(kind == 1 ? UI_BOLD : UI);
     b.setBorder(BorderFactory.createEmptyBorder(7, 14, 7, 14));
     b.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
     return b;
+  }
+  /** Plain buttons the app does not style itself (dialog OK/Cancel and the like): dark, like button(text, 0). */
+  public static class DarkButtonUI extends BasicButtonUI {
+    public static javax.swing.plaf.ComponentUI createUI(JComponent c) { return new DarkButtonUI(); }
+    @Override public void installDefaults(AbstractButton b) {
+      super.installDefaults(b); b.setOpaque(false); b.setContentAreaFilled(false); b.setRolloverEnabled(true); b.setFocusPainted(false);
+      if (b.getForeground() == null || b.getForeground() instanceof javax.swing.plaf.UIResource) b.setForeground(INK);
+      b.setBorder(BorderFactory.createEmptyBorder(6, 14, 6, 14));
+    }
+    @Override public void paint(Graphics g0, JComponent c) {
+      Graphics2D g = (Graphics2D) g0.create(); g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+      ButtonModel m = ((AbstractButton) c).getModel(); boolean def = c instanceof JButton jb && jb.isDefaultButton();
+      Color fill = !c.isEnabled() ? PANEL : m.isPressed() ? LINE : m.isRollover() ? new Color(0x2c3845) : def ? MINT_DARK : RAISED;
+      var r = new RoundRectangle2D.Double(0.5, 0.5, c.getWidth() - 1, c.getHeight() - 1, 8, 8);
+      g.setColor(fill); g.fill(r); g.setColor(def ? new Color(0x2f6b5e) : c.isEnabled() ? LINE_HI : LINE); g.draw(r);
+      if (c.hasFocus()) { g.setColor(MINT); g.draw(new RoundRectangle2D.Double(1.5, 1.5, c.getWidth() - 3, c.getHeight() - 3, 7, 7)); }
+      g.dispose(); super.paint(g0, c);
+    }
   }
   public static JLabel label(String text, Font f, Color c) { JLabel l = new JLabel(text); l.setFont(f); l.setForeground(c); return l; }
   public static JLabel eyebrow(String text) { JLabel l = label(text.toUpperCase(), SMALL.deriveFont(Font.BOLD, 10.5f), DIM); return l; }

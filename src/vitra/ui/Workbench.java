@@ -207,7 +207,7 @@ public final class Workbench extends JFrame {
     m.addSeparator();
     m.add(item("Rename…", null, this::renameDialog));
     m.add(item("Empty…", null, this::emptyDialog));
-    JMenuItem rem = item("Remove from bench", null, this::removeVessel); rem.setEnabled(v.empty() && session.lab.b.indexOf(v) >= 3); m.add(rem);
+    m.add(item("Remove from bench…", null, this::removeVessel));
     return m;
   }
   /** 0.2.0.0: closures, delivery tubes, gas cylinders and the hot plate. */
@@ -227,7 +227,24 @@ public final class Workbench extends JFrame {
         tube.add(item(o.label() + ": into the gas space", null, () -> session.apply(() -> { Ops.connect(session.lab, session.lab.vessel(id), session.lab.vessel(o.id), false); return "Delivery tube " + id + " → " + o.id + " (gas space)"; })));
       }
       tube.setEnabled(tube.getItemCount() > 0); m.add(tube);
-    } else m.add(item("Remove the delivery tube", null, () -> session.apply(() -> { Ops.disconnect(session.lab, session.lab.vessel(id)); return "Delivery tube removed from " + id; })));
+    } else {
+      Lab.GasLine out = lab.lineFrom(id);
+      m.add(item((out.intoLiquid() ? "Lift the tube out of " : "Dip the tube into ") + out.to() + "'s liquid", null, () -> session.apply(() -> retube(id, null))));
+      m.add(item("Remove the delivery tube", null, () -> session.apply(() -> { Ops.disconnect(session.lab, session.lab.vessel(id)); return "Delivery tube removed from " + id; })));
+    }
+    for (Lab.GasLine in : lab.lines) if (in.to() == id) {   /* tubes from other vessels that end in this one */
+      char src = in.from();
+      m.add(item((in.intoLiquid() ? "Withdraw the bubbler tube from " + src + " (to the gas space)" : "Dip the tube from " + src + " into the liquid"), null, () -> session.apply(() -> retube(src, null))));
+      m.add(item("Pull out the tube from " + src, null, () -> session.apply(() -> { Ops.disconnect(session.lab, session.lab.vessel(src)); return "Delivery tube " + src + " → " + id + " removed"; })));
+    }
+    Lab.GasFeed fd = lab.feed(id);
+    if (fd != null) {
+      m.add(item(fd.intoLiquid ? "Withdraw the gas inlet from the liquid" : "Dip the gas inlet into the liquid", null, () -> session.apply(() -> {
+        Lab.GasFeed f = session.lab.feed(id); if (f == null) throw new VitraException("No gas line to " + id + ".");
+        if (!f.intoLiquid && !(session.lab.vessel(id).v() > 0)) throw new VitraException(id + " holds no liquid to bubble through.");
+        f.intoLiquid = !f.intoLiquid; return f.intoLiquid ? "Gas inlet dipped into " + id + "'s liquid" : "Gas inlet lifted out of " + id + "'s liquid (now fills the gas space)"; })));
+      m.add(item("Close the valve and remove the cylinder line", null, () -> session.apply(() -> { session.lab.feeds.remove(session.lab.feed(id)); return "Gas off; line removed from " + id; })));
+    }
     JMenu cyl = new JMenu("Gas cylinder");
     String[][] gases = {{"N2", "Nitrogen"}, {"O2", "Oxygen"}, {"CO2", "Carbon dioxide"}, {"H2", "Hydrogen"}, {"Ar", "Argon"}, {"He", "Helium"}, {"NH3", "Ammonia (anhydrous)"}, {"HCl", "Hydrogen chloride"}, {"Cl2", "Chlorine"}, {"H2S", "Hydrogen sulfide"}};
     for (String[] gs : gases) if (Sim.cat.gas(gs[0]) >= 0) cyl.add(item(gs[1], null, () -> gasFeedDialog(id, gs[0], gs[1])));
@@ -239,6 +256,14 @@ public final class Workbench extends JFrame {
       return w == 0 ? "Hot plate off under " + id : "Hot plate " + w + " W under " + id; })));
     m.add(hp);
     return m;
+  }
+  /** Moves the end of a delivery tube between a receiver's liquid and its gas space. */
+  private String retube(char from, Boolean into) {
+    Lab l = session.lab; Lab.GasLine g = l.lineFrom(from); if (g == null) throw new VitraException(from + " has no delivery tube.");
+    boolean now = into != null ? into : !g.intoLiquid();
+    if (now && !(l.vessel(g.to()).v() > 0)) throw new VitraException(g.to() + " holds no liquid to bubble through.");
+    l.lines.set(l.lines.indexOf(g), new Lab.GasLine(g.from(), g.to(), now));
+    return now ? "Tube " + from + " → " + g.to() + " dipped into the liquid" : "Tube " + from + " → " + g.to() + " withdrawn into the gas space";
   }
   void gasFeedDialog(char id, String gas, String name) {
     JTextField flow = new JTextField("50", 6); JCheckBox into = new JCheckBox("Bubble through the liquid (else fill the gas space)", true);
@@ -386,12 +411,17 @@ public final class Workbench extends JFrame {
   }
   void removeVessel() {
     Vessel v = session.lab.selected(); if (v == null) return; char id = v.id;
+    if (!v.empty()) {
+      JLabel l = new JLabel("<html><div style='width:360px'>" + v.label() + " still holds " + Fmt.num(v.v()) + " mL. Its contents are discarded with it; Undo brings it back.</div></html>"); l.setForeground(Theme.DIM);
+      if (!ask("Remove " + id, l, "Discard and remove")) return;
+    }
     session.apply(() -> {
-      Lab l = session.lab; Vessel x = l.vessel(id);
-      if (!x.empty()) throw new VitraException("Empty the vessel before removing it.");
-      if (l.b.indexOf(x) < 3) throw new VitraException("Vessels A–C stay on the bench.");
+      Lab l = session.lab; Vessel x = l.vessel(id); if (x == null) throw new VitraException("That vessel is gone.");
       for (Pump p : l.pumps) if (p.from == id || p.to == id) throw new VitraException("Disconnect this vessel from the pump manifold first.");
-      l.b.remove(x); l.sel = 0; return "Removed " + id;
+      l.b.remove(x);
+      l.lines.removeIf(g -> g.from() == id || g.to() == id); l.feeds.removeIf(f -> f.to == id); l.beams.removeIf(bm -> bm.vessel == id);
+      l.jobs.removeIf(j -> j.vessel() == id);
+      l.sel = Math.max(0, Math.min(l.sel, l.b.size() - 1)); return "Removed " + id + (x.empty() ? "" : " and its contents");
     });
   }
   void stockDetails(String id) {
