@@ -10,6 +10,7 @@ __declspec(dllimport) void free(void *);
 __declspec(dllimport) void qsort(void *, size_t, size_t, int (*)(const void *, const void *));
 __declspec(dllimport) __attribute__((noreturn)) void abort(void);
 __declspec(dllimport) long strtol(const char *, char **, int);
+__declspec(dllimport) char *getenv(const char *);
 __declspec(dllimport) double _strtod_l(const char *, char **, _locale_t);
 static inline double vitra_strtod(const char *s, char **e) { return _strtod_l(s, e, vitra_c_locale()); }
 #define strtod vitra_strtod

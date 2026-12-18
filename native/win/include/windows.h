@@ -12,6 +12,9 @@ __declspec(dllimport) HMODULE LoadLibraryExW(const WCHAR *, HANDLE, DWORD);
 __declspec(dllimport) FARPROC GetProcAddress(HMODULE, const char *);
 __declspec(dllimport) BOOL FreeLibrary(HMODULE);
 __declspec(dllimport) HANDLE FindFirstFileW(const WCHAR *, WIN32_FIND_DATAW *);
+__declspec(dllimport) DWORD GetFileAttributesW(const WCHAR *);
+#define FILE_ATTRIBUTE_DIRECTORY 0x10
+#define INVALID_FILE_ATTRIBUTES ((DWORD)-1)
 __declspec(dllimport) BOOL FindNextFileW(HANDLE, WIN32_FIND_DATAW *);
 __declspec(dllimport) BOOL FindClose(HANDLE);
 __declspec(dllimport) int MultiByteToWideChar(UINT, DWORD, const char *, int, WCHAR *, int);

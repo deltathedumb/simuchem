@@ -8,3 +8,4 @@ FindNextFileW
 FindClose
 MultiByteToWideChar
 WideCharToMultiByte
+GetFileAttributesW

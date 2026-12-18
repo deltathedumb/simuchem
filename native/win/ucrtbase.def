@@ -44,3 +44,4 @@ round
 fmod
 fmax
 fmin
+getenv
