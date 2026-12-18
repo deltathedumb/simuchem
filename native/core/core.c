@@ -39,7 +39,7 @@ typedef struct {
   ElSolid els[NE_MAX]; int NE;
   Gas gases[NG_MAX]; int NG;
   Couple cps[NCP_MAX]; int NCP;
-  VType vtypes[24]; int NT;
+  VType vtypes[64]; int NT;
   Meter meters[16]; int NM;
   Electrode electrodes[16]; int NEL;
   Source sources[256]; int NSRC;
@@ -205,7 +205,7 @@ static int addCouple(const Couple *c) {
 }
 static int addVType(const VType *t) {
   int i = vtypeIndex(t->id);
-  if (i >= 0) replaced("glassware", t->id); else { if (T.NT >= 24) vfail("Too many glassware types."); i = T.NT++; }
+  if (i >= 0) replaced("glassware", t->id); else { if (T.NT >= 64) vfail("Too many glassware types."); i = T.NT++; }
   T.vtypes[i] = *t; return i;
 }
 static int addMeter(const Meter *m) {
@@ -465,9 +465,13 @@ static void solve(const double *n, double v, double t, int ideal, const ExtraRow
       for (int i = 0; i < M->nu.len; i++) if (M->nu.k[i] != B_H) balance[M->nu.k[i]] += M->nu.v[i] * R->s[w->ref];
     }
   }
-  double residual = fabs(q);
-  for (int k = 0; k < T.NB; k++) if (n[k] != 0) residual = fmax(residual, fabs(balance[k] - n[k]) / v);
+  /* Relative checks: a nearly dry vessel holds hundreds of mol/L, where an absolute 10⁻⁶ M is beyond double precision. */
+  double residual = fabs(q) / fmax(1, I);
+  for (int k = 0; k < T.NB; k++) if (n[k] != 0) residual = fmax(residual, fabs(balance[k] - n[k]) / fmax(fabs(n[k]), v * 1e-3));
   int over = 0; if (!mode) for (int m = 0; m < T.NP; m++) if (R->si[m] > 1e-5) over = 1;
+  if ((!(residual < 1e-6) || over) && getenv("VITRA_DEBUG")) { fprintf(stderr, "check: residual %g q %g I %g v %g\n", residual, q, I, v);
+    for (int m = 0; m < T.NP; m++) if (R->si[m] > 1e-5) fprintf(stderr, "  over %s si %g\n", T.mins[m].id, R->si[m]);
+    for (int k = 0; k < T.NB; k++) if (n[k] != 0 && fabs(balance[k] - n[k]) / fmax(fabs(n[k]), v * 1e-3) > 1e-6) fprintf(stderr, "  bal %s %g vs %g\n", T.basis[k].id, balance[k], n[k]); }
   if (!(residual < 1e-6) || over) vfail("Material or saturation check failed. No changes applied.");
   R->p = -x[0]; R->pk = pk; R->lg = lg; R->I = I; R->q = q; R->mass = mass; R->iterations = iterations;
   R->residual = residual; R->err = err; R->osm = osm; R->ideal = ideal; R->valid = 1;

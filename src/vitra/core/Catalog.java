@@ -130,6 +130,9 @@ public final class Catalog {
   /** A gas cylinder on the rack. */
   public record Cylinder(String gas, String name, String grade, String look, String hazard) {}
   public final List<Cylinder> cylinders = new ArrayList<>();
+  /** What heating a solid makes: from and to are mineral ids ("s:id" for a redox-active solid); onset in °C. */
+  public record Pyro(String from, String to, double ratio, double onset, boolean wet, boolean air, String note) {}
+  public final List<Pyro> pyro = new ArrayList<>();
   public final Map<String, List<Bottle>> bottleRows = new HashMap<>();
   /** The shelf for a stock: explicit bottles first, then the forms every lab has (powder, bench solutions, a prep-room order). */
   public List<Bottle> bottles(Reagent r) {
@@ -192,6 +195,7 @@ public final class Catalog {
               f.length > 13 ? dnum(f[13]) : 0, f.length > 14 ? Integer.parseInt(f[14].trim()) : 0));
           if (f[1].equals("state") && f.length >= 4) states.put(f[2], switch (f[3]) { case "gas" -> State.GAS; case "liquid" -> State.LIQUID; default -> State.SOLID; });
           if (f[1].equals("cylinder") && f.length >= 7) cylinders.add(new Cylinder(f[2], f[3], f[4], f[5], f[6]));
+          if (f[1].equals("pyro") && f.length >= 8) pyro.add(new Pyro(f[2], f[3], dnum(f[4]), dnum(f[5]), f[6].equals("1"), f[7].equals("1"), f.length > 8 ? f[8] : ""));
           if (f[1].equals("production") && f.length >= 11) {
             List<Channel> ch = new ArrayList<>(); for (int j = 11; j + 3 <= f.length; j += 3) ch.add(new Channel(f[j], dnum(f[j + 1]), dnum(f[j + 2])));
             int z = Integer.parseInt(f[2]);

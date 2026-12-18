@@ -184,6 +184,7 @@ public final class Workbench extends JFrame {
       instr.add(item(g[1], g.length > 2 ? g[2] : null, () -> openInstrument(g[0]))); }
     JMenu exp = new JMenu("Experiments");
     exp.add(item("Browse experiments…", "ctrl E", this::experimentsDialog));
+    exp.add(item("Recipe book…", "ctrl R", () -> RecipeBook.open(this)));
     exp.addSeparator();
     String domain = null; JMenu sub = null;
     for (int i = 0; i < Protocols.ALL.size(); i++) {

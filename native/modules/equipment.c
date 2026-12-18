@@ -150,7 +150,53 @@ VITRA_EXPORT void vitra_module_init(VitraHost *host) {
     /* 0.2.0.0 */
     {"syringe", "Gas syringe", {50, 100}, 2, .05}, {"drechsel", "Gas-washing bottle", {125, 250, 500}, 3, .5},
     {"threeneck", "Three-neck flask", {100, 250, 500, 1000}, 4, .43}, {"florence", "Flat-bottom flask", {100, 250, 500, 1000}, 4, .43},
-    {"crucible", "Crucible", {15, 25, 50}, 3, .6}, {"crystal", "Crystallizing dish", {100, 250, 500}, 3, 2.2}};
+    {"crucible", "Crucible (porcelain)", {15, 25, 50}, 3, .6}, {"crystal", "Crystallizing dish", {100, 250, 500}, 3, 2.2},
+    /* 0.2.0.0: other materials and shapes */
+    {"beaker_pp", "Polypropylene beaker", {50, 100, 250, 400, 600, 1000, 2000}, 7, 1}, {"beaker_ptfe", "PTFE beaker", {25, 50, 100, 250}, 4, 1},
+    {"beaker_quartz", "Fused-quartz beaker", {50, 100, 250}, 3, 1}, {"beaker_steel", "Stainless-steel beaker", {250, 500, 1000, 2000}, 4, 1},
+    {"bottle", "Reagent bottle (glass)", {100, 250, 500, 1000}, 4, .3}, {"bottle_hdpe", "HDPE bottle", {100, 250, 500, 1000}, 4, .3},
+    {"crucible_pt", "Platinum crucible", {10, 20, 30}, 3, .6}, {"crucible_ni", "Nickel crucible", {15, 30, 50}, 3, .6},
+    {"crucible_al", "Alumina crucible", {10, 25, 50, 100}, 4, .6}, {"boat", "Combustion boat (porcelain)", {2, 5, 10}, 3, .8},
+    {"watch", "Watch glass", {2, 5, 10}, 3, 3}, {"petri", "Petri dish (polystyrene)", {20, 60}, 2, 3.5}};
+  /* Materials: type, material, highest service temperature (°C), thermal-shock limit (largest sudden ΔT, K), opaque,
+     colour, volume tolerance of the graduations or mark (% of capacity), what attacks it, a note. Typical
+     manufacturer figures (borosilicate 3.3: 500 °C service, ΔT 160 K; soda-lime 300 °C; PP 135 °C; HDPE 110 °C;
+     PTFE 260 °C; fused quartz 1100 °C; porcelain 1150 °C; alumina 1700 °C; Pt 1500 °C; Ni 900 °C in air). */
+  static const char *MAT[][9] = {
+    {"beaker", "borosilicate glass 3.3", "500", "160", "0", "#bcd5e4", "5", "hf,alkali", "Graduations ±5 %: for rough measures only"},
+    {"flask", "borosilicate glass 3.3", "500", "160", "0", "#bcd5e4", "5", "hf,alkali", "Graduations ±5 %"},
+    {"funnel", "borosilicate glass 3.3", "500", "160", "0", "#bcd5e4", "2", "hf,alkali", ""},
+    {"tube", "soda-lime glass", "300", "60", "0", "#c4dbe2", "5", "hf,alkali", "Soft glass: heat gently and evenly"},
+    {"cylinder", "borosilicate glass 3.3 (class A)", "250", "100", "0", "#bcd5e4", "0.5", "hf,alkali", "Class A: ±0.5 % of capacity; do not heat"},
+    {"volumetric", "borosilicate glass 3.3 (class A)", "150", "60", "0", "#bcd5e4", "0.08", "hf,alkali", "Class A: about ±0.08 % at the mark (20 °C); never heat a volumetric flask"},
+    {"vial", "borosilicate glass", "300", "100", "0", "#bcd5e4", "10", "hf,alkali", ""},
+    {"dish", "porcelain", "1150", "150", "1", "#f2f0ea", "10", "hf,molten-alkali", "Glazed porcelain"},
+    {"round", "borosilicate glass 3.3", "500", "160", "0", "#bcd5e4", "5", "hf,alkali", ""},
+    {"cone", "polypropylene", "121", "200", "0", "#e8eef0", "5", "oxidizer", "Autoclavable to 121 °C"},
+    {"cell", "optical glass", "80", "30", "0", "#c8e0ec", "1", "hf,alkali", ""},
+    {"sidearm", "borosilicate glass 3.3 (thick-walled)", "200", "60", "0", "#bcd5e4", "5", "hf,alkali", "Thick walls for vacuum: heat slowly"},
+    {"syringe", "borosilicate glass", "200", "80", "0", "#bcd5e4", "1", "hf,alkali", ""},
+    {"drechsel", "borosilicate glass 3.3", "400", "120", "0", "#bcd5e4", "5", "hf,alkali", ""},
+    {"threeneck", "borosilicate glass 3.3", "500", "160", "0", "#bcd5e4", "5", "hf,alkali", ""},
+    {"florence", "borosilicate glass 3.3", "500", "160", "0", "#bcd5e4", "5", "hf,alkali", ""},
+    {"crucible", "porcelain", "1150", "150", "1", "#f2f0ea", "10", "hf,molten-alkali", "Glazed porcelain: furnace-safe; cool slowly"},
+    {"crystal", "borosilicate glass", "400", "100", "0", "#bcd5e4", "10", "hf,alkali", ""},
+    {"beaker_pp", "polypropylene", "135", "200", "0", "#eef3f2", "5", "oxidizer", "Resists HF and alkali; softens above about 135 °C"},
+    {"beaker_ptfe", "PTFE", "260", "250", "1", "#f6f6f2", "5", "", "Inert to almost everything, HF and aqua regia included; soft above 260 °C"},
+    {"beaker_quartz", "fused quartz", "1100", "1000", "0", "#d9ecf2", "5", "hf,alkali", "Takes red heat and plunging into cold water"},
+    {"beaker_steel", "stainless steel 316", "800", "500", "1", "#a7b0b8", "5", "chloride-acid", "Pits in hot acid chloride solutions"},
+    {"bottle", "borosilicate glass", "120", "60", "0", "#b9cfd9", "10", "hf,alkali", "Storage only: graduations ±10 %"},
+    {"bottle_hdpe", "high-density polyethylene", "110", "200", "0", "#eceff0", "10", "oxidizer", "Stores HF and alkali; not for heating"},
+    {"crucible_pt", "platinum", "1500", "2000", "1", "#d8dbde", "10", "aqua-regia,reducing", "For fusions and ignitions; dissolves in aqua regia; spoiled by heating metals or phosphorus in it"},
+    {"crucible_ni", "nickel", "900", "2000", "1", "#b8b4a8", "10", "acid", "For alkaline fusions (NaOH, Na₂O₂); attacked by acids"},
+    {"crucible_al", "alumina", "1700", "200", "1", "#efe9dc", "10", "hf,molten-alkali", "High-purity Al₂O₃: the hottest service"},
+    {"boat", "porcelain", "1150", "150", "1", "#f2f0ea", "10", "hf,molten-alkali", "Pushed into a tube furnace"},
+    {"watch", "soda-lime glass", "250", "60", "0", "#c4dbe2", "20", "hf,alkali", ""},
+    {"petri", "polystyrene", "90", "60", "0", "#eef2f4", "20", "solvent,oxidizer", "Disposable; softens above about 90 °C"}};
+  for (size_t i = 0; i < sizeof MAT / sizeof *MAT; i++) {
+    char line[700]; snprintf(line, sizeof line, "%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s", MAT[i][0], MAT[i][1], MAT[i][2], MAT[i][3], MAT[i][4], MAT[i][5], MAT[i][6], MAT[i][7], MAT[i][8]);
+    H->addInfo("material", line);
+  }
   for (size_t i = 0; i < sizeof T / sizeof *T; i++) H->addVType(&T[i]);
   H->addOp("timedRun", opTimedRun); H->addOp("lineInfo", opLineInfo); H->addOp("drain", opDrain);
   H->addOp("centrifuge", opCentrifuge); H->addOp("filtration", opFiltration);

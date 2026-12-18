@@ -90,6 +90,9 @@ VITRA_EXPORT void vitra_module_ready(VitraHost *host) {
   for (int i = 0; i < NPY; i++) {
     src[i] = solidIndex(P[i].from, &srcEl[i]); dst[i] = solidIndex(P[i].to, &dstEl[i]);
     g1[i] = P[i].gas1 ? H->gasIndex(P[i].gas1) : -1; g2[i] = P[i].gas2 ? H->gasIndex(P[i].gas2) : -1;
+    /* published for the recipe book: what heating this solid makes, and at what temperature */
+    char line[512]; snprintf(line, sizeof line, "%s\t%s\t%.6g\t%.6g\t%d\t%d\t%s", P[i].from, P[i].to ? P[i].to : "", P[i].ratio, P[i].onset, P[i].wet, P[i].air, P[i].note);
+    H->addInfo("pyro", line);
   }
   cupCap = (CupCapacityFn)needService("thermal.cupCapacity");
 }
