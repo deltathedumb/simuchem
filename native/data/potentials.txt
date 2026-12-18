@@ -1,0 +1,25 @@
+# Standard reduction potentials used for the element couples (V, 25 °C).
+# W = Wikipedia "Standard electrode potential (data page)" (stored copy 2026-09-28)
+#     https://en.wikipedia.org/wiki/Standard_electrode_potential_(data_page)
+# S = "Appendix E: Standard Reduction Potentials", General Chemistry: Principles, Patterns, and Applications (Saylor; CRC data)
+#     https://saylordotorg.github.io/text_general-chemistry-principles-patterns-and-applications-v1.0/s33-appendix-e-standard-reduction-.html
+# E = estimate by analogy (no table value found), flagged in the app.
+Li+/Li -3.0401 W | Na+/Na -2.71 W | K+/K -2.931 W | Rb+/Rb -2.98 W | Cs+/Cs -3.026 W | Fr+/Fr -2.9 W
+Be2+/Be -1.847 W | Ca2+/Ca -2.868 W | Sr2+/Sr -2.899 W | Ba2+/Ba -2.912 W | Ra2+/Ra -2.8 W
+Sc3+/Sc -2.077 W | Y3+/Y -2.372 W | La3+/La -2.379 W | Ce3+/Ce -2.336 W | Pr3+/Pr -2.353 W | Nd3+/Nd -2.323 W
+Pm3+/Pm -2.30 S | Sm3+/Sm -2.304 W | Eu3+/Eu -1.991 W | Eu3+/Eu2+ -0.35 W | Eu2+/Eu -2.812 S | Gd3+/Gd -2.279 W | Tb3+/Tb -2.28 W
+Dy3+/Dy -2.295 W | Ho3+/Ho -2.33 W | Er3+/Er -2.331 W | Tm3+/Tm -2.319 W | Yb3+/Yb -2.19 W | Lu3+/Lu -2.28 W
+Ce4+/Ce3+ 1.61 W | Ti2+/Ti -1.63 W | TiO2+/Ti -0.93 W | V2+/V -1.13 W | V3+/V2+ -0.26 W | VO2+/V3+ 0.337 W | VO2^+/VO2+ 0.991 S
+Cr2+/Cr -0.9 W | Cr3+/Cr -0.744 S | Mn2+/Mn -1.185 W | Co2+/Co -0.28 W | Co3+/Co2+ 1.92 W
+Ga3+/Ga -0.549 W | Ge2+/Ge 0.24 S | GeO2/Ge -0.15 W | Zr4+/Zr -1.45 W | Nb3+/Nb -1.099 W | Mo3+/Mo -0.200 S
+TcO4-/Tc 0.472 S (8H+, 7e) | Ru2+/Ru 0.455 W | Ru3+/Ru2+ 0.2487 S | Rh3+/Rh 0.758 S | Pd2+/Pd 0.915 W | Cd2+/Cd -0.4030 S
+In3+/In -0.3382 S | Sn2+/Sn -0.1375 S | Sn4+/Sn2+ 0.151 S | SbO+/Sb 0.2 W (2H+, 3e) | Hf4+/Hf -1.55 S | Ta3+/Ta -0.6 W
+WO2/W -0.12 W (4H+, 4e) | Re3+/Re 0.300 S (W gives 0.5) | OsO4/Os 0.838 S (8H+, 8e) | Ir3+/Ir 1.156 S | Pt2+/Pt 1.188 W
+PtCl4 2-/Pt 0.755 S | Au+/Au 1.692 S (W 1.83) | Au3+/Au 1.498 S (W 1.52) | AuCl4-/Au 0.93 W | Hg2+/Hg 0.851 S | Hg2 2+/Hg 0.7973 W
+Tl+/Tl -0.336 S | Tl3+/Tl+ 1.252 S | Bi3+/Bi 0.308 S | Po4+/Po 0.76 S | At-/At 0.3 W | Ac3+/Ac -2.20 S | Th4+/Th -1.899 S
+Pa4+/Pa -1.49 S | U3+/U -1.798 S | U4+/U3+ -0.52 W | UO2^+/U4+ 0.273 W | UO2 2+/UO2^+ 0.163 W | Np3+/Np -1.856 S | Pu3+/Pu -2.031 S
+Pu4+/Pu3+ 1.006 E (Bratsch 1989 value, not re-fetched) | Am3+/Am -2.048 S | Cm3+/Cm -2.04 W | Bk3+/Bk -2.01 E | Cf3+/Cf -1.94 W
+Es3+/Es -1.91 S | Fm3+/Fm -1.89 S | Md3+/Md -1.65 S | No2+/No -2.50 S | No3+/No -1.20 S | Lr3+/Lr -1.96 W
+Cl2/Cl- 1.35827 S | HClO/Cl- 1.482 S (H+, 2e) | ClO3-/Cl- 1.451 S | Br2(aq)/Br- 1.0873 S | BrO3-/Br- 1.423 S | F2/F- 2.866 S
+S/H2S 0.144 W | Se/H2Se -0.082 S | H2SeO3/Se 0.74 W | Te4+/Te 0.568 S | TeO2/Te 0.53 W | H3AsO3/As 0.24 W | H3AsO4/H3AsO3 0.560 S
+H3BO3/B -0.8698 S | SiO2/Si -0.909 W | XeO3/Xe 2.10 S | NO3-/NO 0.957 S | Ag+/Ag 0.7996 (model, verified earlier)

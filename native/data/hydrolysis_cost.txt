@@ -1,0 +1,248 @@
+# Hydrolysis constants at infinite dilution, 298 K, from the COST Action CA18202 compilations hosted at
+#   https://equilibriumdata.github.io/hydrolysis.html  (per-element PDFs docs/COST/<El>.pdf)
+# Columns: reaction | Baes & Mesmer 1976 | Powell et al. (IUPAC) where given | Brown & Ekberg 2016  ('none' = blank)
+## Cd
+Cd2+ + H2O ⇌ CdOH+ + H+ | -10.08 | -9.80 | -9.81
+Cd2+ + 2 H2O ⇌ Cd(OH)2 + 2 H+ | -20.35 | -20.19 | -20.6
+Cd2+ + 3 H2O ⇌ Cd(OH)3- + 3 H+ | <-33.3 | -33.5 | -33.5
+Cd2+ + 4 H2O ⇌ Cd(OH)4 2- + 4 H+ | -47.35 | -47.28 | -47.25
+2 Cd2+ + H2O ⇌ Cd2OH3+ + H+ | -9.390 | -8.73 | -8.74
+Cd(OH)2(s) + 2 H+ ⇌ Cd2+ + 2 H2O | 13.65 | 13.72 | 13.71
+## Be
+Be2+ + H2O ⇌ BeOH+ + H+ | -5.40 | none | -5.39
+Be2+ + 2 H2O ⇌ Be(OH)2 + 2 H+ | -13.65 | none | -11.20
+Be2+ + 3 H2O ⇌ Be(OH)3- + 3 H+ | -23.25 | none | -23.39
+Be2+ + 4 H2O ⇌ Be(OH)4 2- + 4 H+ | -37.41 | none | none
+2 Be2+ + H2O ⇌ Be2OH3+ + H+ | -3.97 | none | -3.54
+3 Be2+ + 3 H2O ⇌ Be3(OH)3 3+ + 3 H+ | -8.92 | none | -8.83
+α-Be(OH)2(cr) + 2 H+ ⇌ Be2+ + 2 H2O | 6.69 | none | 6.87
+## Sc
+Sc3+ + H2O ⇌ ScOH2+ + H+ | -4.3 | none | -4.16
+Sc3+ + 2 H2O ⇌ Sc(OH)2+ + 2 H+ | -9.7 | none | -9.71
+Sc3+ + 3 H2O ⇌ Sc(OH)3 + 3 H+ | -16.1 | none | -16.08
+Sc3+ + 4 H2O ⇌ Sc(OH)4- + 4 H+ | -26 | none | -26.7
+2 Sc3+ + 2 H2O ⇌ Sc2(OH)2 4+ + 2 H+ | -6.0 | none | -6.02
+3 Sc3+ + 5 H2O ⇌ Sc3(OH)5 4+ + 5 H+ | -16.34 | none | -16.33
+Sc(OH)3(s) + 3 H+ ⇌ Sc3+ + 3 H2O | none | none | 9.17
+ScO(OH)(c) + 3 H+ ⇌ Sc3+ + 2 H2O | 9.4 | none | none
+## Y
+Y3+ + H2O ⇌ YOH2+ + H+ | -7.7 | none | -7.77
+Y3+ + 4 H2O ⇌ Y(OH)4- + 4 H+ | -36.5 | none | none
+2 Y3+ + 2 H2O ⇌ Y2(OH)2 4+ + 2 H+ | -14.23 | none | -14.1
+3 Y3+ + 5 H2O ⇌ Y3(OH)5 4+ + 5 H+ | -31.6 | none | -32.7
+Y(OH)3(s) + 3 H+ ⇌ Y3+ + 3 H2O | 17.5 | none | 17.32
+## La
+La3+ + H2O ⇌ LaOH2+ + H+ | -8.5 | none | -8.89
+2 La3+ + 2 H2O ⇌ La2(OH)2 4+ + 2 H+ | <=-17.5 | none | -17.57
+3 La3+ + 5 H2O ⇌ La3(OH)5 4+ + 5 H+ | <=-38.3 | none | -37.8
+La(OH)3(s) + 3 H+ ⇌ La3+ + 3 H2O | 20.3 | none | 19.72
+## Ce (columns: B&M | B&E; extraction of two-value rows uncertain)
+Ce3+ + H2O ⇌ CeOH2+ + H+ | -8.3 | none | -8.31
+Ce(OH)3(s) + 3 H+ ⇌ Ce3+ + 3 H2O | 19.9 | none | 18.5
+## Nd
+Nd3+ + H2O ⇌ NdOH2+ + H+ | -8.0 | none | -8.13
+Nd(OH)3(s) + 3 H+ ⇌ Nd3+ + 3 H2O | 18.6 | none | 17.89
+## Eu
+Eu3+ + H2O ⇌ EuOH2+ + H+ | -7.8 | none | -7.66
+Eu3+ + 2 H2O ⇌ Eu(OH)2+ + 2 H+ | none | none | -15.1
+Eu3+ + 3 H2O ⇌ Eu(OH)3 + 3 H+ | none | none | -23.7
+Eu3+ + 4 H2O ⇌ Eu(OH)4- + 4 H+ | none | none | -36.2
+Eu(OH)3(s) + 3 H+ ⇌ Eu3+ + 3 H2O | 17.5 | none | 16.48
+## Gd
+Gd3+ + H2O ⇌ GdOH2+ + H+ | -8.0 | none | -7.87
+Gd3+ + 4 H2O ⇌ Gd(OH)4- + 4 H+ | -34.4 | none | none
+Gd(OH)3(s) + 3 H+ ⇌ Gd3+ + 3 H2O | 15.6 | none | 17.20
+## Yb
+Yb3+ + H2O ⇌ YbOH2+ + H+ | -7.7 | none | -7.31
+Yb3+ + 4 H2O ⇌ Yb(OH)4- + 4 H+ | -32.7 | none | none
+Yb(OH)3(s) + 3 H+ ⇌ Yb3+ + 3 H2O | 14.7 | none | 15.35
+## Pr
+Pr3+ + H2O ⇌ PrOH2+ + H+ | -8.1 | none | -8.30
+Pr(OH)3(s) + 3 H+ ⇌ Pr3+ + 3 H2O | 19.5 | none | 18.57
+## Sm
+Sm3+ + H2O ⇌ SmOH2+ + H+ | -7.9 | none | -7.84
+Sm(OH)3(s) + 3 H+ ⇌ Sm3+ + 3 H2O | 16.5 | none | 17.19
+## Tb
+Tb3+ + H2O ⇌ TbOH2+ + H+ | -7.9 | none | -7.60
+Tb(OH)3(s) + 3 H+ ⇌ Tb3+ + 3 H2O | 16.5 | none | 16.33
+## Dy
+Dy3+ + H2O ⇌ DyOH2+ + H+ | -8.0 | none | -7.53
+Dy(OH)3(s) + 3 H+ ⇌ Dy3+ + 3 H2O | 15.9 | none | 16.26
+## Ho
+Ho3+ + H2O ⇌ HoOH2+ + H+ | -8.0 | none | -7.43
+Ho(OH)3(s) + 3 H+ ⇌ Ho3+ + 3 H2O | 15.4 | none | 15.60
+## Er
+Er3+ + H2O ⇌ ErOH2+ + H+ | -7.9 | none | -7.46
+Er3+ + 4 H2O ⇌ Er(OH)4- + 4 H+ | -32.6 | none | none
+Er(OH)3(s) + 3 H+ ⇌ Er3+ + 3 H2O | 15.0 | none | 15.79
+## Tm
+Tm3+ + H2O ⇌ TmOH2+ + H+ | -7.7 | none | -7.34
+Tm(OH)3(s) + 3 H+ ⇌ Tm3+ + 3 H2O | 15.0 | none | 15.56
+## Ga (B&M | B&E)
+Ga3+ + H2O ⇌ GaOH2+ + H+ | -2.6 | none | -2.897
+Ga3+ + 2 H2O ⇌ Ga(OH)2+ + 2 H+ | -5.9 | none | -6.694
+Ga3+ + 3 H2O ⇌ Ga(OH)3 + 3 H+ | -10.3 | none | -11.96
+Ga3+ + 4 H2O ⇌ Ga(OH)4- + 4 H+ | -16.6 | none | -16.588
+GaO(OH)(s) + H2O ⇌ Ga3+ + 3 OH- | -39.06 | none | -39.1
+## In
+In3+ + H2O ⇌ InOH2+ + H+ | -4.00 | none | -3.96
+In3+ + 2 H2O ⇌ In(OH)2+ + 2 H+ | -7.82 | none | -9.16
+In3+ + 3 H2O ⇌ In(OH)3 + 3 H+ | -12.4 | none | none
+In3+ + 4 H2O ⇌ In(OH)4- + 4 H+ | -22.07 | none | -22.05
+In(OH)3(s) ⇌ In3+ + 3 OH- | -36.92 | none | -36.92
+## Tl
+Tl+ + H2O ⇌ TlOH + H+ | none | none | -13.21
+1/2 Tl2O(s) + H+ ⇌ Tl+ + 1/2 H2O | none | none | 13.55
+Tl3+ + H2O ⇌ TlOH2+ + H+ | -0.62 | none | -0.22
+1/2 Tl2O3(s) + 3 H+ ⇌ Tl3+ + 3/2 H2O | -3.90 | none | -3.90
+## Sn
+Sn2+ + H2O ⇌ SnOH+ + H+ | -3.40 | none | -3.53
+Sn2+ + 2 H2O ⇌ Sn(OH)2 + 2 H+ | -7.06 | none | -7.68
+Sn2+ + 3 H2O ⇌ Sn(OH)3- + 3 H+ | -16.61 | none | -17.56
+3 Sn2+ + 4 H2O ⇌ Sn3(OH)4 2+ + 4 H+ | -6.88 | none | -5.60
+SnO(s) + 2 H+ ⇌ Sn2+ + H2O | 1.76 | none | 1.60
+Sn(OH)4 + H2O ⇌ Sn(OH)5- + H+ | none | none | -8.60
+Sn(OH)4 + 2 H2O ⇌ Sn(OH)6 2- + 2 H+ | none | none | -18.67
+SnO2(am) + 2 H2O ⇌ Sn(OH)4 | none | none | -7.22
+## Hg
+Hg2+ + H2O ⇌ HgOH+ + H+ | -3.40 | -3.40 | -3.40
+Hg2+ + 2 H2O ⇌ Hg(OH)2 + 2 H+ | -6.17 | -5.98 | -5.96
+Hg2+ + 3 H2O ⇌ Hg(OH)3- + 3 H+ | -21.1 | -21.1 | none
+HgO(s) + 2 H+ ⇌ Hg2+ + H2O | 2.56 | 2.37 | 2.37
+## Bi
+Bi3+ + H2O ⇌ BiOH2+ + H+ | -1.09 | none | -0.92
+Bi3+ + 2 H2O ⇌ Bi(OH)2+ + 2 H+ | -4 | none | -2.59
+Bi3+ + 3 H2O ⇌ Bi(OH)3 + 3 H+ | -8.86 | none | -8.78
+Bi3+ + 4 H2O ⇌ Bi(OH)4- + 4 H+ | -21.8 | none | -22.06
+6 Bi3+ + 12 H2O ⇌ Bi6(OH)12 6+ + 12 H+ | 1.34 | none | 0.98
+BiO1.5(s, α) + 3 H+ ⇌ Bi3+ + 1.5 H2O | none | none | 2.88
+## Pd (no B&M column)
+Pd2+ + 2 H2O ⇌ Pd(OH)2 + 2 H+ | none | none | -3.07
+## Zr
+Zr4+ + H2O ⇌ ZrOH3+ + H+ | 0.3 | none | 0.12
+Zr4+ + 2 H2O ⇌ Zr(OH)2 2+ + 2 H+ | (-1.7) | none | -0.18
+Zr4+ + 4 H2O ⇌ Zr(OH)4 + 4 H+ | -9.7 | none | -4.53
+Zr4+ + 6 H2O ⇌ Zr(OH)6 2- + 6 H+ | none | none | -30.5
+4 Zr4+ + 8 H2O ⇌ Zr4(OH)8 8+ + 8 H+ | 6.0 | none | 6.52
+Zr(OH)4(am) + 4 H+ ⇌ Zr4+ + 4 H2O | none | none | -2.97
+ZrO2(s) + 4 H+ ⇌ Zr4+ + 2 H2O | none | none | -5.37
+## Hf
+Hf4+ + H2O ⇌ HfOH3+ + H+ | -0.25 | none | -0.26
+Hf4+ + 4 H2O ⇌ Hf(OH)4 + 4 H+ | -10.7 | none | -3.75
+Hf4+ + 5 H2O ⇌ Hf(OH)5- + 5 H+ | -17.2 | none | none
+HfO2(am) + 4 H+ ⇌ Hf4+ + 2 H2O | none | none | -3.11
+## Ti (column assignment unclear in extraction)
+Ti3+ + H2O ⇌ TiOH2+ + H+ | -2.2 | none | -1.65
+TiO2+ + 2 H2O ⇌ TiO(OH)2 + 2 H+ | -5.49
+TiO2+ + 3 H2O ⇌ TiO(OH)3- + 3 H+ | -17.4
+TiO2(c) + 2 H2O ⇌ Ti(OH)4 | -4.8
+TiO2(s) + H2O ⇌ TiO(OH)2 | -9.02
+## Th (B&M | NEA Rand 2008 | Thoenen 2014 | B&E)
+Th4+ + H2O ⇌ ThOH3+ + H+ | -3.20 | -2.5 | -2.5 | -2.5
+Th4+ + 2 H2O ⇌ Th(OH)2 2+ + 2 H+ | -6.93 | -6.2 | -6.2 | -6.2
+Th4+ + 4 H2O ⇌ Th(OH)4 + 4 H+ | -15.9 | -17.4 | -17.4 | -17.4
+2 Th4+ + 2 H2O ⇌ Th2(OH)2 6+ + 2 H+ | -6.14 | -5.9 | -5.9 | -5.9
+4 Th4+ + 8 H2O ⇌ Th4(OH)8 8+ + 8 H+ | -21.1 | -20.4 | -20.4 | -20.4
+ThO2(am) + 4 H+ ⇌ Th4+ + 2 H2O | none | 8.8 | none | none
+ThO2(c) + 4 H+ ⇌ Th4+ + 2 H2O | 6.3 | none | none | none
+## U (U(IV): B&M | Thoenen 2014 | B&E | NEA Grenthe 2020 ; U(VI): B&M | NEA 1992 | NIST46 | B&E | NEA 2020)
+U4+ + H2O ⇌ UOH3+ + H+ | -0.65 | -0.54 | -0.58 | -0.54
+U4+ + 2 H2O ⇌ U(OH)2 2+ + 2 H+ | (-2.6) | -1.1 | -1.4 | -1.9
+U4+ + 3 H2O ⇌ U(OH)3+ + 3 H+ | (-5.8) | -4.7 | -5.1 | -5.2
+U4+ + 4 H2O ⇌ U(OH)4 + 4 H+ | (-10.3) | -10.0 | -10.4 | -10.0
+UO2(am,hyd) + 4 H+ ⇌ U4+ + 2 H2O | 1.5
+UO2 2+ + H2O ⇌ UO2OH+ + H+ | -5.8 | -5.2 | -5.9 | -5.13 | -5.25
+UO2 2+ + 2 H2O ⇌ UO2(OH)2 + 2 H+ | <=-10.3 | -12.15 (B&E)
+UO2 2+ + 3 H2O ⇌ UO2(OH)3- + 3 H+ | -19.2 | -20.25
+UO2 2+ + 4 H2O ⇌ UO2(OH)4 2- + 4 H+ | -33 | -32.40
+2 UO2 2+ + 2 H2O ⇌ (UO2)2(OH)2 2+ + 2 H+ | -5.62 | -5.62 | -5.58 | -5.68 | -5.62
+3 UO2 2+ + 5 H2O ⇌ (UO2)3(OH)5+ + 5 H+ | -15.63 | -15.55 | -15.6 | -15.75 | -15.55
+UO3·2H2O(cr) + 2 H+ ⇌ UO2 2+ + 3 H2O | 5.35 (NEA)
+## Np (B&M | NIST46 | B&E | NEA 2020)
+Np3+ + H2O ⇌ NpOH2+ + H+ | B&E -7.3 | NEA -6.8
+Np4+ + H2O ⇌ NpOH3+ + H+ | -1.49 | -1.5 | -1.31 | 0.5
+Np4+ + 4 OH- ⇌ NpO2(am,hyd) + 2 H2O | 52 | 54.9 | 57.5 | 56.7
+NpO2+ + H2O ⇌ NpO2(OH) + H+ | -8.85 | B&E -10.7 | NEA -11.3
+NpO2+ + H2O ⇌ NpO2(OH)(am,fresh) + H+ | -4.7 | B&E -5.21 | NEA -5.3
+NpO2 2+ + H2O ⇌ NpO2(OH)+ + H+ | -5.15 | -5.12 | -5.1 | -5.1
+2 NpO2 2+ + 2 H2O ⇌ (NpO2)2(OH)2 2+ + 2 H+ | -6.39 | -6.39 | -6.2 | -6.2
+## Pu (condensed by the fetcher: B&M | later compilations)
+Pu3+ + H2O ⇌ PuOH2+ + H+ | -7.0 | -6.9
+Pu3+ → Pu(OH)3(cr) (formation, 3 H+ released) | -19.65 | -15.8 / -15
+Pu4+ + H2O ⇌ PuOH3+ + H+ | -0.5 | -0.7 / 0.6 (NEA)
+Pu4+ + 4 OH- → PuO2(am,hyd) | 49.5 | 47.9 / 58.3 (NEA)
+PuO2+ + H2O → PuO2(OH)(am) + H+ | -5.4 | -5.0
+PuO2 2+ + H2O ⇌ PuO2OH+ + H+ | -5.6 | -5.36 / -5.5
+PuO2 2+ → PuO2(OH)2(am,hyd) | 22.8 (OH form)
+## Am (NIST46 | B&E | NEA 2020)
+Am3+ + H2O ⇌ AmOH2+ + H+ | -6.5 | -7.22 | -7.2
+Am3+ + 2 H2O ⇌ Am(OH)2+ + 2 H+ | -14.1 | -14.9 | -15.1
+Am3+ + 3 H2O ⇌ Am(OH)3 + 3 H+ | -25.7 | -26.0 | -26.2
+Am3+ + 3 H2O ⇌ Am(OH)3(am) + 3 H+ | -16.9 | -16.9 | -16.9
+## Cm (single recommended column)
+Cm3+ + H2O ⇌ CmOH2+ + H+ | -7.66
+Cm3+ + 2 H2O ⇌ Cm(OH)2+ + 2 H+ | -15.9
+Cm3+ + 3 H2O ⇌ Cm(OH)3(s) + 3 H+ | -13.9
+## Bk
+Bk3+ + 3 H2O ⇌ Bk(OH)3(s) + 3 H+ | -13.5
+## Cf
+Cf3+ + 3 H2O ⇌ Cf(OH)3(s) + 3 H+ | -13.0
+## Ra (Nordstrom 1990 | B&E)
+Ra2+ + H2O ⇌ RaOH+ + H+ | -13.49 | -13.49
+## Rb, Cs: "No values found" in the compilation
+## V(V) (B&M; B&E where ±)
+VO2+ + 2 H2O ⇌ VO(OH)3 + H+ | -3.3 (B&M)
+VO2+ + H2O ⇌ VO2OH + H+ | -3.25 (B&E)
+VO2+ + 2 H2O ⇌ VO2(OH)2- + 2 H+ | -7.3 (B&M) | -7.18 (B&E)
+VO2+ + 3 H2O ⇌ VO2(OH)3 2- + 3 H+ | -15.74 (B&E)
+VO2+ + 4 H2O ⇌ VO2(OH)4 3- + 4 H+ | -30.03 (B&E)
+10 VO2+ + 14 H2O ⇌ (VO2)10(OH)14 4- + 14 H+ | -10.5 (B&E)
+V2O5(s) + 2 H+ ⇌ 2 VO2+ + H2O | -0.64 (B&E) ; ½V2O5 -0.66 (B&M)
+## Mo (B&M a | Crea 2017)
+MoO4 2- + H+ ⇌ HMoO4- | 3.89 (B&M) | 4.24 | 4.47 (Crea 2017)
+MoO4 2- + 2 H+ ⇌ H2MoO4 | 7.50 (B&M) | 8.12 (Crea 2017)
+7 MoO4 2- + 8 H+ ⇌ Mo7O24 6- + 4 H2O | 57.74 (B&M) | 51.93 (Crea 2017)
+MoO3(s) + H2O ⇌ MoO4 2- + 2 H+ | -12.06 (B&M)
+## W
+WO4 2- + H+ ⇌ HWO4- | 3.6
+WO4 2- + 2 H+ ⇌ H2WO4 | 5.8
+6 WO4 2- + 7 H+ ⇌ HW6O21 5- + 3 H2O | 63.83
+## Sb (B&M | Filella & May 2003)
+Sb(OH)3 + H+ ⇌ Sb(OH)2+ + H2O | 1.41 | 1.371
+Sb(OH)3 + H2O ⇌ Sb(OH)4- + H+ | -11.82 | -11.70
+0.5 Sb2O3(s) + 1.5 H2O ⇌ Sb(OH)3 | -4.24
+Sb(OH)5 + H2O ⇌ Sb(OH)6- + H+ | -2.72
+## Te (B&M | Filella & May 2019)
+H2TeO3 ⇌ HTeO3- + H+ | -2.68
+HTeO3- ⇌ TeO3 2- + H+ | -9.928 (as TeO3 2- + H+ ⇌ HTeO3-: 9.928)
+TeO2(s) + H2O ⇌ H2TeO3 | -4.709
+TeO(OH)5- + H+ ⇌ Te(OH)6 | 7.68 | 7.696
+TeO2(OH)4 2- + H+ ⇌ TeO(OH)5- | 10.83
+## Ge (B&M | Wood & Samson 2006 | Filella & May 2023)
+Ge(OH)4 ⇌ GeO(OH)3- + H+ | -9.31 | -9.32 | -9.099
+Ge(OH)4 ⇌ GeO2(OH)2 2- + 2 H+ | -21.9
+GeO2(s, hexa) + 2 H2O ⇌ Ge(OH)4 | -1.35 | -1.373
+## Si (B&M | Thoenen 2014)
+Si(OH)4 ⇌ SiO(OH)3- + H+ | -9.86 | -9.81
+Si(OH)4 ⇌ SiO2(OH)2 2- + 2 H+ | -22.92 | -23.14
+SiO2(quartz) + 2 H2O ⇌ Si(OH)4 | -4.0 | -3.739
+SiO2(am) + 2 H2O ⇌ Si(OH)4 | -2.714
+## As (B&M | Nordstrom & Archer 2003 | Nordstrom 2014)
+As(OH)4- + H+ ⇌ As(OH)3 + H2O | 9.29 | 9.17 | 9.24
+H2AsO4- + H+ ⇌ H3AsO4 | 2.24 | 2.26 | 2.25
+HAsO4 2- + H+ ⇌ H2AsO4- | 6.93 | 6.98
+AsO4 3- + H+ ⇌ HAsO4 2- | 11.51 | 11.58
+## Se (B&M | NEA Olin 2005 | Thoenen 2014)
+SeO3 2- + H+ ⇌ HSeO3- | 8.50 | 8.36 | 8.36
+HSeO3- + H+ ⇌ H2SeO3 | 2.75 | 2.64 | 2.64
+SeO4 2- + H+ ⇌ HSeO4- | 1.360 | 1.75 | 1.75
+## Nb (B&M | Filella & May 2020)
+Nb(OH)5 + H+ ⇌ Nb(OH)4+ + H2O | ~-0.6 | 1.603
+Nb(OH)5 + H2O ⇌ Nb(OH)6- + H+ | ~-4.8 | -4.951
+Nb(OH)5(am,s) ⇌ Nb(OH)5 | -7.510 (F&M)
+## Ta
+Ta(OH)5 + H2O ⇌ Ta(OH)6- + H+ | ~-9.6
+Ta(OH)5(s) ⇌ Ta(OH)5 | -5.295
+Ta2O5(s) + 5 H2O ⇌ 2 Ta(OH)5 | -20.00
+## Os(VIII)
+OsO2(OH)3(O-) + H+ ⇌ OsO2(OH)4 | 12.2

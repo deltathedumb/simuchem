@@ -1,0 +1,140 @@
+package vitra.core;
+
+import java.util.*;
+
+/** Laboratory operations, one method per core operation, with the lab supplying vessel slots. */
+public final class Ops {
+  private Ops() {}
+  public static final int MIX = 0, CLEAR = 1, DECANT = 2, FILTER = 3;
+  private static Object[] v(Object... a) { return a; }
+  private static int reagent(String id) {
+    int r = Sim.cat.reagent(id);
+    if (r < 0) throw new VitraException("The reagent " + id + " is not provided by any loaded module.");
+    return r;
+  }
+  public static void dose(Lab l, Vessel b, String id, double vol, double M, double t) { Sim.op("dose", l, v(b), reagent(id), vol, M, t); }
+  /** Dispenses an element from the stockroom: form 0 as stocked, 1 as its compound; amount in mmol of the element. */
+  public static void element(Lab l, Vessel b, int z, int form, double mmol) { Sim.op("element", l, v(b), z, form, mmol); }
+  /** A superheavy element from an accelerator run of the given beam time. Returns {mmol delivered, atoms made, atoms transferred, atoms of the element present, mmol}. */
+  public static double[] beam(Lab l, Vessel b, int z, double hours) { return Sim.op("element", l, v(b), z, 2, hours); }
+  /** [total Bq, decay heat W, n, then (Z, Bq, mmol) per radioelement]. */
+  public static double[] radiation(Vessel b) { return Sim.op("radiation", null, v(b)); }
+  public static void weigh(Lab l, Vessel b, String id, double mg) { Sim.op("weigh", l, v(b), reagent(id), mg); }
+  public static void transfer(Lab l, Vessel b, Vessel d, double vol, int mode, double retention) { Sim.op("transfer", l, v(b, d), vol, mode, retention); }
+  public static void moveCake(Lab l, Vessel b, Vessel d, double fraction) { Sim.op("moveCake", l, v(b, d), fraction); }
+  public static void evaporate(Lab l, Vessel b, Vessel d, double vol) { if (d == null) Sim.op("evaporate", l, v(b), vol, 0); else Sim.op("evaporate", l, v(b, d), vol, 1); }
+  public static double delivered(String meter, double vol) { return Sim.op("delivered", null, v(), Sim.cat.meter(meter), vol)[0]; }
+  /** Applies the optional delivery error model; advances the lab's seeded random state. */
+  public static double metered(Lab l, String meter, double vol, double t) {
+    var st = l.metrology; double corr = st.corrections.getOrDefault(machineKey(meter, vol), 0.0);
+    double[] o = Sim.op("metered", null, v(), Sim.cat.meter(meter), vol, t, st.active ? 1 : 0, st.seed, corr);
+    if (st.active) st.seed = (long) o[1];
+    return o[0];
+  }
+  public static String machineKey(String meter, double vol) { return meter + ":" + Fmt.num(vol, 5); }
+  public static double[] replicate(Lab l, String meter, double vol, double t, int count, double readability) {
+    double[] o = Sim.op("replicate", null, v(), Sim.cat.meter(meter), vol, t, count, readability, l.metrology.seed);
+    l.metrology.seed = (long) o[0]; return o;
+  }
+  public static double openValve(Lab l, Lab.Burette u, Vessel b, double amount) { return Sim.op("openValve", l, v(u.tube, u.tip, b), amount)[0]; }
+  public static double[] titrate(Lab l, Vessel b, String id, double M, double total, double step, double t, boolean apply) { return titrate(l, b, id, M, total, step, t, apply, 10); }
+  /** wait: seconds after each increment while reactions continue (the bench clock advances when applied). */
+  public static double[] titrate(Lab l, Vessel b, String id, double M, double total, double step, double t, boolean apply, double wait) {
+    double[] o = Sim.op("titrate", l, v(b), reagent(id), M, total, step, t, apply ? 1 : 0, wait);
+    if (apply && l != null) l.seconds += Math.ceil(total / step - 1e-10) * wait;
+    return o;
+  }
+  /** Settle every solid at its equilibrium amount at once. */
+  public static void equilibrate(Vessel b) { Sim.op("equilibrate", null, v(b)); }
+  /** Solids still changing: per entry phase, amount now, target, seconds to go, nucleation 0..1, kind (1 growth, 2 dissolution, 3 waiting to nucleate). */
+  public static double[] solids(Vessel b) { return Sim.has("solids") ? Sim.op("solids", null, v(b)) : new double[0]; }
+  /** Slow reactions running: per entry oxidant couple, reductant couple, electron-mmol/s, electrons per equation, seconds to finish. */
+  public static double[] reactions(Vessel b) { return Sim.has("reactions") ? Sim.op("reactions", null, v(b)) : new double[0]; }
+  public static double[] samplePoint(Vessel b, double x, double path) { return Sim.op("samplePoint", null, v(b), x, path); }
+  /** Advances every vessel (and pump) by seconds. Returns recorded points of the watched vessel, or null. */
+  public static double[] timedRun(Lab l, double sec, Vessel watch, double path) {
+    Object[] args = new Object[l.b.size() + l.pumps.size()];
+    int i = 0; for (Vessel x : l.b) args[i++] = x;
+    for (Pump p : l.pumps) { p.set("from", l.b.indexOf(l.vessel(p.from))); p.set("to", l.b.indexOf(l.vessel(p.to))); args[i++] = p; }
+    double[] o = Sim.op("timedRun", l, args, l.b.size(), l.pumps.size(), sec, l.ppm, watch == null ? 0 : l.b.indexOf(watch), watch == null ? 0 : 1, path);
+    if (!l.beams.isEmpty()) runBeams(l, sec);
+    if (!l.lines.isEmpty() || !l.feeds.isEmpty()) runGas(l, sec);
+    return watch == null ? null : o;
+  }
+  /** Gas lines carry what each source vented through its tube during the step; cylinders feed their vessels. */
+  static void runGas(Lab l, double sec) {
+    l.lines.removeIf(g -> l.vessel(g.from()) == null || l.vessel(g.to()) == null);
+    for (Lab.GasLine g : l.lines) Sim.op("gasline", l, new Object[]{l.vessel(g.from()), l.vessel(g.to())}, g.intoLiquid() ? 1 : 0, sec);
+    l.feeds.removeIf(f -> l.vessel(f.to) == null);
+    for (Lab.GasFeed f : l.feeds) if (f.mlPerMin > 0) f.delivered += Sim.op("gasfeed", l, v(l.vessel(f.to)), Sim.cat.gas(f.gas), f.mlPerMin, sec, f.intoLiquid ? 1 : 0)[0];
+  }
+  /** Fits a closure (Vessel.CLOSURES index); a delivery tube through it vents the vessel into a gas line. */
+  public static void close(Lab l, Vessel b, int closure, boolean tube) { Sim.op("close", l, v(b), closure, tube ? 1 : 0); }
+  /** Joins two vessels with a delivery tube: the source is stoppered (rubber stopper with a tube) if it is open. */
+  public static void connect(Lab l, Vessel from, Vessel to, boolean intoLiquid) {
+    if (from == to) throw new VitraException("Choose two different vessels.");
+    if (l.lineFrom(from.id) != null) throw new VitraException(from.id + " already has a delivery tube.");
+    close(l, from, from.sealed() ? from.closure() : 3, true);
+    l.lines.add(new Lab.GasLine(from.id, to.id, intoLiquid && to.v() > 0));
+  }
+  public static void disconnect(Lab l, Vessel from) {
+    Lab.GasLine g = l.lineFrom(from.id); if (g == null) throw new VitraException(from.id + " has no delivery tube.");
+    l.lines.remove(g); close(l, from, from.closure(), false);
+  }
+  /** Headspace: {pressure atm, volume mL, partial pressure of every gas (atm)}. */
+  public static double[] head(Vessel b) { return Sim.op("head", null, v(b)); }
+  /** Online beams: atoms made during the step arrive (after the gas-jet transfer) in their vessels. */
+  static void runBeams(Lab l, double sec) {
+    for (var it = l.beams.iterator(); it.hasNext(); ) {
+      Lab.Beam x = it.next(); Vessel b = l.vessel(x.vessel);
+      if (b == null || x.secondsLeft <= 0) { it.remove(); continue; }
+      double dt = Math.min(sec, x.secondsLeft); x.secondsLeft -= dt;
+      if (b.v() > 0) { double[] r = Sim.op("element", l, v(b), x.z, 3, dt / 3600); x.made += r[1]; x.delivered += r[2]; }
+      if (x.secondsLeft <= 0) it.remove();
+    }
+  }
+  public static double[] lineInfo(Lab l, Pump p) { return Sim.op("lineInfo", null, v(l.vessel(p.from), l.vessel(p.to), p)); }
+  public static double drain(Lab l, Pump p, Vessel d, double vol) { return Sim.op("drain", l, v(p, d), vol)[0]; }
+  public static double[] centrifuge(Lab l, Vessel b, double rpm, double radius, double sec, double diameter, double contrast) {
+    return Sim.op("centrifuge", l, v(b), rpm, radius, sec, diameter, contrast);
+  }
+  public static double[] filtration(Lab l, Vessel b, Vessel d, boolean vacuum, double pore, double particle, double dp, double area, double vol) {
+    return Sim.op("filtration", l, v(b, d), vacuum ? 1 : 0, pore, particle, dp, area, vol);
+  }
+  public static double[] heatRun(Lab l, Vessel b, Vessel receiver, double sec, double power, double eff, double loss, double coolant, double inlet, double hold) {
+    return receiver == null ? Sim.op("heatRun", l, v(b), sec, power, eff, loss, 0, 0, 25, hold)
+        : Sim.op("heatRun", l, v(b, receiver), sec, power, eff, loss, 1, coolant, inlet, hold);
+  }
+  public static double[] calorimetry(Lab l, Vessel a, Vessel src, int mode, String salt, double mg, double ml, double cup, double loss,
+                                     double ambient, double lag, double delay, double sec, double power) {
+    int r = salt == null ? -1 : reagent(salt);
+    Object[] args = src == null ? v(a) : v(a, src);
+    return Sim.op("calorimetry", l, args, mode, r, mg, ml, cup, loss, ambient, lag, delay, sec, power);
+  }
+  public static double[] cellRun(Lab l, Vessel left, Vessel right, String L, String R, double load, double internal, double sec) {
+    return Sim.op("cellRun", l, v(left, right), Sim.cat.electrode(L), Sim.cat.electrode(R), load, internal, sec, left.id, right.id);
+  }
+  public static double potential(Vessel b, String electrode) { return Sim.op("potential", null, v(b), Sim.cat.electrode(electrode), b.id)[0]; }
+  public static double[] optics(Vessel b, Vessel blank, double nm, double path) {
+    return blank == null ? Sim.op("optics", null, v(b), nm, path, 0) : Sim.op("optics", null, v(b, blank), nm, path, 1);
+  }
+  /** r, g, b (0–255), opacity, and the color of the dominant solid. */
+  public static double[] shade(Vessel b) { return Sim.op("shade", null, v(b)); }
+  public static double rotation(Vessel b, double path) { return Sim.op("rotation", null, v(b), path)[0]; }
+  public static void addTol(Lab l, Vessel b, double ml, double t) { Sim.op("addTol", l, v(b), ml, t); }
+  public static void addSolvent(Lab l, Vessel b, double ml) { Sim.op("addSolvent", l, v(b), ml); }
+  public static double[] extract(Lab l, Vessel b, double sec, double rate) { return Sim.op("extract", l, v(b), sec, rate); }
+  public static void moveOrganic(Lab l, Vessel b, Vessel d, double ml) { Sim.op("moveOrganic", l, v(b, d), ml); }
+  public static double[] tolInfo(Vessel b) { return Sim.op("tolInfo", null, v(b)); }
+  public static double[] tolCurves() { return Sim.op("tolCurves", null, v()); }
+  public static final String[] LC_KEYS = {"length", "diam", "particle", "flow", "phi0", "phi1", "ramp", "ph", "run", "volume", "wave", "plates", "stationary"};
+  public static final double[] LC_DEFAULTS = {150, 4.6, 5, 1, 15, 75, 10, 3, 15, 10, 260, 1, 1};
+  public static double[] lcRun(Vessel b, double[] method) { return Sim.op("lcRun", null, v(b), method); }
+  public static double[] collectLC(Lab l, Vessel b, Vessel d, double[] method, double start, double end) {
+    double[] p = Arrays.copyOf(method, 15); p[13] = start; p[14] = end; return Sim.op("collectLC", l, v(b, d), p);
+  }
+  public static double[] couples(Vessel b) { return Sim.op("couples", null, v(b)); }
+  public static void scale(Vessel b, double f) { Sim.op("scale", null, v(b), f); }
+  public static double[] binding(Vessel b) { return Sim.op("binding", null, v(b)); }
+  public static double[] vle(double x) { return Sim.op("vle", null, v(), x); }
+}

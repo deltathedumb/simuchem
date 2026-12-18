@@ -1,0 +1,44 @@
+# Longest-lived isotopes: Wikipedia, "List of elements by stability of isotopes" (stored copy 2026-12-14)
+#   https://en.wikipedia.org/wiki/List_of_elements_by_stability_of_isotopes
+# Isotopes labs actually hold: Wikipedia, "List of radioactive nuclides by half-life" (stored copy 2026-11-02)
+#   https://en.wikipedia.org/wiki/List_of_radioactive_nuclides_by_half-life
+# Decay modes are standard nuclear data (NUBASE/NNDC) and were not re-fetched here.
+# symbol|longest-lived isotope|its half-life|isotope a lab holds|its half-life
+Tc|97|4.21e6 y|99|2.111e5 y (page shows 211.1 in a thousands-of-years column)
+Pm|145|17.7 y|147|2.6234 y (not listed on the page)
+Po|209|124 y|210|138.376 d
+At|210|8.1 h|211|7.214 h
+Rn|222|3.823 d|222|3.8235 d
+Fr|223|22 min|223|22.00 min
+Ra|226|1.60e3 y|226|1600 y
+Ac|227|21.772 y|227|21.772 y
+Th|232|1.405e10 y|232|14.05e9 y
+Pa|231|3.27e4 y|231|32.76e3 y
+U|238|4.468e9 y|238|4.468e9 y
+Np|237|2.14e6 y|237|2.144e6 y
+Pu|244|8.13e7 y|239|24110 y
+Am|243|7.35e3 y|241|432.2 y
+Cm|247|1.56e7 y|244|18.10 y
+Bk|247|1.38e3 y|249|330 d
+Cf|251|900 y|252|2.645 y
+Es|252|1.293 y|253|20.47 d
+Fm|257|100.5 d|257|100.5 d
+Md|258|51.6 d
+No|259|58 min
+Lr|266|11 h
+Rf|267|48 min
+Db|268|16 h
+Sg|269|13 min
+Bh|270|2.4 min
+Hs|269|13 s
+Mt|278|4.5 s
+Ds|281|14 s
+Rg|282|100 s
+Cn|285|28 s
+Nh|286|9.5 s
+Fl|289|1.9 s
+Mc|290|650 ms
+Lv|293|57 ms
+Ts|294|51 ms
+Og|294|690 us
+Bi|209|2.01e19 y (treated as stable)

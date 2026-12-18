@@ -1,0 +1,4394 @@
+# script 0
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B Gly 29.7 0.6763
+dose C KAc 24.67 0.5896
+print A
+print B
+print C
+# script 1
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 60
+transfer C B 16.78 clear
+dose A HAc 15.2 0.9332
+print A
+print B
+print C
+# script 2
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C Gly 22.86 0.2514
+dose B Glc 6.33 0.52
+run 600
+dose B MnSO4 29.64 0.9085
+transfer C B 11.49 clear
+print A
+print B
+print C
+# script 3
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 600
+transfer C A 8.25 clear
+run 600
+print A
+print B
+print C
+# script 4
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh B CoNit 283.9
+transfer C A 14.24 decant
+dose B Van 33.57 0.0352
+weigh B mAl 94.5
+print A
+print B
+print C
+# script 5
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C mPb 97.0
+dose C SrCl2 37.43 0.6308
+dose B NaBz 1.33 0.8188
+run 5
+weigh A mAl 179.6
+weigh A Na2EDTA 113.5
+print A
+print B
+print C
+# script 6
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A AgNO3 17.49 0.7226
+dose B SrCl2 7.7 0.6793
+dose A HAc 2.59 0.9203
+dose A CO2 29.66 0.0533
+print A
+print B
+print C
+# script 7
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A AmmS 6.91 0.0555
+dose C K2Cr2O7 29.96 0.0523
+print A
+print B
+print C
+# script 8
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B Na3P 22.51 0.2452
+dose B AlCl3 34.64 0.7112
+dose A HNO3 26.77 1.9799
+dose B HLac 21.21 0.7854
+print A
+print B
+print C
+# script 9
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A MgSO4 11.1 0.614
+dose A Van 22.76 0.0063
+dose A HLac 7.29 0.114
+weigh C mZn 298.4
+dose B KOH 10.78 3.5965
+print A
+print B
+print C
+# script 10
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer C A 11.44 decant
+dose C CuSO4 6.89 0.3971
+dose C NaBz 4.43 0.1199
+dose A H3PO4 9.48 0.5303
+dose B NiSO4 26.03 0.2282
+run 600
+print A
+print B
+print C
+# script 11
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A ZnNit 24.06 0.8838
+run 5
+run 60
+dose C H2Tart 24.81 0.3038
+run 60
+print A
+print B
+print C
+# script 12
+new A beaker 250
+new B flask 250
+new C beaker 250
+set B rpm 0
+set C rpm 300
+print A
+print B
+print C
+# script 13
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C Na2EDTA 3.88 0.0747
+dose C KOH 9.55 3.0038
+dose B FeNit 28.92 0.1569
+dose A KNO3 5.75 0.0989
+set C target 15
+print A
+print B
+print C
+# script 14
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A BaNit 236.1
+run 60
+dose C NaFm 29.06 0.7334
+dose B Bz 12.57 0.0049
+dose B CoCl2 17.68 0.6856
+run 600
+print A
+print B
+print C
+# script 15
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B Glc 39.91 0.1636
+dose A HNO3 36.54 4.1264
+transfer A C 29.24 clear
+dose C Bz 13.85 0.0038
+dose A NiCl2 39.48 0.9695
+dose B PbNit 10.7 0.5239
+print A
+print B
+print C
+# script 16
+new A beaker 250
+new B flask 250
+new C beaker 250
+set B air 1
+transfer C A 5.2 clear
+weigh C NaFm 706.0
+print A
+print B
+print C
+# script 17
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A NaFm 11.68 0.2686
+transfer B C 19.79 clear
+run 600
+print A
+print B
+print C
+# script 18
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer C A 16.45 mix
+dose C FeSO4 39.11 0.6421
+print A
+print B
+print C
+# script 19
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C MP 36.36 0.0057
+dose A HCl 16.71 1.3932
+print A
+print B
+print C
+# script 20
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A mCu 120.0
+weigh A mAl 224.6
+weigh A mNi 242.2
+dose C Fru 17.94 0.2686
+weigh B mMg 291.9
+transfer B A 27.26 decant
+print A
+print B
+print C
+# script 21
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer B C 27.75 clear
+dose C KH2P 2.07 0.0982
+print A
+print B
+print C
+# script 22
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B KNO3 27.32 0.7917
+set A rpm 0
+run 60
+dose B CoNit 19.23 0.0218
+print A
+print B
+print C
+# script 23
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B CrNit 18.27 0.4365
+dose C HCOOH 19.87 0.5478
+print A
+print B
+print C
+# script 24
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B LiCl 14.01 0.9494
+dose C FeNit 21.21 0.9221
+dose A FeNit 24.25 0.8512
+dose C K2Cr2O7 4.48 0.0241
+print A
+print B
+print C
+# script 25
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C mAl 23.1
+dose C FeSO4 34.41 0.2294
+dose B KH2P 15.15 0.5076
+set B rpm 900
+run 5
+print A
+print B
+print C
+# script 26
+new A beaker 250
+new B flask 250
+new C beaker 250
+set B rpm 900
+dose A NH4Cl 11.48 0.5596
+print A
+print B
+print C
+# script 27
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C MgSO4 11.95 0.7257
+weigh C mAg 224.1
+transfer C A 22.85 decant
+dose C KMnO4 27.16 0.076
+dose A NaNO3 38.35 0.3669
+print A
+print B
+print C
+# script 28
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A KI 38.47 0.1445
+dose B Gly 15.01 0.9193
+set C target 60
+set C target 60
+weigh A mAg 98.3
+print A
+print B
+print C
+# script 29
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A NaAc 13.92 0.1585
+dose A MgSO4 8.31 0.7132
+transfer A B 28.26 decant
+transfer A C 6.15 mix
+dose B HLac 13.52 0.5853
+print A
+print B
+print C
+# script 30
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C Na2EDTA 38.34 0.0608
+dose B NaLac 25.16 0.3305
+print A
+print B
+print C
+# script 31
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C mMnO2 163.9
+run 600
+dose B FeCl3 21.47 0.0652
+dose C HLac 5.62 0.9229
+dose A KOH 16.31 2.8112
+weigh B MgCl2 536.6
+print A
+print B
+print C
+# script 32
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A KSCN 27.12 0.1101
+run 60
+dose B NH4NO3 3.52 0.7835
+print A
+print B
+print C
+# script 33
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C NiCl2 3.35 0.2156
+run 60
+print A
+print B
+print C
+# script 34
+new A beaker 250
+new B flask 250
+new C beaker 250
+set A target 15
+dose A H3PO4 19.19 0.802
+weigh C mPb 104.3
+weigh B mMnO2 154.6
+run 600
+dose A K2Cr2O7 38.33 0.076
+print A
+print B
+print C
+# script 35
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B Boric 17.68 0.2051
+transfer A C 3.9 clear
+dose B CuCl2 9.94 0.709
+print A
+print B
+print C
+# script 36
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A AlHyd 443.6
+dose A FeNit 23.61 0.6522
+weigh C mAl 212.3
+dose A NaHCO3 33.58 0.6061
+dose A H3PO4 6.48 0.7
+run 600
+print A
+print B
+print C
+# script 37
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A mFe 248.1
+weigh B Na2EDTA 457.3
+dose B I2sol 29.1 0.0233
+weigh A Bz 563.3
+dose A KAc 17.32 0.2762
+print A
+print B
+print C
+# script 38
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C mMg 131.8
+dose A Na3P 34.99 0.3884
+dose C KNO3 24.99 0.5892
+dose B FeCl2 14.17 0.0894
+dose C NaCit 9.67 0.6234
+print A
+print B
+print C
+# script 39
+new A beaker 250
+new B flask 250
+new C beaker 250
+set C target 60
+dose A MgCl2 39.66 0.0774
+dose C I2sol 14.37 0.0226
+dose C HCl 12.02 3.4965
+dose A NaF 31.08 0.654
+weigh B mAl 195.3
+print A
+print B
+print C
+# script 40
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A H2Ox 23.03 0.426
+set A rpm 900
+dose A KIO3 9.31 0.0242
+weigh A CaOx 587.1
+set A target 80
+print A
+print B
+print C
+# script 41
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A NaHCO3 3.14 0.5344
+set C air 0
+dose B AlCl3 10.03 0.2873
+dose B PbNit 37.74 0.5029
+dose B Van 9.62 0.0018
+print A
+print B
+print C
+# script 42
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C Boric 9.05 0.1282
+dose A KIO3 12.52 0.23
+weigh C mCu 205.1
+dose C HCOOH 2.32 0.5212
+dose A CoNit 14.85 0.3533
+print A
+print B
+print C
+# script 43
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A mAg 112.2
+run 60
+print A
+print B
+print C
+# script 44
+new A beaker 250
+new B flask 250
+new C beaker 250
+set C air 0
+dose C NaOH 14.63 5.8528
+dose A H2O2 3.99 1.6485
+weigh B mPb 128.7
+transfer A C 2.3 decant
+print A
+print B
+print C
+# script 45
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh B CaCl2 724.0
+dose A CrNit 31.73 0.4484
+dose B H3Cit 37.24 0.9144
+dose C Urea 5.01 0.6983
+print A
+print B
+print C
+# script 46
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B ZnNit 26.41 0.0714
+dose C AlCl3 17.66 0.7872
+print A
+print B
+print C
+# script 47
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B BaCl2 3.06 0.959
+dose B NaH2P 24.37 0.8249
+set B rpm 300
+print A
+print B
+print C
+# script 48
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C Suc 39.12 0.6451
+weigh B mNi 143.7
+dose B CuNit 31.22 0.3661
+print A
+print B
+print C
+# script 49
+new A beaker 250
+new B flask 250
+new C beaker 250
+set C rpm 300
+run 60
+print A
+print B
+print C
+# script 50
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B AmmS 19.19 0.4679
+dose C K2HP 36.39 0.2613
+set A target 60
+dose C AmmS 30.13 0.66
+run 60
+weigh C mMnO2 139.1
+print A
+print B
+print C
+# script 51
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C Van 29.83 0.0366
+weigh A mFe 73.9
+set A target 80
+dose B FeCl2 36.74 0.3132
+weigh B MP 254.3
+print A
+print B
+print C
+# script 52
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A NaAc 18.73 0.132
+run 60
+print A
+print B
+print C
+# script 53
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B Glc 30.16 0.9263
+transfer C A 14.93 decant
+run 5
+weigh B mZn 94.4
+dose C CaCl2 1.37 0.4177
+weigh C CuSO4 700.7
+print A
+print B
+print C
+# script 54
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C Na2EDTA 13.78 0.0868
+transfer B C 18.34 clear
+dose B LiOH 20.64 0.5817
+dose B Suc 35.89 0.5483
+weigh C mMg 66.8
+dose B CuNit 23.91 0.5206
+print A
+print B
+print C
+# script 55
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B SrCl2 26.33 0.6834
+transfer C A 25.47 decant
+dose C HCOOH 36.79 0.9934
+print A
+print B
+print C
+# script 56
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A KH2P 31.37 0.213
+dose B Na2EDTA 33.64 0.0075
+set B rpm 900
+print A
+print B
+print C
+# script 57
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B Glc 6.57 0.8822
+transfer C A 8.74 clear
+dose C Caf 32.16 0.0271
+dose C NaAc 4.03 0.913
+dose B K2HP 37.08 0.8601
+print A
+print B
+print C
+# script 58
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A H2Ox 39.34 0.4282
+dose B Van 26.16 0.0341
+dose A HAc 13.6 0.2873
+dose A NaHS 32.6 0.8548
+print A
+print B
+print C
+# script 59
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A KSCN 29.57 0.2121
+weigh A mZn 105.4
+dose A NiCl2 30.38 0.1542
+transfer B C 11.38 decant
+dose A K2Cr2O7 6.87 0.2977
+dose A Boric 14.74 0.4245
+print A
+print B
+print C
+# script 60
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 600
+set C rpm 0
+transfer A C 20.35 mix
+print A
+print B
+print C
+# script 61
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A mAg 131.6
+dose C ZnSO4 37.05 0.5365
+dose A HLac 27.7 0.3904
+dose C NaHCO3 25.71 0.6231
+weigh A Suc 414.0
+print A
+print B
+print C
+# script 62
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer A C 20.19 decant
+weigh A K2Cr2O7 757.5
+dose A NH4NO3 27.44 3.3988
+dose B NH4Cl 2.86 0.1248
+dose A NaNO3 14.77 0.2558
+dose A HCOOH 7.53 0.1482
+print A
+print B
+print C
+# script 63
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A KIO3 12.72 0.1313
+dose B CuSO4 27.88 0.8373
+dose A Urea 32.0 0.3926
+print A
+print B
+print C
+# script 64
+new A beaker 250
+new B flask 250
+new C beaker 250
+set A target 60
+run 60
+weigh B mNi 259.9
+dose B FeNit 7.75 0.8093
+print A
+print B
+print C
+# script 65
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer B C 13.32 decant
+dose A CrNit 1.31 0.4645
+set B air 1
+dose A BaCl2 32.78 0.7399
+print A
+print B
+print C
+# script 66
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C Urea 20.8 0.8943
+dose A KBr 32.75 0.1586
+dose C BaCl2 27.49 0.2357
+print A
+print B
+print C
+# script 67
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C NH3 36.01 3.3329
+dose A NaSal 16.54 0.2371
+set A air 1
+weigh A mZn 195.6
+run 600
+dose B Urea 22.62 0.94
+print A
+print B
+print C
+# script 68
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A Na3P 2.86 0.152
+run 60
+print A
+print B
+print C
+# script 69
+new A beaker 250
+new B flask 250
+new C beaker 250
+set A air 1
+weigh A NaFm 553.3
+dose B Sal 39.99 0.0011
+run 60
+set A air 0
+dose A Bz 26.43 0.0153
+print A
+print B
+print C
+# script 70
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C Na2EDTA 27.84 0.0858
+set A rpm 0
+dose B H2Tart 1.71 0.5943
+run 5
+dose C KMnO4 26.64 0.0847
+print A
+print B
+print C
+# script 71
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A K2CrO4 28.94 0.5528
+dose B H3PO4 10.34 0.2578
+dose C NH4NO3 27.52 0.9622
+print A
+print B
+print C
+# script 72
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A ZnNit 8.8 0.257
+dose A KIO3 9.01 0.0447
+print A
+print B
+print C
+# script 73
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 60
+weigh A KBr 312.6
+dose A CrNit 12.93 0.1921
+print A
+print B
+print C
+# script 74
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer B C 2.23 clear
+run 600
+weigh C CaC 286.8
+run 60
+run 600
+transfer C A 19.75 mix
+print A
+print B
+print C
+# script 75
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A mNi 28.9
+dose A H2Ox 15.65 0.2449
+dose A NaH2P 37.72 0.1222
+dose B HCOOH 10.64 0.2737
+transfer A C 27.5 mix
+dose A KCl 3.21 0.4534
+print A
+print B
+print C
+# script 76
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer A C 25.34 mix
+dose B H3Cit 17.22 0.9384
+dose C HAc 30.34 0.7489
+dose A NaHCO3 4.15 0.7197
+dose C CuNit 5.42 0.9815
+dose C LiCl 8.68 0.616
+print A
+print B
+print C
+# script 77
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A CuSO4 536.1
+run 60
+dose C CuSO4 33.81 0.9702
+print A
+print B
+print C
+# script 78
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A BaCl2 627.2
+run 5
+run 60
+run 60
+print A
+print B
+print C
+# script 79
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C Boric 35.05 0.1945
+weigh A mMg 257.7
+print A
+print B
+print C
+# script 80
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B Na2S2O3 34.98 0.7205
+dose A KSCN 18.9 0.952
+run 5
+transfer B C 19.67 mix
+transfer C B 8.79 clear
+print A
+print B
+print C
+# script 81
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B NH4NO3 30.43 4.4128
+set A air 0
+dose C HLac 16.2 0.444
+transfer C A 4.94 decant
+print A
+print B
+print C
+# script 82
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A NH3 33.17 5.488
+dose A CO2 20.42 0.0361
+print A
+print B
+print C
+# script 83
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C ZnHyd 681.7
+dose B AmmS 1.16 0.2244
+print A
+print B
+print C
+# script 84
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A KAc 27.72 0.8839
+transfer B A 2.12 clear
+set C air 1
+dose B PbAc 33.39 0.1873
+print A
+print B
+print C
+# script 85
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A MP 22.27 0.0017
+dose B NaBz 31.54 0.6189
+weigh C mPb 100.5
+print A
+print B
+print C
+# script 86
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C mFe 24.8
+dose C MgSO4 28.44 0.0732
+transfer A C 2.43 clear
+dose C NaLac 16.53 0.1668
+dose C MnSO4 3.66 0.1806
+dose A NaNO3 33.86 0.267
+print A
+print B
+print C
+# script 87
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer C B 14.5 mix
+dose A Na2EDTA 34.09 0.1886
+transfer A B 28.53 clear
+weigh C mAl 128.2
+run 60
+print A
+print B
+print C
+# script 88
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A NaF 26.17 0.2086
+run 600
+print A
+print B
+print C
+# script 89
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B CaCl2 5.33 0.6819
+dose C Boric 11.0 0.2502
+weigh C mAl 91.7
+dose C CoNit 19.15 0.8158
+print A
+print B
+print C
+# script 90
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C H2Ox 5.15 0.2029
+transfer C A 3.34 clear
+print A
+print B
+print C
+# script 91
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B NaFm 1.77 0.5075
+dose C MnSO4 35.61 0.2177
+set A rpm 900
+dose A H2O2 17.54 0.9777
+weigh C PbAc 647.8
+print A
+print B
+print C
+# script 92
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh B mAl 5.1
+dose B CuSO4 8.76 0.2151
+dose B CrNit 8.43 0.3425
+dose B BaNit 5.93 0.0204
+print A
+print B
+print C
+# script 93
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A FeSO4 13.09 0.2892
+run 600
+set B target 40
+print A
+print B
+print C
+# script 94
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C CoNit 323.7
+weigh C KI 344.5
+dose B KMnO4 11.65 0.1379
+print A
+print B
+print C
+# script 95
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C KNO3 36.49 0.3289
+weigh C mPb 19.8
+dose A Gly 14.35 0.8102
+dose A K2Cr2O7 3.94 0.2043
+dose B NaHS 30.49 0.8572
+print A
+print B
+print C
+# script 96
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C NaLac 30.62 0.4643
+weigh C NaH2P 228.8
+dose B HAc 35.44 0.7876
+print A
+print B
+print C
+# script 97
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A Na2S 13.54 0.2133
+dose B SrCl2 26.02 0.6892
+weigh A KNO3 623.5
+weigh C Na2EDTA 720.9
+weigh A mPb 105.1
+print A
+print B
+print C
+# script 98
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer C A 23.51 clear
+weigh A mCu 9.4
+dose C NaLac 1.29 0.5529
+print A
+print B
+print C
+# script 99
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C MgSO4 7.62 0.1962
+weigh B mPb 100.5
+print A
+print B
+print C
+# script 100
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 600
+dose B HCl 15.84 4.4715
+set A air 0
+dose A KBr 3.0 0.2824
+dose C H2SO4 8.83 1.1792
+dose C AmmS 32.84 0.6391
+print A
+print B
+print C
+# script 101
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C LiOH 15.28 0.7304
+dose C NaCit 14.97 0.2946
+dose C NaHS 11.78 0.5972
+print A
+print B
+print C
+# script 102
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C Boric 13.82 0.1294
+set A target 80
+print A
+print B
+print C
+# script 103
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C CuSO4 352.3
+weigh B NH4Cl 767.6
+dose C H3PO4 37.24 0.9419
+print A
+print B
+print C
+# script 104
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A mPb 291.9
+run 5
+dose B NaCit 28.17 0.7925
+weigh A Na2HP 317.9
+set C target 60
+print A
+print B
+print C
+# script 105
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer B C 22.48 decant
+weigh A mMg 192.9
+dose A MnSO4 3.9 0.5542
+dose B FeSO4 6.04 0.0242
+dose C H2Ox 8.27 0.2849
+transfer A C 6.43 mix
+print A
+print B
+print C
+# script 106
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A NH4NO3 14.11 2.5718
+run 600
+dose A PbAc 28.89 0.2576
+print A
+print B
+print C
+# script 107
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C NH4NO3 34.49 4.94
+dose C AlCl3 12.82 0.4982
+run 600
+dose B HAc 19.69 0.6022
+transfer A C 12.11 decant
+weigh A MgSO4 373.6
+print A
+print B
+print C
+# script 108
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 600
+dose A HAc 19.67 0.7892
+print A
+print B
+print C
+# script 109
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh B mNi 231.5
+dose C KCl 23.7 0.9341
+dose A H2SO4 1.9 2.4518
+dose A KI 2.85 0.785
+print A
+print B
+print C
+# script 110
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A mAg 194.7
+set C rpm 0
+set A air 1
+print A
+print B
+print C
+# script 111
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A FeCl3 14.65 0.1044
+dose B Gly 30.61 0.9378
+dose A AlCl3 29.15 0.7012
+transfer A C 28.53 clear
+dose B KBr 36.87 0.8751
+dose B K2CO3 19.59 0.0317
+print A
+print B
+print C
+# script 112
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh B mAl 229.2
+dose A I2sol 23.78 0.0183
+dose A CuNit 10.85 0.2794
+print A
+print B
+print C
+# script 113
+new A beaker 250
+new B flask 250
+new C beaker 250
+set A target 15
+dose B KI 20.31 0.3193
+print A
+print B
+print C
+# script 114
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C NaSal 19.6 0.1985
+weigh B Na2S2O3 695.8
+run 5
+weigh C mZn 267.9
+print A
+print B
+print C
+# script 115
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B NaBz 20.1 0.0371
+transfer C A 22.21 decant
+transfer C A 19.26 mix
+print A
+print B
+print C
+# script 116
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A mMg 162.0
+run 60
+dose C KOH 6.9 0.421
+dose C HCl 35.8 3.4396
+print A
+print B
+print C
+# script 117
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B NaHS 30.81 0.6386
+dose C Fru 38.42 0.2361
+dose B AlCl3 1.65 0.9894
+dose A KIO3 18.68 0.2092
+weigh B mAg 51.6
+dose C KCl 28.09 0.6033
+print A
+print B
+print C
+# script 118
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C CoNit 16.71 0.0701
+weigh B mMnO2 271.1
+weigh C mAl 199.4
+dose C HCOOH 12.87 0.418
+print A
+print B
+print C
+# script 119
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C NaNO3 27.72 0.4767
+dose C ZnNit 31.26 0.9672
+set B rpm 900
+transfer C A 28.64 mix
+run 600
+dose A KH2P 33.54 0.2995
+print A
+print B
+print C
+# script 120
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B AlCl3 13.97 0.5704
+weigh B mMg 146.7
+transfer C A 13.93 decant
+weigh C mMg 37.5
+dose C H2Ox 16.48 0.1943
+print A
+print B
+print C
+# script 121
+new A beaker 250
+new B flask 250
+new C beaker 250
+set B target 80
+weigh A mAl 36.3
+weigh C mAl 91.7
+dose A K2SO4 2.01 0.4202
+dose C FeCl3 28.33 0.7681
+dose C NH3 26.13 3.0354
+print A
+print B
+print C
+# script 122
+new A beaker 250
+new B flask 250
+new C beaker 250
+set A rpm 300
+run 5
+dose B Na2SO4 11.55 0.2102
+dose B LiOH 26.48 0.6648
+dose C Na3P 4.38 0.2518
+print A
+print B
+print C
+# script 123
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A mAg 127.6
+dose C FeCl3 11.8 0.9915
+dose A NaCit 35.36 0.5598
+dose C FeNit 19.5 0.4341
+dose A CaNit 16.29 0.0797
+transfer A B 15.9 decant
+print A
+print B
+print C
+# script 124
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C Urea 28.41 0.9578
+weigh B mZn 293.9
+run 5
+print A
+print B
+print C
+# script 125
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B Na2HP 31.28 0.3067
+weigh B mZn 148.3
+dose B PbAc 9.0 0.9502
+run 5
+transfer C B 23.91 decant
+transfer C A 2.61 clear
+print A
+print B
+print C
+# script 126
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B KBr 39.46 0.9687
+set C target 60
+print A
+print B
+print C
+# script 127
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 60
+dose B H2Tart 34.31 0.4739
+dose B NaSal 26.21 0.5541
+dose C CaNit 22.99 0.8991
+dose A NaF 6.01 0.0199
+dose A K2CO3 36.58 0.3649
+print A
+print B
+print C
+# script 128
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B Bz 28.68 0.0048
+dose C CuCl2 10.19 0.4241
+dose B NH4NO3 12.85 2.0742
+dose A Suc 32.0 0.9837
+print A
+print B
+print C
+# script 129
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 60
+run 5
+dose A NiSO4 17.11 0.1328
+dose A NaLac 8.17 0.2648
+run 5
+print A
+print B
+print C
+# script 130
+new A beaker 250
+new B flask 250
+new C beaker 250
+set A air 0
+set A rpm 300
+weigh C PbNit 597.4
+dose A FeCl3 18.19 0.7942
+print A
+print B
+print C
+# script 131
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 600
+weigh B mAl 48.8
+dose C FeCl3 30.84 0.1957
+set A air 0
+print A
+print B
+print C
+# script 132
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B Na2HP 31.11 0.0917
+dose A NaAc 39.63 0.7915
+dose C Na2S2O3 13.5 0.0936
+print A
+print B
+print C
+# script 133
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh B mZn 131.2
+dose B Bz 2.12 0.018
+dose C NaCit 2.95 0.9623
+weigh B CaNit 572.8
+run 60
+print A
+print B
+print C
+# script 134
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B PbNit 35.9 0.3404
+dose A BaNit 29.07 0.2802
+print A
+print B
+print C
+# script 135
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 5
+dose B FeCl2 15.58 0.5447
+weigh B KSCN 738.2
+dose A KH2P 7.4 0.4244
+weigh B PbNit 668.2
+print A
+print B
+print C
+# script 136
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C AmmS 36.56 0.359
+weigh C Na2CO3 662.9
+dose A CaCl2 13.46 0.5885
+dose B CaCl2 18.07 0.1002
+dose C Na2S 7.96 0.0607
+dose A K2CO3 28.21 0.2362
+print A
+print B
+print C
+# script 137
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C K2Cr2O7 278.7
+transfer A C 22.24 decant
+dose C AlS 14.91 0.5019
+weigh A mAl 289.3
+print A
+print B
+print C
+# script 138
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C CuNit 36.6 0.6074
+transfer C B 17.22 decant
+dose B KMnO4 24.98 0.1222
+dose B NiSO4 23.84 0.8586
+print A
+print B
+print C
+# script 139
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C KSCN 13.41 0.7931
+transfer A B 24.29 mix
+print A
+print B
+print C
+# script 140
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B Van 8.12 0.0192
+run 600
+weigh A mMg 103.7
+set A rpm 0
+weigh C NaHCO3 712.2
+weigh A mFe 251.6
+print A
+print B
+print C
+# script 141
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer B C 2.51 decant
+dose B Na2EDTA 23.43 0.0194
+print A
+print B
+print C
+# script 142
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C mMnO2 147.3
+dose B FeNit 22.54 0.2398
+weigh C NH4NO3 538.7
+weigh A mNi 233.4
+print A
+print B
+print C
+# script 143
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B KAc 17.85 0.7396
+dose A CO2 37.02 0.0773
+dose A CuSO4 18.82 0.5058
+dose B CoNit 8.01 0.8065
+print A
+print B
+print C
+# script 144
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A Suc 417.1
+dose B CuNit 10.54 0.9712
+dose C BaCl2 13.52 0.4463
+print A
+print B
+print C
+# script 145
+new A beaker 250
+new B flask 250
+new C beaker 250
+set A target 60
+dose B KH2P 6.66 0.7968
+dose A AlS 13.65 0.8953
+print A
+print B
+print C
+# script 146
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C ZnCl2 692.7
+dose C Caf 32.57 0.0615
+transfer A C 19.27 mix
+print A
+print B
+print C
+# script 147
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B SrCl2 30.06 0.2433
+transfer C A 20.52 decant
+dose B Glc 18.63 0.8091
+run 5
+dose B LiCl 36.83 0.2025
+set C air 1
+print A
+print B
+print C
+# script 148
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B Gly 22.11 0.1141
+dose A LiCl 33.12 0.9006
+dose B NaBz 24.82 0.3397
+transfer C A 16.27 clear
+print A
+print B
+print C
+# script 149
+new A beaker 250
+new B flask 250
+new C beaker 250
+set A air 1
+run 600
+dose B KNO3 12.48 0.589
+weigh A mZn 189.2
+print A
+print B
+print C
+# script 150
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C KMnO4 27.24 0.0732
+dose C Sal 11.64 0.0114
+set C target 80
+dose C MnSO4 4.77 0.4161
+dose B CaNit 9.0 0.7589
+print A
+print B
+print C
+# script 151
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A NiCl2 39.33 0.8554
+dose B ZnCl2 9.45 0.5589
+print A
+print B
+print C
+# script 152
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 600
+weigh B mAg 204.3
+print A
+print B
+print C
+# script 153
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 60
+dose A KOH 37.22 4.0498
+dose C NaCit 15.81 0.6546
+dose B ZnSO4 23.25 0.5177
+weigh A NH4Cl 515.2
+print A
+print B
+print C
+# script 154
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B Na2CO3 22.42 0.1006
+dose C Suc 25.61 0.0687
+weigh A LiCl 10.1
+dose C ZnSO4 2.72 0.0922
+dose B KAc 17.46 0.1327
+dose A Na2CO3 33.47 0.8523
+print A
+print B
+print C
+# script 155
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 60
+dose A NaHCO3 15.63 0.0586
+weigh B NaBz 375.4
+dose B H2SO4 34.83 0.5833
+dose C NaH2P 35.35 0.0344
+print A
+print B
+print C
+# script 156
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C NaOx 37.6 0.1285
+dose B K2CrO4 19.42 0.8997
+print A
+print B
+print C
+# script 157
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C AmmS 29.63 0.9836
+weigh A mMg 23.9
+dose C K2CrO4 27.34 0.2967
+set C target 15
+transfer C A 15.64 decant
+print A
+print B
+print C
+# script 158
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh B KBr 115.4
+set A air 0
+dose A CaNit 39.7 0.3096
+dose A H2Tart 7.04 0.6041
+dose C NaBz 1.31 0.5997
+print A
+print B
+print C
+# script 159
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C MnSO4 22.04 0.1711
+dose B SrCl2 12.61 0.8282
+run 600
+dose A KNO3 4.88 0.3384
+run 60
+dose B HNO3 34.19 4.6056
+print A
+print B
+print C
+# script 160
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C mNi 276.6
+transfer C A 12.54 decant
+weigh B mMg 202.8
+run 5
+print A
+print B
+print C
+# script 161
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer C A 4.73 clear
+weigh B mZn 269.3
+transfer A C 10.93 mix
+transfer A C 24.71 clear
+weigh A mMnO2 238.9
+print A
+print B
+print C
+# script 162
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh B mAl 216.7
+dose B KBr 34.92 0.4277
+dose A H2Tart 14.18 0.6499
+dose C NH3 37.16 1.1216
+print A
+print B
+print C
+# script 163
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A HCl 4.93 0.9912
+transfer A C 4.63 decant
+transfer C B 23.74 clear
+dose B NiSO4 9.31 0.5796
+print A
+print B
+print C
+# script 164
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C AgNO3 10.25 0.4305
+dose A Na2HP 23.76 0.3411
+weigh C mAl 220.6
+dose C KOH 6.37 1.1642
+transfer A C 8.46 decant
+print A
+print B
+print C
+# script 165
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C NiSO4 7.54 0.1356
+dose A Na2HP 12.13 0.1218
+dose B PbNit 8.25 0.1721
+dose A Sal 13.05 0.0005
+print A
+print B
+print C
+# script 166
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A NH4NO3 3.16 2.239
+dose A KOH 5.45 4.0168
+dose C FeCl3 34.48 0.4498
+dose C HNO3 30.95 5.6561
+run 600
+print A
+print B
+print C
+# script 167
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 60
+transfer C B 24.2 clear
+print A
+print B
+print C
+# script 168
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C Sal 25.35 0.002
+weigh B mFe 117.2
+print A
+print B
+print C
+# script 169
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B BaNit 39.43 0.1003
+dose A Van 12.4 0.0325
+dose C Na2S2O3 36.65 0.6975
+run 5
+dose A KMnO4 12.72 0.0826
+print A
+print B
+print C
+# script 170
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A mMg 241.9
+dose B HLac 6.87 0.559
+print A
+print B
+print C
+# script 171
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer B C 25.49 mix
+run 5
+dose A NaOx 32.67 0.1859
+dose C NiCl2 5.91 0.3951
+print A
+print B
+print C
+# script 172
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B BaCl2 25.76 0.5431
+dose C CO2 28.08 0.0861
+set C target 80
+transfer C B 28.47 clear
+print A
+print B
+print C
+# script 173
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A NH4Cl 1.42 0.204
+dose B HNO3 32.31 0.6786
+print A
+print B
+print C
+# script 174
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B CuSO4 24.75 0.5219
+transfer C A 29.27 clear
+set C rpm 300
+print A
+print B
+print C
+# script 175
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C AlCl3 31.83 0.4769
+dose A NaFm 22.93 0.0774
+weigh C mMnO2 187.8
+dose A H2Ox 21.56 0.1342
+set A target 80
+print A
+print B
+print C
+# script 176
+new A beaker 250
+new B flask 250
+new C beaker 250
+set A target 80
+run 600
+dose A MP 25.01 0.0086
+dose B KSCN 28.93 0.3145
+print A
+print B
+print C
+# script 177
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C ZnNit 195.5
+transfer C A 17.98 clear
+weigh B Van 429.3
+transfer C B 26.03 mix
+print A
+print B
+print C
+# script 178
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C CuCl2 32.91 0.0894
+weigh A mMg 204.3
+dose A ZnSO4 9.44 0.7247
+dose A KAc 6.48 0.616
+dose A FeSO4 19.02 0.3124
+print A
+print B
+print C
+# script 179
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B NaH2P 1.06 0.0511
+dose C Caf 30.19 0.0466
+dose C Sal 2.02 0.0108
+transfer C B 12.97 mix
+print A
+print B
+print C
+# script 180
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A H2Ox 20.61 0.49
+dose C BaCl2 6.11 0.7733
+dose B HCOOH 32.75 0.7017
+weigh C mCu 44.9
+weigh C ZnCl2 500.1
+dose B AgNO3 4.63 0.4685
+print A
+print B
+print C
+# script 181
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B NaOx 11.91 0.0891
+weigh A KNO3 104.6
+set C rpm 900
+weigh B mAg 245.9
+dose B NaNO3 19.26 0.2294
+print A
+print B
+print C
+# script 182
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 5
+weigh A mNi 262.2
+set C rpm 300
+dose A KBr 35.46 0.5025
+transfer A B 23.75 decant
+print A
+print B
+print C
+# script 183
+new A beaker 250
+new B flask 250
+new C beaker 250
+set A rpm 0
+weigh C mCu 96.0
+dose B KMnO4 11.17 0.1409
+weigh A mCu 19.5
+weigh C mMg 217.1
+weigh B mPb 185.1
+print A
+print B
+print C
+# script 184
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 60
+dose C KOH 39.27 2.3835
+dose B CoNit 26.47 0.0329
+dose C KOH 3.69 3.4807
+transfer A C 25.61 mix
+print A
+print B
+print C
+# script 185
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C NiCl2 20.16 0.4807
+set C rpm 300
+print A
+print B
+print C
+# script 186
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B NaHCO3 30.33 0.4411
+dose C H2SO4 24.45 2.0141
+dose C NH4Cl 11.58 0.7904
+dose B CaCl2 17.12 0.2573
+dose B Na2S 3.4 0.2719
+print A
+print B
+print C
+# script 187
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 5
+dose B NaAc 4.97 0.9511
+run 5
+dose A AgNO3 8.68 0.4737
+weigh B mZn 299.0
+weigh C K2Cr2O7 333.5
+print A
+print B
+print C
+# script 188
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A CrNit 12.13 0.1145
+dose A HCl 8.57 2.5126
+dose C NaLac 12.45 0.7812
+weigh C mAg 102.1
+dose A CoNit 29.08 0.9255
+print A
+print B
+print C
+# script 189
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 600
+dose B K2SO4 12.18 0.3527
+set A target 15
+dose B Glc 6.54 0.8055
+print A
+print B
+print C
+# script 190
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer A B 3.39 mix
+set C target 60
+weigh C Fru 408.8
+weigh C mPb 50.0
+dose A Gly 22.13 0.9193
+print A
+print B
+print C
+# script 191
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B ZnCl2 6.06 0.8163
+dose A HCOOH 13.22 0.0579
+print A
+print B
+print C
+# script 192
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B NaSal 10.71 0.2236
+dose B MP 3.83 0.0019
+dose B Caf 11.91 0.0857
+print A
+print B
+print C
+# script 193
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B H3Cit 1.62 0.2685
+dose B Bz 36.16 0.0123
+weigh A Bz 580.2
+print A
+print B
+print C
+# script 194
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B AgNO3 23.61 0.4994
+set C target 80
+run 60
+print A
+print B
+print C
+# script 195
+new A beaker 250
+new B flask 250
+new C beaker 250
+set A rpm 0
+dose C NaCit 2.05 0.0927
+print A
+print B
+print C
+# script 196
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B HCl 28.2 0.3723
+run 5
+weigh B Glc 138.7
+dose C MgSO4 3.67 0.9281
+weigh B NH4Cl 708.1
+print A
+print B
+print C
+# script 197
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C mAg 179.3
+dose A Na2CO3 30.21 0.5931
+print A
+print B
+print C
+# script 198
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A K2Cr2O7 618.7
+transfer B C 16.2 decant
+transfer C B 6.66 decant
+print A
+print B
+print C
+# script 199
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A FeSO4 612.4
+weigh B ZnCl2 527.0
+dose C Na3P 8.08 0.3581
+dose A Van 14.18 0.033
+dose C NaSal 17.64 0.798
+dose C CaCl2 12.49 0.9295
+print A
+print B
+print C
+# script 200
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A Gly 29.55 0.1109
+dose A ZnCl2 9.09 0.3154
+dose B NaSal 5.31 0.4593
+run 60
+dose A KCl 20.26 0.6899
+print A
+print B
+print C
+# script 201
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A CaNit 19.62 0.083
+dose A PbAc 28.9 0.1078
+print A
+print B
+print C
+# script 202
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C Na2S 14.45 0.1804
+dose A NaHCO3 32.05 0.7806
+set B target 60
+dose C H3Cit 30.96 0.0981
+print A
+print B
+print C
+# script 203
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A Caf 18.71 0.0372
+weigh B KAc 299.4
+print A
+print B
+print C
+# script 204
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B NaSal 17.49 0.3927
+set A target 80
+print A
+print B
+print C
+# script 205
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B BaNit 36.02 0.1334
+dose B Na2HP 29.75 0.226
+dose B Na2S2O3 5.92 0.1746
+weigh B CrNit 630.4
+dose A KBr 38.37 0.8266
+dose B MP 2.32 0.0075
+print A
+print B
+print C
+# script 206
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C MgSO4 223.3
+weigh B mAl 181.9
+dose C Fru 31.43 0.8536
+transfer B C 17.52 clear
+set C air 1
+print A
+print B
+print C
+# script 207
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer A C 13.46 mix
+dose B NaOx 27.37 0.1903
+weigh A mNi 76.0
+dose C KIO3 31.96 0.1669
+print A
+print B
+print C
+# script 208
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer B C 11.14 clear
+weigh B mMg 237.1
+transfer C B 2.81 decant
+dose C SrCl2 39.28 0.7252
+set A rpm 300
+dose B HAc 3.29 0.2727
+print A
+print B
+print C
+# script 209
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B NaH2P 34.49 0.6573
+dose A CuCl2 28.87 0.5253
+weigh A mCu 266.6
+set A rpm 300
+print A
+print B
+print C
+# script 210
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C ZnCl2 205.1
+dose B NaFm 23.67 0.7679
+transfer B C 6.64 decant
+print A
+print B
+print C
+# script 211
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 60
+dose C H3Cit 25.12 0.5363
+dose B Fru 11.62 0.7038
+set A air 1
+print A
+print B
+print C
+# script 212
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C KH2P 20.86 0.8869
+dose A Boric 3.6 0.0527
+print A
+print B
+print C
+# script 213
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B HLac 36.7 0.2229
+transfer B C 16.65 mix
+run 600
+dose B NiCl2 31.33 0.1587
+print A
+print B
+print C
+# script 214
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C LiOH 30.71 0.8328
+dose C NaBz 13.19 0.6696
+dose B NaOx 20.08 0.0572
+dose C K2Cr2O7 23.31 0.1594
+dose C MgCl2 24.37 0.687
+print A
+print B
+print C
+# script 215
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 5
+dose C HLac 39.38 0.5121
+print A
+print B
+print C
+# script 216
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B Boric 4.11 0.3538
+transfer A B 5.65 clear
+dose C H3Cit 33.1 0.978
+print A
+print B
+print C
+# script 217
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer C A 25.46 mix
+dose B KSCN 16.96 0.5061
+run 5
+weigh B MgCl2 93.4
+print A
+print B
+print C
+# script 218
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A ZnCl2 39.55 0.746
+dose A MgCl2 10.44 0.9878
+dose A AmmS 6.27 0.4015
+run 5
+dose B Fru 35.5 0.1462
+print A
+print B
+print C
+# script 219
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C AgNO3 38.7
+weigh B NaOx 385.9
+dose B KBr 35.85 0.2901
+print A
+print B
+print C
+# script 220
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A BaCl2 21.82 0.8559
+dose C K2CrO4 23.96 0.5498
+weigh A mZn 259.9
+weigh C mMg 102.1
+dose A Na2EDTA 37.47 0.1016
+print A
+print B
+print C
+# script 221
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A Na2HP 22.43 0.0345
+transfer C A 13.11 clear
+dose A KCl 29.55 0.1648
+dose C KMnO4 16.78 0.1988
+dose C K2SO4 34.63 0.204
+print A
+print B
+print C
+# script 222
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C BaCl2 7.72 0.8507
+run 5
+print A
+print B
+print C
+# script 223
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A KSCN 682.7
+dose A CuNit 25.23 0.8735
+dose C CaNit 32.39 0.8548
+transfer B C 23.96 clear
+print A
+print B
+print C
+# script 224
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer C A 8.5 decant
+dose B Bz 3.16 0.0199
+weigh B Na2HP 150.8
+print A
+print B
+print C
+# script 225
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C mMg 28.6
+transfer C B 16.75 clear
+weigh A mNi 14.6
+print A
+print B
+print C
+# script 226
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A AlCl3 29.56 0.9326
+weigh A mZn 236.1
+dose B KIO3 14.54 0.2353
+print A
+print B
+print C
+# script 227
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer B A 2.77 decant
+dose C Urea 1.05 0.9715
+weigh B mPb 184.9
+run 5
+dose B CaCl2 23.59 0.914
+print A
+print B
+print C
+# script 228
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C NaSal 37.86 0.6738
+dose C AgNO3 25.02 0.6521
+dose C Na2EDTA 17.95 0.1859
+dose C KH2P 37.17 0.4346
+dose B Na2SO4 34.83 0.244
+dose C K2HP 9.84 0.0916
+print A
+print B
+print C
+# script 229
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C Na2HP 17.15 0.0183
+set A air 1
+run 600
+dose B CaNit 14.4 0.337
+dose B SrCl2 29.24 0.0836
+print A
+print B
+print C
+# script 230
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 600
+dose C MP 17.23 0.0086
+dose B HAc 5.25 0.593
+dose C KNO3 2.25 0.9113
+weigh C FeNit 95.4
+dose C Urea 20.34 0.8768
+print A
+print B
+print C
+# script 231
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 5
+weigh A mMg 273.5
+run 5
+dose B Na2S 6.29 0.2111
+print A
+print B
+print C
+# script 232
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A NaFm 15.46 0.5067
+dose B ZnCl2 19.17 0.4103
+transfer C B 22.17 decant
+transfer C A 6.32 decant
+dose C Na2EDTA 21.56 0.1683
+print A
+print B
+print C
+# script 233
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B Caf 36.66 0.0823
+weigh A NiCl2 638.3
+dose B Na2S2O3 3.39 0.3461
+dose C KIO3 32.69 0.0657
+transfer A C 8.84 clear
+print A
+print B
+print C
+# script 234
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer C A 29.97 mix
+transfer A C 17.49 decant
+print A
+print B
+print C
+# script 235
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B ZnSO4 21.61 0.8643
+dose A KCl 6.54 0.3654
+print A
+print B
+print C
+# script 236
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B FeCl2 18.02 0.8788
+dose C K2HP 9.62 0.4996
+dose A ZnSO4 31.78 0.219
+transfer B C 23.1 mix
+dose B HLac 29.79 0.2696
+dose B Van 30.61 0.005
+print A
+print B
+print C
+# script 237
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B Na2CO3 2.96 0.6569
+transfer A C 1.86 decant
+run 60
+dose A NaFm 8.9 0.0676
+set A target 60
+print A
+print B
+print C
+# script 238
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 60
+dose C H3Cit 13.56 0.9303
+dose A NaHS 17.67 0.3296
+weigh C mAl 267.1
+weigh B NaAc 676.5
+transfer B A 21.25 decant
+print A
+print B
+print C
+# script 239
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B NaOx 22.65 0.184
+weigh B mAl 227.7
+dose A Na2S2O3 27.71 0.0393
+weigh B mMnO2 48.9
+dose C NaAc 39.36 0.6677
+print A
+print B
+print C
+# script 240
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 600
+set B air 1
+print A
+print B
+print C
+# script 241
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 60
+dose A NaBz 31.27 0.0795
+dose A H2Tart 29.73 0.2217
+set A rpm 300
+print A
+print B
+print C
+# script 242
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B NaF 39.69 0.7263
+dose A MP 26.73 0.006
+dose A Glc 11.04 0.3332
+dose B KSCN 24.99 0.7823
+print A
+print B
+print C
+# script 243
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B Gly 31.99 0.7237
+set C target 15
+weigh A mPb 275.6
+dose B NaCit 38.34 0.7282
+set B rpm 900
+dose B LiCl 10.77 0.28
+print A
+print B
+print C
+# script 244
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C KCl 11.58 0.3637
+run 600
+run 600
+print A
+print B
+print C
+# script 245
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 5
+weigh B CaC 214.0
+dose B CuSO4 37.81 0.8591
+dose C NaOx 17.72 0.0873
+print A
+print B
+print C
+# script 246
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 600
+dose B Gly 14.47 0.3044
+dose C FeCl2 22.76 0.7
+transfer C B 28.99 decant
+dose B H3Cit 10.18 0.8591
+print A
+print B
+print C
+# script 247
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh B mMg 166.0
+weigh B mNi 32.9
+weigh C mZn 85.4
+set C air 1
+print A
+print B
+print C
+# script 248
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B K2CO3 35.82 0.624
+dose A K2HP 20.44 0.9143
+transfer B C 15.31 clear
+transfer B C 27.72 decant
+run 60
+dose A NaF 26.34 0.2768
+print A
+print B
+print C
+# script 249
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C KOH 3.48 4.9734
+dose A K2SO4 3.85 0.3621
+dose C H3PO4 31.5 0.129
+transfer A C 16.69 decant
+dose A Bz 34.06 0.006
+dose B MnSO4 36.32 0.907
+print A
+print B
+print C
+# script 250
+new A beaker 250
+new B flask 250
+new C beaker 250
+set B rpm 300
+weigh C mMnO2 284.8
+print A
+print B
+print C
+# script 251
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A Na2S2O3 37.05 0.8868
+dose B KNO3 23.06 0.4321
+transfer A C 21.06 mix
+dose C Na2S 11.84 0.1915
+dose C CaCl2 34.48 0.3526
+dose A NaCit 36.75 0.4912
+print A
+print B
+print C
+# script 252
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A Van 8.63 0.0323
+dose A KMnO4 8.98 0.1348
+dose B MgCl2 12.25 0.8166
+print A
+print B
+print C
+# script 253
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 60
+transfer A C 22.05 decant
+run 5
+dose A FeCl2 3.97 0.5185
+print A
+print B
+print C
+# script 254
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 600
+dose B HLac 1.72 0.2609
+transfer B C 2.1 mix
+print A
+print B
+print C
+# script 255
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 60
+weigh C mAl 117.4
+dose C Van 4.5 0.0393
+dose B Na2CO3 9.08 0.7082
+transfer B A 11.41 clear
+print A
+print B
+print C
+# script 256
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A Caf 3.86 0.0608
+weigh B KBr 227.8
+run 600
+transfer A C 16.48 mix
+print A
+print B
+print C
+# script 257
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A mAl 214.6
+run 5
+dose A HCOOH 28.48 0.699
+dose B H3Cit 9.47 0.9765
+print A
+print B
+print C
+# script 258
+new A beaker 250
+new B flask 250
+new C beaker 250
+set B air 1
+set B air 0
+dose C NaHCO3 26.67 0.6666
+print A
+print B
+print C
+# script 259
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer C A 19.02 decant
+dose C Na2S2O3 37.03 0.02
+dose C FeCl2 15.33 0.7889
+weigh C mFe 17.5
+dose B MP 19.48 0.0029
+print A
+print B
+print C
+# script 260
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B KH2P 12.57 0.8812
+dose A NH4NO3 21.76 1.2419
+print A
+print B
+print C
+# script 261
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer C B 16.65 clear
+dose A H3PO4 16.47 0.6402
+print A
+print B
+print C
+# script 262
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer A C 19.34 clear
+dose B NiSO4 39.04 0.6809
+dose A CuSO4 4.81 0.6679
+print A
+print B
+print C
+# script 263
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C SrCl2 384.3
+transfer C A 18.94 decant
+print A
+print B
+print C
+# script 264
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A FeSO4 8.2 0.1202
+dose B FeNit 39.18 0.3707
+dose A ZnNit 7.93 0.0695
+weigh B mFe 191.4
+set C target 60
+transfer C A 2.58 decant
+print A
+print B
+print C
+# script 265
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B FeCl3 15.02 0.682
+dose A H2SO4 7.92 1.7084
+weigh C mAl 73.6
+dose B CuSO4 7.42 0.3925
+print A
+print B
+print C
+# script 266
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C SrCl2 5.21 0.0276
+run 60
+dose C PbNit 8.45 0.8676
+print A
+print B
+print C
+# script 267
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A Na2HP 14.9 0.0575
+weigh B mAg 155.5
+weigh C mMg 166.4
+weigh C NaNO3 753.6
+dose C PbNit 30.81 0.2288
+print A
+print B
+print C
+# script 268
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C mMg 258.8
+dose A CuSO4 10.54 0.9117
+weigh A mAl 64.8
+dose A AgNO3 16.39 0.5191
+dose B Sal 26.71 0.0097
+print A
+print B
+print C
+# script 269
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B K2SO4 2.44 0.3009
+dose C KIO3 3.08 0.1965
+print A
+print B
+print C
+# script 270
+new A beaker 250
+new B flask 250
+new C beaker 250
+set C air 0
+dose A Na2S 9.5 0.2048
+weigh C mFe 152.6
+weigh A KCl 669.6
+weigh C mNi 71.6
+weigh B K2Cr2O7 642.6
+print A
+print B
+print C
+# script 271
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C HCOOH 2.24 0.6446
+transfer B A 21.82 decant
+dose C ZnSO4 14.41 0.6395
+print A
+print B
+print C
+# script 272
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C KSCN 25.32 0.503
+dose B CoCl2 30.1 0.6644
+print A
+print B
+print C
+# script 273
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C CuNit 8.29 0.5
+dose A NH4Cl 7.77 0.6582
+dose C I2sol 17.84 0.0105
+weigh C FeCl2 246.9
+print A
+print B
+print C
+# script 274
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer A C 19.18 mix
+set A target 80
+dose C LiOH 4.83 0.0508
+print A
+print B
+print C
+# script 275
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer B A 28.17 clear
+run 600
+weigh B mNi 63.9
+run 60
+run 60
+weigh A CaOx 79.7
+print A
+print B
+print C
+# script 276
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A AlS 3.42 0.1843
+dose A Glc 2.08 0.8335
+print A
+print B
+print C
+# script 277
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B FeCl3 34.31 0.4978
+dose B Na2CO3 7.93 0.7782
+dose C CoNit 3.07 0.5666
+print A
+print B
+print C
+# script 278
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B HNO3 29.32 4.4713
+transfer B C 28.25 decant
+weigh B mCu 138.8
+dose B KI 31.33 0.3398
+weigh B mFe 114.9
+print A
+print B
+print C
+# script 279
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 600
+set B target 60
+run 600
+print A
+print B
+print C
+# script 280
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B KBr 1.67 0.7937
+dose B HCOOH 1.92 0.6415
+set C air 1
+weigh C mFe 261.9
+print A
+print B
+print C
+# script 281
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B CoNit 37.13 0.9269
+weigh C CoNit 339.8
+weigh B ZnHyd 717.0
+dose C NaNO3 14.2 0.5297
+weigh B NaNO3 368.6
+weigh C mMg 218.4
+print A
+print B
+print C
+# script 282
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh B mFe 67.1
+dose A CO2 8.78 0.028
+print A
+print B
+print C
+# script 283
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C NH4NO3 32.17 3.3241
+run 600
+dose B KIO3 3.01 0.0094
+print A
+print B
+print C
+# script 284
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A ZnNit 39.57 0.8065
+dose B ZnNit 18.28 0.5299
+dose B BaCl2 39.84 0.309
+weigh A Sal 787.5
+dose C NaAc 15.01 0.1733
+weigh C mMg 155.6
+print A
+print B
+print C
+# script 285
+new A beaker 250
+new B flask 250
+new C beaker 250
+set B rpm 900
+dose A Na2S2O3 7.65 0.7323
+weigh B mPb 234.0
+run 5
+run 5
+transfer C A 29.91 clear
+print A
+print B
+print C
+# script 286
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer A B 19.47 decant
+set B air 0
+dose B Na2CO3 36.49 0.1185
+dose B KOH 25.16 2.0704
+print A
+print B
+print C
+# script 287
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A KIO3 38.32 0.0951
+dose B AlCl3 36.34 0.7666
+transfer C A 12.17 mix
+dose A NH3 33.81 2.6653
+dose A CoCl2 28.91 0.4919
+weigh B mMnO2 11.9
+print A
+print B
+print C
+# script 288
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 60
+transfer C B 29.48 mix
+dose B Na2CO3 32.98 0.0777
+dose A NaFm 35.97 0.4776
+transfer A B 5.17 mix
+weigh C KI 760.4
+print A
+print B
+print C
+# script 289
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh B mPb 189.1
+dose A K2HP 32.18 0.8353
+dose C HCl 17.35 3.845
+dose C I2sol 17.94 0.0364
+dose C H2O2 3.17 0.9877
+weigh C mNi 242.8
+print A
+print B
+print C
+# script 290
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A NaF 677.5
+dose C HCOOH 33.63 0.8561
+dose C H2SO4 15.56 0.3988
+transfer B C 24.84 mix
+print A
+print B
+print C
+# script 291
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A NiSO4 12.92 0.2553
+set A air 0
+dose A BaCl2 26.51 0.9244
+dose B MP 26.56 0.0101
+print A
+print B
+print C
+# script 292
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 60
+run 600
+weigh C NaFm 61.4
+dose B H2O2 2.0 1.5415
+dose C CuSO4 3.35 0.8942
+set C target 15
+print A
+print B
+print C
+# script 293
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B PbAc 5.06 0.0984
+dose C BaNit 24.44 0.0513
+dose C MgCl2 20.48 0.7454
+dose C CaCl2 32.51 0.8595
+weigh A mAg 96.6
+dose C Na2S2O3 2.04 0.8809
+print A
+print B
+print C
+# script 294
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B K2SO4 30.65 0.4198
+dose A MgCl2 37.66 0.8014
+dose A NaCit 31.7 0.07
+print A
+print B
+print C
+# script 295
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A KIO3 1.49 0.205
+dose A NaH2P 17.15 0.6811
+dose C NaLac 13.78 0.6856
+print A
+print B
+print C
+# script 296
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C Bz 13.14 0.0162
+dose A Sal 27.29 0.0119
+set A target 60
+dose A K2CO3 13.69 0.8218
+run 60
+print A
+print B
+print C
+# script 297
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B ZnCl2 23.01 0.5092
+dose C K2CrO4 21.8 0.6328
+weigh B mAl 256.1
+dose A NaNO3 16.43 0.253
+dose C KAc 6.24 0.2094
+print A
+print B
+print C
+# script 298
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C CuCl2 34.17 0.4726
+dose A AlS 35.44 0.6815
+print A
+print B
+print C
+# script 299
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 60
+weigh A mPb 68.4
+print A
+print B
+print C
+# script 300
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer C A 7.75 mix
+set A target 15
+dose A CuNit 20.21 0.3619
+dose C CrNit 22.72 0.2803
+dose B HAc 28.48 0.6547
+print A
+print B
+print C
+# script 301
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B HNO3 33.65 4.1202
+run 5
+print A
+print B
+print C
+# script 302
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C H2O2 19.28 2.8662
+dose B HCl 36.82 0.6434
+dose C NiCl2 28.46 0.5377
+print A
+print B
+print C
+# script 303
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A CoNit 3.17 0.9167
+transfer C B 16.34 mix
+weigh A NaHCO3 643.6
+run 5
+print A
+print B
+print C
+# script 304
+new A beaker 250
+new B flask 250
+new C beaker 250
+set A target 60
+dose A Na2EDTA 29.7 0.1723
+print A
+print B
+print C
+# script 305
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A CoNit 206.8
+set A target 80
+dose C NaAc 11.87 0.0288
+dose C H3Cit 24.74 0.2043
+print A
+print B
+print C
+# script 306
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C BaCl2 44.9
+dose C HLac 31.97 0.6582
+set C target 60
+run 60
+print A
+print B
+print C
+# script 307
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A NaCl 11.23 0.5778
+dose C KCl 27.64 0.0517
+dose C KAc 38.23 0.2909
+dose C KOH 20.41 1.2851
+print A
+print B
+print C
+# script 308
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B Bz 32.7 0.007
+weigh B mAg 13.1
+print A
+print B
+print C
+# script 309
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C NH4NO3 17.67 0.3496
+set C air 1
+dose A AlS 10.93 0.5133
+dose A KAc 12.08 0.6053
+print A
+print B
+print C
+# script 310
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B KOH 37.06 5.0285
+dose B KBr 4.81 0.0647
+print A
+print B
+print C
+# script 311
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A FeNit 28.67 0.6005
+weigh C mNi 139.2
+weigh C Na2CO3 102.0
+print A
+print B
+print C
+# script 312
+new A beaker 250
+new B flask 250
+new C beaker 250
+set C target 80
+run 600
+run 5
+print A
+print B
+print C
+# script 313
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C NaNO3 16.65 0.7005
+transfer A C 3.77 mix
+dose B Fru 31.52 0.0977
+print A
+print B
+print C
+# script 314
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C NaHS 689.4
+transfer A B 7.84 decant
+transfer C B 2.37 decant
+dose C H2SO4 18.0 1.982
+print A
+print B
+print C
+# script 315
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A KH2P 27.61 0.9888
+dose C FeSO4 17.91 0.1096
+dose B KBr 34.16 0.0871
+print A
+print B
+print C
+# script 316
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer B C 11.14 clear
+run 5
+print A
+print B
+print C
+# script 317
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 60
+dose A CuNit 30.49 0.6613
+weigh A ZnSO4 780.9
+dose B NaCit 17.27 0.8787
+set C target 40
+dose B NiSO4 26.71 0.486
+print A
+print B
+print C
+# script 318
+new A beaker 250
+new B flask 250
+new C beaker 250
+set A air 1
+run 5
+weigh B Caf 633.0
+dose B AlCl3 6.88 0.4361
+print A
+print B
+print C
+# script 319
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A mPb 127.8
+transfer C B 20.05 mix
+transfer C B 18.72 decant
+weigh B ZnCl2 665.9
+dose B Na2HP 11.47 0.2114
+dose B H2Tart 11.38 0.1872
+print A
+print B
+print C
+# script 320
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 60
+transfer A C 7.79 mix
+dose B Caf 22.58 0.0899
+run 600
+print A
+print B
+print C
+# script 321
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A Na3P 23.31 0.1741
+weigh C NiSO4 47.8
+dose C AlS 39.64 0.7525
+print A
+print B
+print C
+# script 322
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B BaCl2 21.7 0.9781
+transfer C B 17.48 mix
+dose A CO2 37.66 0.0658
+transfer B C 12.65 mix
+run 5
+print A
+print B
+print C
+# script 323
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C NaFm 13.25 0.8897
+dose B ZnSO4 15.34 0.7508
+dose A MnSO4 17.5 0.7031
+print A
+print B
+print C
+# script 324
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A SrCl2 12.16 0.745
+dose B CaNit 21.95 0.7202
+print A
+print B
+print C
+# script 325
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 600
+run 600
+set C air 1
+print A
+print B
+print C
+# script 326
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh B mZn 62.9
+dose A Na2EDTA 35.59 0.1798
+dose C H2Ox 19.0 0.2982
+run 5
+run 5
+run 60
+print A
+print B
+print C
+# script 327
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C Na2HP 1.23 0.3244
+dose A KSCN 17.55 0.3663
+dose A CoCl2 28.53 0.049
+dose B H2O2 30.81 0.5226
+print A
+print B
+print C
+# script 328
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 60
+dose B K2CrO4 29.16 0.4467
+weigh B mAl 274.3
+print A
+print B
+print C
+# script 329
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A NH4Cl 13.59 0.5039
+weigh C NaH2P 176.0
+dose A Caf 28.04 0.0867
+dose A NaOx 9.76 0.1798
+dose A AmmS 39.39 0.4184
+print A
+print B
+print C
+# script 330
+new A beaker 250
+new B flask 250
+new C beaker 250
+set C air 1
+dose B NaOx 30.46 0.1686
+dose A ZnNit 32.72 0.2634
+print A
+print B
+print C
+# script 331
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer C A 2.27 mix
+weigh A PbNit 590.6
+weigh A Fru 501.6
+dose C AmmS 15.13 0.8696
+print A
+print B
+print C
+# script 332
+new A beaker 250
+new B flask 250
+new C beaker 250
+set C air 0
+set C target 40
+transfer B C 15.81 decant
+print A
+print B
+print C
+# script 333
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C mFe 102.5
+dose A H2O2 14.1 2.8524
+dose B ZnSO4 1.3 0.7492
+print A
+print B
+print C
+# script 334
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B LiCl 37.73 0.6777
+dose A BaNit 19.23 0.1125
+weigh C mZn 116.8
+dose A KBr 30.39 0.517
+print A
+print B
+print C
+# script 335
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C HLac 9.42 0.8715
+run 5
+weigh A mCu 28.4
+print A
+print B
+print C
+# script 336
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer A B 23.8 mix
+dose A KBr 7.41 0.9854
+dose A FeCl3 7.12 0.6247
+print A
+print B
+print C
+# script 337
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C Boric 36.6 0.0726
+dose A KH2P 5.58 0.5835
+dose A Gly 21.25 0.0845
+dose B CuNit 36.63 0.7904
+print A
+print B
+print C
+# script 338
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A NaBz 38.13 0.0453
+transfer A C 17.98 mix
+print A
+print B
+print C
+# script 339
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh B mMg 83.4
+run 60
+print A
+print B
+print C
+# script 340
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C KMnO4 5.24 0.1626
+dose A Suc 23.42 0.1768
+weigh B mZn 277.5
+dose A Van 14.93 0.0179
+dose C NaOH 13.56 2.0719
+weigh C mNi 79.3
+print A
+print B
+print C
+# script 341
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B HCOOH 35.67 0.9639
+dose A Na2SO4 19.07 0.8812
+print A
+print B
+print C
+# script 342
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B ZnSO4 30.13 0.5589
+set A target 15
+dose B HCOOH 1.24 0.4346
+print A
+print B
+print C
+# script 343
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer B C 29.73 mix
+dose C KH2P 1.88 0.4071
+run 5
+weigh A mCu 285.1
+dose C BaCl2 6.52 0.9274
+print A
+print B
+print C
+# script 344
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C AmmS 560.8
+dose A NaH2P 8.39 0.7726
+dose C CrNit 10.9 0.4572
+weigh A mNi 20.6
+dose A MgSO4 35.36 0.5635
+print A
+print B
+print C
+# script 345
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A HNO3 29.35 1.1072
+weigh A AgNO3 260.3
+print A
+print B
+print C
+# script 346
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C Na2HP 15.02 0.127
+transfer C A 17.62 decant
+dose B CoNit 24.79 0.5883
+print A
+print B
+print C
+# script 347
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C NaOx 9.01 0.187
+dose A Caf 25.5 0.0103
+dose C FeCl2 37.23 0.2587
+weigh C CaC 550.3
+print A
+print B
+print C
+# script 348
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A mAg 143.1
+weigh B mNi 157.5
+transfer C A 24.91 decant
+dose C AlS 24.65 0.2935
+dose C NaFm 4.45 0.1683
+print A
+print B
+print C
+# script 349
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A Na2S 31.04 0.2265
+dose B KCl 8.48 0.0928
+dose B Na2CO3 12.39 0.5387
+dose C Na2S 34.62 0.4808
+run 60
+dose B AlCl3 29.28 0.862
+print A
+print B
+print C
+# script 350
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A mPb 21.8
+dose A NaBz 1.67 0.1753
+set C air 0
+dose B ZnCl2 11.39 0.5525
+set A air 0
+dose B MP 26.3 0.0045
+print A
+print B
+print C
+# script 351
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C KCl 24.36 0.9003
+set B target 15
+print A
+print B
+print C
+# script 352
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A AgNO3 37.74 0.8853
+dose A NaAc 9.45 0.746
+dose A CO2 24.55 0.0367
+dose A H3Cit 11.59 0.7672
+dose B NaHCO3 24.34 0.8952
+print A
+print B
+print C
+# script 353
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A mZn 163.7
+run 60
+print A
+print B
+print C
+# script 354
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C mAl 39.2
+dose C Van 8.61 0.0133
+weigh B mCu 36.1
+dose B CoNit 4.91 0.1201
+dose A NaHS 10.12 0.4863
+dose B FeSO4 25.05 0.6083
+print A
+print B
+print C
+# script 355
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C Suc 27.87 0.9368
+set C target 15
+weigh C MgSO4 224.5
+print A
+print B
+print C
+# script 356
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B NaOx 10.49 0.1128
+dose B NH4NO3 37.7 1.4942
+dose C FeCl3 38.46 0.775
+transfer C A 8.37 decant
+weigh C mZn 193.7
+print A
+print B
+print C
+# script 357
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer C B 6.91 clear
+dose C PbAc 17.53 0.5834
+set C air 1
+transfer A B 3.09 decant
+print A
+print B
+print C
+# script 358
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B Fru 12.24 0.7915
+set B air 0
+dose B AmmS 7.3 0.6919
+weigh B mFe 171.3
+print A
+print B
+print C
+# script 359
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer A C 18.78 clear
+dose B FeSO4 38.45 0.4821
+print A
+print B
+print C
+# script 360
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C KIO3 28.43 0.0425
+dose B CaNit 5.47 0.6089
+print A
+print B
+print C
+# script 361
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 5
+dose A CrNit 25.81 0.2976
+dose A KBr 5.01 0.7894
+dose C NaHS 32.53 0.159
+run 600
+transfer B C 14.43 clear
+print A
+print B
+print C
+# script 362
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 5
+dose C H2SO4 17.86 1.4936
+dose C NH3 13.65 5.5356
+dose A CuCl2 36.79 0.557
+dose B K2Cr2O7 7.83 0.0399
+print A
+print B
+print C
+# script 363
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B NaCit 23.42 0.1819
+dose C HLac 8.91 0.2041
+weigh C mAg 235.4
+print A
+print B
+print C
+# script 364
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C NH3 27.24 1.9806
+run 5
+print A
+print B
+print C
+# script 365
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C AgNO3 24.41 0.9602
+dose B Urea 32.58 0.5169
+dose A CuNit 12.84 0.7673
+dose B KH2P 23.33 0.1261
+transfer A C 26.51 mix
+print A
+print B
+print C
+# script 366
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B NaHCO3 24.44 0.2906
+dose B PbAc 35.13 0.983
+dose A MgSO4 19.34 0.8926
+transfer C A 29.37 mix
+dose B Na2HP 33.01 0.342
+print A
+print B
+print C
+# script 367
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 600
+weigh B CuSO4 749.0
+dose B HLac 4.25 0.8372
+weigh B mMg 45.2
+print A
+print B
+print C
+# script 368
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A mFe 279.4
+set C air 1
+dose C KNO3 6.11 0.2282
+print A
+print B
+print C
+# script 369
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C KSCN 38.81 0.1897
+dose B AlCl3 31.97 0.45
+dose B MnSO4 9.79 0.543
+weigh B mPb 220.3
+dose A ZnNit 29.65 0.9254
+print A
+print B
+print C
+# script 370
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B K2Cr2O7 17.63 0.1329
+weigh B ZnNit 82.4
+dose C NiSO4 6.14 0.9203
+weigh B mMg 284.7
+dose A Na2CO3 33.5 0.8623
+print A
+print B
+print C
+# script 371
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A MgCl2 11.74 0.311
+run 5
+run 60
+print A
+print B
+print C
+# script 372
+new A beaker 250
+new B flask 250
+new C beaker 250
+set A air 0
+transfer A B 26.24 decant
+dose C Sal 5.88 0.0057
+dose C NaHS 18.3 0.841
+transfer A B 9.84 decant
+print A
+print B
+print C
+# script 373
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer A C 28.53 mix
+run 5
+dose C KAc 34.26 0.4354
+dose B AlCl3 35.83 0.7917
+dose B FeCl2 32.4 0.7788
+print A
+print B
+print C
+# script 374
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C NaH2P 6.57 0.74
+dose C CoNit 20.01 0.6463
+weigh A mNi 204.1
+set C air 1
+print A
+print B
+print C
+# script 375
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A KBr 21.87 0.062
+dose A Na2CO3 25.3 0.6401
+dose B AmmS 29.39 0.4219
+run 60
+transfer C A 6.92 mix
+transfer C A 16.77 mix
+print A
+print B
+print C
+# script 376
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B K2HP 32.6 0.6998
+dose B Na2HP 6.91 0.1846
+run 5
+print A
+print B
+print C
+# script 377
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer C B 28.29 mix
+weigh B Boric 38.2
+print A
+print B
+print C
+# script 378
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh B mFe 250.9
+weigh B mAl 17.6
+weigh A mFe 256.4
+transfer C A 14.33 clear
+weigh A mCu 271.9
+print A
+print B
+print C
+# script 379
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 5
+dose B SrCl2 15.83 0.0873
+print A
+print B
+print C
+# script 380
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A HLac 6.79 0.8618
+dose A AgNO3 6.21 0.8419
+dose B ZnSO4 37.48 0.5388
+dose C FeSO4 14.42 0.1369
+dose A NaHCO3 34.76 0.146
+dose C Glc 1.83 0.5523
+print A
+print B
+print C
+# script 381
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A Suc 788.6
+dose A NaBz 33.54 0.9218
+dose B AmmS 24.13 0.5347
+weigh C mZn 156.1
+print A
+print B
+print C
+# script 382
+new A beaker 250
+new B flask 250
+new C beaker 250
+set C rpm 900
+weigh C mZn 209.2
+transfer A C 17.08 decant
+run 600
+print A
+print B
+print C
+# script 383
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 600
+weigh B mFe 170.2
+print A
+print B
+print C
+# script 384
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 5
+dose C NaAc 38.6 0.3437
+dose B FeCl3 34.55 0.1926
+weigh C mCu 23.3
+run 5
+dose B Boric 38.19 0.2152
+print A
+print B
+print C
+# script 385
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A NH4Cl 36.7 0.9858
+dose C NH4NO3 29.93 1.6421
+set C air 1
+print A
+print B
+print C
+# script 386
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B CO2 39.1 0.0284
+run 60
+weigh B mPb 241.9
+dose A Van 31.37 0.0357
+print A
+print B
+print C
+# script 387
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A CaNit 5.67 0.9972
+set C target 15
+dose B H3PO4 5.22 0.5549
+transfer A C 18.79 clear
+print A
+print B
+print C
+# script 388
+new A beaker 250
+new B flask 250
+new C beaker 250
+transfer A C 28.52 mix
+run 60
+dose C NiCl2 22.31 0.6636
+print A
+print B
+print C
+# script 389
+new A beaker 250
+new B flask 250
+new C beaker 250
+set A target 60
+dose A AgNO3 32.51 0.0811
+run 5
+dose A CaCl2 16.05 0.0861
+dose C CuCl2 5.56 0.125
+dose B I2sol 14.22 0.0416
+print A
+print B
+print C
+# script 390
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose B NaFm 15.21 0.4627
+dose B Caf 25.16 0.0507
+set C target 80
+dose B AlS 6.44 0.2731
+dose C FeNit 12.16 0.6408
+print A
+print B
+print C
+# script 391
+new A beaker 250
+new B flask 250
+new C beaker 250
+set B air 0
+run 600
+print A
+print B
+print C
+# script 392
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh A KMnO4 381.5
+set A target 80
+dose A MnSO4 14.17 0.0943
+print A
+print B
+print C
+# script 393
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C HLac 6.8 0.3244
+dose B HLac 24.17 0.4626
+run 60
+set A air 0
+transfer C B 18.69 mix
+print A
+print B
+print C
+# script 394
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose C FeCl3 27.66 0.905
+weigh C CuHyd 717.2
+transfer B C 1.41 mix
+set B target 60
+print A
+print B
+print C
+# script 395
+new A beaker 250
+new B flask 250
+new C beaker 250
+run 5
+dose B CoCl2 21.57 0.9887
+run 5
+weigh C mNi 103.1
+dose B CoCl2 37.79 0.4559
+print A
+print B
+print C
+# script 396
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A KSCN 39.96 0.8642
+dose C BaCl2 10.09 0.9986
+print A
+print B
+print C
+# script 397
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C mFe 57.2
+transfer A C 17.76 mix
+dose A AlCl3 9.73 0.679
+transfer C B 8.5 clear
+dose C NaH2P 20.31 0.9785
+transfer B C 1.42 mix
+print A
+print B
+print C
+# script 398
+new A beaker 250
+new B flask 250
+new C beaker 250
+dose A KIO3 30.66 0.0923
+set B target 80
+dose B K2SO4 32.95 0.2508
+dose C NiCl2 18.13 0.5197
+print A
+print B
+print C
+# script 399
+new A beaker 250
+new B flask 250
+new C beaker 250
+weigh C NaAc 671.9
+dose B HAc 15.41 0.7152
+weigh C KSCN 173.3
+dose C NaFm 24.86 0.9053
+print A
+print B
+print C

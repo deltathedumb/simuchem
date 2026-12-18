@@ -1,0 +1,51 @@
+# Wikipedia, "Hydrolysis constant" (critical compilations at infinite dilution, 25 °C; stored copy 2026-09-28)
+#   https://en.wikipedia.org/wiki/Hydrolysis_constant
+# BM = Baes & Mesmer (1976) The Hydrolysis of Cations; BE = Brown & Ekberg (2016) Hydrolysis of Metal Ions.
+# ion | log *K1 (M + H2O = MOH + H+) | solid | log *Ks (solid + zH+ = M + ...)
+Be2+ | -5.10 BM | Be(OH)2 | 6.69 BM
+Ba2+ | -13.47 BM | - | -
+Sr2+ | -13.29 BM | - | -
+Li+ | -13.64 BM | - | -
+Na+ | -14.18 BM | - | -
+K+ | -14.46 BM | - | -
+Sc3+ | -4.3 BM | ScO(OH) | 9.4 BM
+Y3+ | -7.7 BM | Y(OH)3 | 17.32 BE
+La3+ | -8.5 BM | La(OH)3 | 20.3 BM
+Ce3+ | -8.3 BM | Ce(OH)3 | 18.5 BE
+Nd3+ | -8.0 BM | Nd(OH)3 | 18.6 BM
+Sm3+ | -7.9 BM | Sm(OH)3 | 16.5 BM
+Am3+ | -7.22 BE | Am(OH)3(am) | 16.9 BE
+Pu3+ | -6.9 BE | Pu(OH)3 | 19.65 BM
+Th4+ | -3.20 BM | ThO2 | 6.3 BM
+U4+ | -0.65 BM | UO2 | -1.8 BM
+Al3+ | -4.97 BM | Al(OH)3 | 8.5 BM
+Cr3+ | -4.0 BM | Cr(OH)3 | 12 BM
+Fe2+ | -9.3 BM | Fe(OH)2 | 12.27 BE
+Fe3+ | -2.19 BM | ferrihydrite | 2.5 BM
+Co2+ | -9.65 BM | Co(OH)2 | 12.3 BM
+Ni2+ | -9.86 BM | Ni(OH)2 | 10.8 BM
+Cu2+ | < -8 BM | CuO | 7.62 BM
+Cd2+ | -10.08 BM | Cd(OH)2 | 13.65 BM
+Mn2+ | -10.59 BM | Mn(OH)2 | 15.2 BM
+Mg2+ | -11.44 BM | Mg(OH)2 | 16.84 BM
+Ca2+ | -12.85 BM | Ca(OH)2 | 22.80 BM
+Hg2+ | -3.40 BM | HgO | 2.56 BM
+Pb2+ | -7.71 BM | PbO | 12.62 (Powell 2009)
+Bi3+ | -1.0 BM | BiO1.5 | 3.46 BM
+Ag+ | -12.0 BM | 0.5 Ag2O | 6.29 BM
+Pd2+ | -1.16 BE | Pd(OH)2 | -3.4 BE
+Zr4+ | 0.32 BM | ZrO2 | -1.9 BM (not recommended)
+Zn2+ | -8.96 BM | ZnO | 11.14 BM
+Sn2+ | -3.40 BM | SnO | 1.76 BM
+Tl+ | -13.21 BM | 0.5 Tl2O | 13.55 BE
+Ga3+ | -2.6 BM | GaO(OH) | log Ksp(OH-) -39.06 BM
+In3+ | -4.00 BM | In(OH)3 | log Ksp(OH-) -36.92 BM
+Ti3+ | -2.2 BM | TiO2 | ~ -4.8 (to Ti(OH)4) BM
+Sb(OH)3 -> Sb(OH)4- | -11.82 BM | 0.5 Sb2O3 -> Sb(OH)3 | -4.24 BM
+As(OH)3 pKa | 9.29 BM | H3AsO4 pKa1 2.24 BM
+B(OH)3 | -9.236 BM/NIST46
+MoO4 2- + H+ -> HMoO4- | 3.89 BM (3 M) | MoO3 + H2O -> MoO4 2- + 2H+ | -12.06 BM
+SeO3 2- + H+ -> HSeO3- | 8.50 BM
+Si(OH)4 -> SiO(OH)3- + H+ | -9.86 BM | SiO2(quartz) -> Si(OH)4 | -4.0 BM
+Ta(OH)5 -> Ta(OH)6- + H+ | ~ -9.6 BM | 0.5 Ta2O5 -> Ta(OH)5 | ~ -5.2 BM
+VO2+ + 2H2O -> VO(OH)3 + H+ | -3.3 BM | 0.5 V2O5 + H+ -> VO2+ | -0.66 BM

@@ -1,0 +1,338 @@
+package vitra.ui;
+
+import vitra.core.*;
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+import java.util.*;
+import java.util.List;
+import java.util.function.*;
+
+/** Instrument windows. Each is non-modal, follows the selected sample, keeps its settings while open,
+ *  and shows its latest reading and trace. Specialized instruments live in {@link Specials}. */
+final class Instruments {
+  private Instruments() {}
+  /** Menu layout: a one-element row is a section heading. */
+  static final String[][] GROUPS = {
+    {"Measurement & handling"},
+    {"elements", "Periodic table", "ctrl shift E"}, {"transfer", "Transfer", "ctrl shift T"}, {"pipette", "Pipettes"}, {"weigh", "Analytical balance"}, {"flask", "Volumetric flask"},
+    {"titrate", "Automatic titrator"}, {"manual", "Manual burette"}, {"cal", "Calibration bench"}, {"glass", "Add glassware"},
+    {"Preparation & separation"},
+    {"rig", "Pump manifold"}, {"filter", "Filtration"}, {"spin", "Centrifuge"}, {"stir", "Magnetic stirrer"}, {"bath", "Circulating bath"},
+    {"lamp", "Hot plate"}, {"distill", "Distillation train"}, {"air", "Gas exchange"}, {"cake", "Solid transfer"}, {"extract", "Liquid extraction"}, {"time", "Time controller"},
+    {"Analysis & electrical"},
+    {"analysis", "Full analysis", "ctrl shift A"}, {"optics", "Spectrophotometer"}, {"probe", "pH electrode"}, {"conduct", "Conductivity bridge"}, {"cell", "Galvanic cell"},
+    {"polar", "Polarimeter"}, {"lc", "Liquid chromatography"}, {"cup", "Calorimeter"}, {"counter", "Radiation counter"}, {"events", "Decay-event detector"}, {"rx", "Reaction explorer"}, {"graph", "Data logger"}};
+  static String title(String id) { for (String[] g : GROUPS) if (g.length > 1 && g[0].equals(id)) return g[1]; return id.equals("solvent") ? "Toluene" : id; }
+
+  /** Base window: header line for the current sample, a body, and refresh on every bench change. */
+  static abstract class Window extends JDialog {
+    final Workbench app; final String id;
+    final JLabel sample = Theme.label(" ", Theme.UI_BOLD, Theme.INK), sampleInfo = Theme.label(" ", Theme.SMALL, Theme.DIM);
+    final JPanel body = new JPanel(new BorderLayout(0, 12));
+    private String structure = "";
+    Window(Workbench app, String id) {
+      super(app, title(id), false); this.app = app; this.id = id;
+      JPanel root = new JPanel(new BorderLayout(0, 12)); root.setBackground(Theme.PANEL); root.setBorder(Theme.pad(14, 18, 14, 18));
+      JPanel head = Theme.card(new BorderLayout(10, 0));
+      JPanel names = new JPanel(new GridLayout(0, 1)); names.setOpaque(false); names.add(sample); names.add(sampleInfo);
+      head.add(names, BorderLayout.CENTER);
+      JButton other = Theme.button("Other instruments", 2); other.addActionListener(e -> app.instrumentMenu().show(other, 0, other.getHeight()));
+      head.add(other, BorderLayout.EAST);
+      root.add(head, BorderLayout.NORTH); body.setOpaque(false); root.add(body, BorderLayout.CENTER);
+      setContentPane(root);
+      getRootPane().registerKeyboardAction(e -> dispose(), KeyStroke.getKeyStroke("ESCAPE"), JComponent.WHEN_IN_FOCUSED_WINDOW);
+      /* Closing disposes the window (Swing's default only hides it, and a hidden window could not be
+         reopened from the menus) and detaches it from the live clock. */
+      setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+      Session.Listener l = tick -> { if (isDisplayable() && isVisible()) update(tick); };
+      app.session.listen(l);
+      addWindowListener(new WindowAdapter() { @Override public void windowClosed(WindowEvent e) {
+        app.session.unlisten(l); if (app.instruments.get(id) == Window.this) app.instruments.remove(id); } });
+    }
+    Lab lab() { return app.session.lab; }
+    Vessel b() { return lab().selected(); }
+    void update(boolean tick) {
+      Vessel v = b(); if (v == null) return;
+      sample.setText(v.label());
+      sampleInfo.setText(v.glass().name() + " · " + Fmt.num(v.v()) + " mL" + (v.hasOrg() ? " + " + Fmt.num(v.orgV()) + " mL upper layer" : "") + " · " + Fmt.fixed(v.t(), 2) + " °C"
+          + (v.v() > 0 ? " · pH " + Fmt.fixed(v.read().pH(), 3) : ""));
+      String s = structureKey();
+      if (!s.equals(structure)) { structure = s; rebuild(); revalidate(); repaint(); }
+      else live(tick);
+    }
+    String structureKey() { StringBuilder s = new StringBuilder(); for (Vessel v : lab().b) s.append(v.id).append(v.type()).append(v.cap()); return s.toString(); }
+    /** Builds the body; called again when glassware is added or removed. */
+    abstract void rebuild();
+    /** Updates live readouts without rebuilding. */
+    void live(boolean tick) {}
+    void open() { update(false); pack(); setMinimumSize(new Dimension(Math.max(540, getWidth()), getHeight())); setLocationRelativeTo(app); setVisible(true); }
+  }
+
+  /** Form-based instrument: help text, form, primary action, result readout and an optional trace. */
+  static final class FormWindow extends Window {
+    final String help, action;
+    final BiConsumer<Form, Lab> fields;
+    final BiFunction<Form, FormWindow, String> run;
+    Form form; final JLabel result = new JLabel(" "); Chart chart; Scan lastScan;
+    Consumer<FormWindow> liveHook;
+    final Map<String, String> kept = new HashMap<>();
+    FormWindow(Workbench app, String id, String help, String action, BiConsumer<Form, Lab> fields, BiFunction<Form, FormWindow, String> run) {
+      super(app, id); this.help = help; this.action = action; this.fields = fields; this.run = run;
+      result.setFont(Theme.MONO.deriveFont(12.5f)); result.setForeground(Theme.MINT);
+    }
+    @Override void rebuild() {
+      if (form != null) for (var c : form.getComponents()) keep(c);
+      body.removeAll();
+      JLabel h = new JLabel("<html><div style='width:500px'>" + help + "</div></html>"); h.setForeground(Theme.DIM);
+      form = new Form(); fields.accept(form, lab());
+      for (var c : form.getComponents()) restore(c);
+      JPanel north = new JPanel(new BorderLayout(0, 12)); north.setOpaque(false);
+      north.add(h, BorderLayout.NORTH); north.add(form, BorderLayout.CENTER);
+      JButton go = Theme.button(action, 1); go.addActionListener(e -> execute());
+      JPanel act = new JPanel(new BorderLayout(10, 0)); act.setOpaque(false); act.add(go, BorderLayout.WEST); act.add(result, BorderLayout.CENTER);
+      north.add(act, BorderLayout.SOUTH);
+      body.add(north, BorderLayout.NORTH);
+      if (lastScan != null) { chart = new Chart(lastScan); body.add(chart, BorderLayout.CENTER); }
+      getRootPane().setDefaultButton(go);
+      if (liveHook != null) liveHook.accept(this);
+    }
+    private void keep(Component c) {
+      if (c instanceof JTextField f && f.getName() != null) kept.put(f.getName(), f.getText());
+      if (c instanceof JComboBox<?> b && b.getName() != null) kept.put(b.getName(), String.valueOf(b.getSelectedIndex()));
+      if (c instanceof Container k) for (var x : k.getComponents()) keep(x);
+    }
+    private void restore(Component c) {
+      if (c instanceof Container k) for (var x : k.getComponents()) restore(x);
+    }
+    void execute() {
+      String[] msg = new String[1];
+      boolean ok = app.session.apply(() -> msg[0] = run.apply(form, this));
+      if (!ok) { String err = app.session.lastError == null ? "The action was not applied." : app.session.lastError;
+        result.setText("<html><div style='width:380px;color:#ff968e'><b>Not applied.</b> " + err.replace("<", "&lt;") + "</div></html>"); pack(); return; }
+      if (ok) { result.setText(msg[0] == null ? " " : "<html><div style='width:380px'>" + msg[0] + "</div></html>");
+        if (lastScan != null) { if (chart == null) { chart = new Chart(lastScan); body.add(chart, BorderLayout.CENTER); } else chart.setScan(lastScan); lab().scan = lastScan; }
+        pack(); }
+    }
+    @Override void live(boolean tick) { if (liveHook != null) liveHook.accept(this); }
+    void scan(Scan s) { lastScan = s; }
+  }
+
+  static void open(Workbench app, String id) { open(app, id, null); }
+  /** Opens (or raises) an instrument; for the periodic table, select names the element to show. */
+  static void open(Workbench app, String id, Catalog.Element select) {
+    if (id.equals("glass")) { app.newVesselDialog(); return; }
+    JDialog existing = app.instruments.get(id);
+    if (existing instanceof PeriodicTable pt && pt.isDisplayable() && select != null) pt.select(select);
+    if (existing != null && existing.isDisplayable()) {
+      if (!existing.isVisible()) { if (existing instanceof Window w) w.update(false); existing.setVisible(true); }
+      existing.toFront(); existing.requestFocus(); return;
+    }
+    Window w = create(app, id);
+    if (w instanceof PeriodicTable && select != null) ((PeriodicTable) w).select(select);
+    if (w == null) return;
+    app.instruments.put(id, w); w.open();
+  }
+  private static Vessel recv(Form f, Lab l) { return f.vessel("to", l); }
+  private static int mode(String k) { return switch (k) { case "clear" -> Ops.CLEAR; case "decant" -> Ops.DECANT; default -> Ops.MIX; }; }
+  private static Scan samples(String title, String x, double[] out, String info, String... first) {
+    Scan s = new Scan(title, x, info).sampleAxes(first); s.addSamples(out, 0, 12, out.length / 12); return s;
+  }
+
+  static Window create(Workbench app, String id) {
+    switch (id) {
+      case "elements": return new PeriodicTable(app);
+      case "counter": return new RadiationCounter(app);
+      case "events": return new EventDetector(app);
+      case "transfer": return new FormWindow(app, id,
+          "A mixed transfer resuspends and moves a proportional share of solids. Decanting carries suspended particles and leaves the settled fraction. Clear draws exclude all solids.",
+          "Transfer", (f, l) -> { f.vessel("to", "Receiver", l, l.selected().id, null, true); f.num("v", "Volume · mL", Math.min(l.selected().v(), 25));
+            f.choice("mode", "Sampling", "mix", false, "mix", "Mix and pour", "decant", "Decant supernatant", "clear", "Clear liquid only"); },
+          (f, w) -> { Lab l = w.lab(); Vessel b = w.b(), d = recv(f, l); double v = f.num("v"); String m = f.key("mode");
+            Ops.transfer(l, b, d, v, mode(m), 1); return m + " · " + Fmt.num(v, 5) + " mL " + b.id + " → " + d.id; });
+      case "pipette": return new FormWindow(app, id,
+          "Draws a clear aliquot from the selected sample. Deliveries are nominal unless measurement errors are enabled on the calibration bench.",
+          "Deliver aliquot", (f, l) -> { f.vessel("to", "Receiver", l, l.selected().id, null, true); f.num("v", "Volume · mL", 1);
+            f.choice("pip", "Pipette", "p1000", false, "p20", "P20 micropipette", "p200", "P200 micropipette", "p1000", "P1000 micropipette", "bulb", "Class A pipette"); },
+          (f, w) -> { Lab l = w.lab(); Vessel b = w.b(), d = recv(f, l); String p = f.key("pip"); double v = f.num("v"), tol = Ops.delivered(p, v);
+            v = Ops.metered(l, p, v, b.t()); Ops.transfer(l, b, d, v, Ops.CLEAR, 1);
+            return Sim.cat.meters.get(Sim.cat.meter(p)).name() + " · " + Fmt.num(v, 5) + " ± " + Fmt.num(tol, 6) + " mL " + b.id + " → " + d.id; });
+      case "weigh": {
+        List<String[]> pow = new ArrayList<>(); for (var r : Sim.cat.reagents) if (r.powder()) pow.add(new String[]{r.id(), r.name() + " · " + r.formula()});
+        FormWindow w = new FormWindow(app, id,
+          "Dose a powder from the gross reading minus the boat tare. Material is anhydrous unless a hydrate is named. Metals and MnO₂ can go into an empty vessel; other powders need solvent first.",
+          "Add net mass", (f, l) -> { var cur = Sim.cat.reagentOf(l.stock); f.choice("powder", "Powder", cur != null && cur.powder() ? l.stock : "NaCl", true, pow);
+            f.num("tare", "Boat tare · g", 1.5321); f.num("gross", "Gross mass · g", 1.6321);
+            f.choice("res", "Readability", "0.1", false, "0.01", "0.01 mg", "0.1", "0.1 mg", "1", "1 mg", "10", "10 mg"); f.note(" "); },
+          (f, fw) -> { Lab l = fw.lab(); Vessel b = fw.b(); double res = Double.parseDouble(f.key("res"));
+            double mg = Math.round((f.num("gross") - f.num("tare")) * 1000 / res) * res; String r = f.key("powder");
+            Ops.weigh(l, b, r, mg); var a = Sim.cat.reagentOf(r);
+            return "Weighed " + Fmt.num(mg) + " mg " + a.name() + " (" + Fmt.num(mg / a.mw(), 5) + " mmol) → " + b.id; });
+        return w;
+      }
+      case "flask": return new FormWindow(app, id,
+          "Brings a volumetric flask to its calibration mark with deionized water. Volumes are additive and the mark is temperature independent.",
+          "Make to mark", (f, l) -> { f.num("t", "Water temperature · °C", 25); f.note("Free capacity: " + Fmt.num(l.selected().space(), 5) + " mL"); },
+          (f, w) -> { Lab l = w.lab(); Vessel b = w.b();
+            if (!b.glass().id().equals("volumetric")) throw new VitraException("Select a volumetric flask. Add one with Bench › Add glassware.");
+            double v = b.cap() - b.v(); Ops.dose(l, b, "water", v, 0, f.num("t")); return "Diluted " + b.id + " to " + Fmt.num(b.cap()) + " mL with " + Fmt.num(v) + " mL of water"; });
+      case "titrate": {
+        List<String[]> t = new ArrayList<>(); for (var r : Sim.cat.reagents) if (r.max() > 0 && !r.indicator() && !r.id().equals("Tol")) t.add(new String[]{r.id(), r.name()});
+        return new FormWindow(app, id,
+          "Dispenses a stock in successive increments, waiting after each one before reading pH, conductivity, temperature and solids. Slow reactions (permanganate with cold oxalate, slow precipitates) lag behind the burette, as at the bench; warm or wait longer. Preview runs on a copy; applying it also advances the clock. The steepest pH slope estimates the end point. One burette fill holds 50 mL.",
+          "Run titration", (f, l) -> { var cur = Sim.cat.reagentOf(l.stock); f.choice("tit", "Burette solution", cur != null && cur.max() > 0 && !cur.indicator() ? l.stock : "NaOH", true, t);
+            f.num("M", "Stock · mol/L", l.M > 0 ? l.M : .1); f.num("total", "Total delivered · mL", Math.min(50, l.selected().space()));
+            f.num("step", "Increment · mL", .25); f.num("wait", "Wait after each · s", 10); f.choice("apply", "Delivery", "0", false, "0", "Preview only", "1", "Apply to sample"); },
+          (f, w) -> { Lab l = w.lab(); Vessel b = w.b(); boolean apply = f.key("apply").equals("1"); String tit = f.key("tit");
+            double m = f.num("M"), v = f.num("total");
+            double wait = f.num("wait"); if (!(wait >= 0 && wait <= 600)) throw new VitraException("Wait must be between 0 and 600 s.");
+            double[] o = Ops.titrate(l, b, tit, m, v, f.num("step"), l.temp, apply, wait); int n = (int) o[0];
+            Scan s = new Scan("Titration · " + b.id, "Titrant · mL", "").sampleAxes("p"); s.axis("der", "dpH/dV · mL⁻¹");
+            s.addSamples(Arrays.copyOfRange(o, 3, o.length), 0, 13, n);
+            String msg = (apply ? "Delivered " : "Preview · ") + Fmt.num(v) + " mL " + Fmt.num(m) + " M " + Sim.cat.reagentOf(tit).name() + " · " + (o[2] > .01 ? "max |ΔpH/ΔV| near " + Fmt.num(o[1]) + " mL" : "no clear pH break");
+            s.info = msg; w.scan(s); return apply ? msg : msg; });
+      }
+      case "filter": return new FormWindow(app, id,
+          "The retained cake stays in the selected vessel; the filtrate goes to the receiver. Vacuum filtration needs a filter flask. Retention and flow time are estimated from a single particle size.",
+          "Filter", (f, l) -> { f.vessel("to", "Receiver", l, l.selected().id, null, true); f.choice("kind", "Funnel", "gravity", false, "gravity", "Gravity · folded paper", "vacuum", "Vacuum · Büchner");
+            f.num("v", "Slurry volume · mL", l.selected().v()); f.num("pore", "Pore rating · µm", .45); f.num("part", "Particle size · µm", 8); f.num("area", "Filter area · cm²", 20); f.num("dp", "Vacuum ΔP · kPa", 35); },
+          (f, w) -> { Lab l = w.lab(); Vessel b = w.b(), d = recv(f, l);
+            double[] o = Ops.filtration(l, b, d, f.key("kind").equals("vacuum"), f.num("pore"), f.num("part"), f.num("dp"), f.num("area"), f.num("v"));
+            return "Filtered " + b.id + " → " + d.id + " · " + Fmt.num(o[2]) + " mg caught · " + Fmt.fixed(o[0] * 100, 2) + "% capture · about " + Fmt.num(o[1], 1) + " s"; });
+      case "spin": {
+        FormWindow w = new FormWindow(app, id,
+          "Use a centrifuge tube. The ideal Stokes estimate assumes a dilute suspension of spheres and a balanced rotor.",
+          "Spin sample", (f, l) -> { f.num("rpm", "Rotor speed · rpm", 3000); f.num("radius", "Radius · cm", 9); f.num("sec", "Spin time · s", 60);
+            f.num("diam", "Particle diameter · µm", 2); f.num("rho", "Particle − fluid · g/cm³", 1.7); },
+          (f, fw) -> { double[] o = Ops.centrifuge(fw.lab(), fw.b(), f.num("rpm"), f.num("radius"), f.num("sec"), f.num("diam"), f.num("rho"));
+            return "Rotor " + Fmt.fixed(o[0], 1) + " × g · settling " + Fmt.num(o[1] * 1000) + " mm/s · " + Fmt.fixed(o[2] * 100, 2) + "% in pellet"; });
+        return w;
+      }
+      case "stir": case "bath": case "air": case "time": return timed(app, id);
+      case "lamp": case "distill": {
+        boolean still = id.equals("distill");
+        return new FormWindow(app, id, still
+            ? "Select a round-bottom flask. A 1 atm batch still with ethanol–water equilibrium, heat input and a finite condenser. Other solutes stay in the pot."
+            : "Water and ethanol evaporate with sensible and latent heat and ambient losses. Other solutes are retained. Runs stop before the vessel dries out.",
+          still ? "Collect fraction" : "Run hot plate", (f, l) -> {
+            if (still) { f.vessel("to", "Receiver", l, l.selected().id, null, true); f.num("cool", "Coolant · L/min", 1); f.num("inlet", "Coolant inlet · °C", 15); }
+            f.num("power", "Input · W", 220); f.num("sec", "Duration · s", still ? 400 : 180); f.num("eff", "Heater efficiency · %", 70); f.num("loss", "Heat loss · W/K", .45); f.num("cp", "Vessel heat capacity · J/K", 65); },
+          (f, w) -> { Lab l = w.lab(); Vessel b = w.b(), d = still ? recv(f, l) : null;
+            double[] o = Ops.heatRun(l, b, d, f.num("sec"), f.num("power"), f.num("eff") / 100, f.num("loss"), still ? f.num("cool") : 0, still ? f.num("inlet") : 25, f.num("cp"));
+            String msg = Fmt.num(o[0], 1) + " s · " + Fmt.num(o[3]) + " mL removed · " + Fmt.num(o[4] / 1000) + " kJ latent heat";
+            if (d != null) msg += " · " + Fmt.num(o[2]) + " mL in " + d.id + " · " + Fmt.num(o[1]) + " mL uncondensed · " + (o[2] > 0 ? Fmt.fixed(o[5] * .05837 / o[2] * 100, 2) + " vol% ethanol" : "no collection");
+            Scan s = new Scan(title(id), "Process time · s", msg).axis("t", "Pot temperature · °C").axis("ml", "Distillate · mL").axis("frac", "Liquid ethanol · mol%").axis("vap", "Vapor ethanol · mol%");
+            int n = (int) o[6]; for (int i = 0; i < n; i++) { int k = 7 + i * 5; s.add(o[k], "t", o[k + 1], "ml", o[k + 2], "frac", o[k + 3], "vap", o[k + 4]); }
+            w.scan(s); return msg; });
+      }
+      case "cake": return new FormWindow(app, id,
+          "Moves dry, isolated solids by mass. The portion has the composition of the whole cake; a wet receiver re-equilibrates at once.",
+          "Move dry solids", (f, l) -> { f.vessel("to", "Receiver", l, l.selected().id, null, true); f.num("mg", "Mass · mg", l.selected().totalMass()); },
+          (f, w) -> { Lab l = w.lab(); Vessel b = w.b(), d = recv(f, l); double mg = f.num("mg"), tot = b.totalMass();
+            if (!(tot > 0)) throw new VitraException("Filter off the liquid first.");
+            Ops.moveCake(l, b, d, mg / tot); return "Transferred " + Fmt.num(mg) + " mg of residue " + b.id + " → " + d.id; });
+      case "optics": {
+        return new FormWindow(app, id,
+          "Reads a virtual flow cell from any sample. A reference subtracts its absorbance. Bands are synthetic; suspended solids scatter. Above A ≈ 2 readings lose precision.",
+          "Scan 380–900 nm", (f, l) -> { List<String[]> bl = new ArrayList<>(); bl.add(new String[]{"none", "Solvent blank"});
+            for (Vessel v : l.b) if (v.v() > 0 && v != l.selected()) bl.add(new String[]{String.valueOf(v.id), v.label()});
+            f.choice("blank", "Reference", "none", true, bl); f.num("path", "Optical path · cm", 1); f.num("nm", "Readout · nm", 447); },
+          (f, w) -> { Vessel b = w.b(); String bk = f.key("blank"); Vessel blank = bk.equals("none") ? null : w.lab().vessel(bk.charAt(0));
+            double nm = f.num("nm"); double[] o = Ops.optics(b, blank, nm, f.num("path"));
+            String msg = Fmt.num(nm) + " nm · A = " + Fmt.fixed(o[0], 4) + " · " + Fmt.fixed(o[1], 3) + "% T · peak " + Fmt.num(o[2]) + " nm" + (o[0] > 2 ? " · high absorbance" : "");
+            Scan s = new Scan("UV–Vis · " + b.id, "Wavelength · nm", msg).axis("abs", "Absorbance").axis("tr", "Transmittance · %");
+            int n = (int) o[3]; for (int i = 0; i < n; i++) { int k = 4 + i * 3; s.add(o[k], "abs", o[k + 1], "tr", o[k + 2]); }
+            w.scan(s); return msg; });
+      }
+      case "probe": return new FormWindow(app, id,
+          "Calibrate from two buffer voltages at 25 °C. The simulated electrode has a +2 mV offset and a 58.5 mV/pH slope; temperature compensation pivots at pH 7.",
+          "Measure", (f, l) -> { f.num("p1", "Buffer 1 · pH", 4); f.num("e1", "Buffer 1 · mV", 177.5); f.num("p2", "Buffer 2 · pH", 7); f.num("e2", "Buffer 2 · mV", 2);
+            f.choice("atc", "Compensation", "1", false, "1", "Automatic", "0", "Off"); },
+          (f, w) -> { Vessel b = w.b(); if (b.v() <= 0) throw new VitraException("Select a liquid sample.");
+            double slope = (f.num("e1") - f.num("e2")) / (f.num("p2") - f.num("p1"));
+            if (!(slope >= 20 && slope <= 90)) throw new VitraException("Slope must be between 20 and 90 mV/pH.");
+            double off = f.num("e1") - slope * (7 - f.num("p1")), fct = (273.15 + b.t()) / 298.15, E = 2 + 58.5 * fct * (7 - b.read().pH());
+            double p = 7 - (E - off) / (slope * (f.key("atc").equals("1") ? fct : 1));
+            return "Electrode · " + Fmt.fixed(E, 3) + " mV · " + Fmt.fixed(slope, 2) + " mV/pH · measured pH " + Fmt.fixed(p, 4); });
+      case "conduct": return new FormWindow(app, id,
+          "A virtual conductivity cell. The calibrated constant converts conductance to conductivity; the model includes ionic mobility, concentration effects and temperature.",
+          "Measure", (f, l) -> { f.num("K", "Actual cell K · cm⁻¹", 1); f.num("Kset", "Calibrated K · cm⁻¹", 1); f.num("coeff", "Compensation · %/°C", 1.9); },
+          (f, w) -> { Vessel b = w.b(); if (b.v() <= 0) throw new VitraException("Select a liquid sample.");
+            double K = f.num("K"), Ks = f.num("Kset"), c = f.num("coeff");
+            if (!(K >= .01 && K <= 100 && Ks >= .01 && Ks <= 100)) throw new VitraException("Cell constants must be between 0.01 and 100 cm⁻¹.");
+            if (!(c >= 0 && c <= 4)) throw new VitraException("Compensation must be between 0 and 4 %/°C.");
+            double g = b.read().ec() / K, val = g * Ks / (1 + c / 100 * (b.t() - 25));
+            return "Bridge · " + Fmt.num(g, 5) + " mS · " + Fmt.num(val, 5) + " mS/cm at 25 °C"; });
+      case "cell": {
+        List<String[]> el = new ArrayList<>(); for (var e : Sim.cat.electrodes) el.add(new String[]{e.id(), e.id() + " / " + Sim.cat.components.get(e.basis()).label()});
+        return new FormWindow(app, id,
+          "The selected sample is the left half-cell. An ideal KNO₃ salt bridge keeps both sides neutral, and a resistive load draws current that changes both samples. Use zero seconds for open circuit.",
+          "Connect cell", (f, l) -> { f.vessel("to", "Right half-cell", l, l.selected().id, null, true); f.choice("L", "Left electrode", "Zn", false, el); f.choice("R", "Right electrode", "Cu", false, el);
+            f.num("load", "Load · Ω", 20); f.num("int", "Internal resistance · Ω", 5); f.num("sec", "Discharge · s", 600); },
+          (f, w) -> { Lab l = w.lab(); Vessel b = w.b(), d = recv(f, l);
+            double[] o = Ops.cellRun(l, b, d, f.key("L"), f.key("R"), f.num("load"), f.num("int"), f.num("sec"));
+            String msg = Fmt.fixed(o[0], 4) + " V open circuit · " + Fmt.num(o[1]) + " C · " + Fmt.num(o[2]) + " J to load · " + Fmt.num(o[5]) + " mg " + Sim.cat.electrodes.get((int) o[4]).id() + " plated";
+            Scan s = new Scan("Galvanic cell", "Discharge · s", msg).axis("emf", "EMF · V").axis("amp", "Current · mA").axis("work", "Energy · J");
+            int n = (int) o[6]; for (int i = 0; i < n; i++) { int k = 7 + i * 4; s.add(o[k], "emf", o[k + 1], "amp", o[k + 2], "work", o[k + 3]); }
+            w.scan(s); return msg; });
+      }
+      case "polar": {
+        FormWindow w = new FormWindow(app, id,
+          "Optical rotation of sucrose, glucose and fructose. In acid, sucrose hydrolyzes to equal amounts of glucose and fructose as the clock advances. Sodium D-line values; no mutarotation.",
+          "Run kinetic scan", (f, l) -> { f.num("path", "Tube length · dm", 1); f.num("offset", "Zero offset · °", 0); f.num("sec", "Monitor duration · s", 600); f.num("angle", "Analyzer angle · °", 0); f.note(" "); },
+          (f, fw) -> { Lab l = fw.lab(); Vessel b = fw.b(); if (b.v() <= 0) throw new VitraException("Load the polarimeter sample first.");
+            double path = f.num("path"), off = f.num("offset"), sec = f.num("sec");
+            if (!(path >= .05 && path <= 10)) throw new VitraException("Tube length must be between 0.05 and 10 dm.");
+            double[] o = Ops.timedRun(l, sec, b, path); l.seconds += sec;
+            Scan s = new Scan("Polarimetry · " + b.id, "Time · s", "").axis("rotation", "Optical rotation · °").axis("suc", "Sucrose · mM").axis("glc", "Glucose · mM").axis("fru", "Fructose · mM").axis("t", "Temperature · °C");
+            for (int i = 0; i < o.length / 12; i++) { int k = i * 12; s.add(o[k], "rotation", o[k + 1] + off, "suc", o[k + 9], "glc", o[k + 10], "fru", o[k + 11], "t", o[k + 3]); }
+            String msg = "Rotation " + Fmt.fixed(s.points.get(0).get("rotation"), 3) + "° → " + Fmt.fixed(s.points.get(s.points.size() - 1).get("rotation"), 3) + "° · " + Fmt.num(path) + " dm";
+            s.info = msg; fw.scan(s); return msg; });
+        w.liveHook = fw -> { Vessel b = fw.b(); if (b == null || fw.form == null) return;
+          try { double a = Ops.rotation(b, fw.form.num("path")) + fw.form.num("offset");
+            fw.result.setText("Rotation " + Fmt.fixed(a, 4) + "° · analyzer transmission " + Fmt.fixed(100 * Math.pow(Math.cos((a - fw.form.num("angle")) * Math.PI / 180), 2), 2) + "%");
+          } catch (RuntimeException ignored) {} };
+        return w;
+      }
+      case "graph": return Specials.logger(app);
+      case "analysis": return Specials.analysis(app);
+      case "rx": return Specials.reactions(app);
+      case "manual": return Specials.burette(app);
+      case "cal": return Specials.calibration(app);
+      case "rig": return Specials.pumps(app);
+      case "extract": return Specials.extraction(app);
+      case "lc": return Specials.chromatography(app);
+      case "cup": return Specials.calorimeter(app);
+      case "solvent": return Specials.toluene(app);
+      default: return null;
+    }
+  }
+  /** Stirrer, bath, gas exchange and the time controller: set a condition, then advance the bench. */
+  private static FormWindow timed(Workbench app, String id) {
+    String help = switch (id) {
+      case "bath" -> "The sample approaches the bath temperature over time; stirring speeds heat transfer. Other vessels keep their own conditions.";
+      case "stir" -> "Speed sets suspension, heat transfer and gas exchange, and thins the layer that dissolving solids and growing crystals must diffuse through: stirred samples dissolve and precipitate faster. Zero stops stirring.";
+      case "air" -> "CO₂ exchanges through the surface toward Henry equilibrium. All open vessels share the room CO₂ setting.";
+      default -> "Advances every vessel on the bench and records the selected sample.";
+    } + " Use zero seconds to change the setting without advancing the clock (the live clock keeps running).";
+    return new FormWindow(app, id, help, "Apply and record", (f, l) -> {
+        Vessel b = l.selected();
+        if (id.equals("bath")) { f.choice("on", "Bath mode", Double.isNaN(b.target()) ? "1" : "1", false, "1", "Thermostatic", "0", "Remove from bath"); f.num("target", "Set point · °C", Double.isNaN(b.target()) ? 50 : b.target()); }
+        if (id.equals("stir")) f.num("rpm", "Stirrer · rpm", b.rpm() > 0 ? b.rpm() : 600);
+        if (id.equals("air")) { f.choice("air", "Atmosphere", b.air() ? "1" : "1", false, "1", "Open to room CO₂", "0", "Covered"); f.num("ppm", "Room CO₂ · ppm", l.ppm); }
+        f.num("sec", "Advance bench · s", id.equals("time") ? 60 : id.equals("bath") ? 600 : id.equals("stir") ? 15 : 120);
+      }, (f, w) -> {
+        Lab l = w.lab(); Vessel b = w.b();
+        if (id.equals("bath")) { if (f.key("on").equals("1")) { double t = f.num("target"); if (!(t >= 1 && t <= 95)) throw new VitraException("Target must be between 1 and 95."); b.set("target", t); } else b.set("target", Double.NaN); }
+        if (id.equals("stir")) { double r = f.num("rpm"); if (!(r >= 0 && r <= 1800)) throw new VitraException("Speed must be between 0 and 1800."); b.set("rpm", r); }
+        if (id.equals("air")) { b.set("air", f.key("air").equals("1") ? 1 : 0); double p = f.num("ppm"); if (!(p >= 0 && p <= 1e5)) throw new VitraException("CO₂ must be between 0 and 100000."); l.ppm = p; }
+        double sec = f.num("sec"); if (!(sec >= 0 && sec <= 86400)) throw new VitraException("Time must be between 0 and 86400.");
+        if (sec > 0) {
+          double[] o = Ops.timedRun(l, sec, b, 1); l.seconds += sec;
+          String first = id.equals("bath") ? "t" : id.equals("stir") ? "sed" : id.equals("air") ? "gas" : "p";
+          w.scan(samples(title(id) + " · " + b.id, "Time · s", o, Fmt.num(b.t()) + " °C · " + Fmt.num(b.gas()) + " mmol CO₂ out · " + Fmt.num(b.rpm()) + " rpm", first));
+        }
+        return title(id) + " · " + b.id + " · " + Fmt.num(sec) + " s · " + Fmt.fixed(b.t(), 2) + " °C";
+      });
+  }
+}

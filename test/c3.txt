@@ -1,0 +1,3572 @@
+# script 0
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Ag 2.551266363
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=33.1 t=24.99993854 p=5.127342856 mass=0 ec=69.5041892 I=0.86248689 q=-0.008503734929 gas=0 susp=0
+N Na 22.418972
+N Cl 28.548316
+N N 6.129344
+# script 1
+ERR Add solvent to the receiving vessel first.
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Zn 3.793208932
+V C v=36.89 t=25 p=8.767494449 mass=0 ec=24.63782213 I=0.3999000023 q=0 gas=0 susp=0
+N Na 14.752311
+N Bz 14.752311
+E Pb 1.079633205
+# script 2
+V A v=9.46 t=25 p=8.507649366 mass=0 ec=31.59577955 I=0.5795956102 q=0 gas=0 susp=0
+N Na 3.655344
+N Ox 1.827672
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=17.42 t=25 p=6.999765361 mass=0 ec=59.35352383 I=0.8368001366 q=0 gas=0 susp=0
+N Li 14.577056
+N Cl 14.577056
+E Pb 0.8561776062
+# script 3
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=36.28 t=25 p=5.430399704 mass=0 ec=67.00557873 I=1.270235802 q=0 gas=0 susp=0
+N Cl 41.917912
+N Ni 20.958956
+E Cu 0.372958172
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 4
+V A v=35.99 t=25 p=3.96139429 mass=0 ec=8.706614685 I=0.1613619408 q=0 gas=0 susp=0
+N Al 2.857606
+N SO4 4.286409
+V B v=2.72 t=25 p=1.6314087 mass=0 ec=9.705115073 I=0.02744317228 q=0 gas=0 susp=0
+N Tart 1.692384
+V C v=13.91 t=25 p=6.949872867 mass=0 ec=44.55971378 I=0.7950000903 q=0 gas=0 susp=0
+N Ba 3.68615
+N NO3 7.3723
+# script 5
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=27.9 t=25 p=0.8765695768 mass=0 ec=54.29345187 I=0.1770845993 q=0 gas=0 susp=0
+N Ox 13.67379
+V C v=38.01 t=25 p=12.00824984 mass=0 ec=2.886965403 I=0.01138390821 q=0 gas=0 susp=0
+N N 221.67432
+# script 6
+V A v=15.69 t=25 p=5.777730035 mass=0 ec=34.89703975 I=0.8467445782 q=0 gas=0 susp=0
+N Fe 13.689525
+N SO4 13.689525
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=33.08 t=25.00000001 p=3.1529541 mass=0 ec=0.2759991718 I=0.0007250165107 q=1.469904912e-06 gas=0 susp=0
+N Bz 0.287406
+N MP 0.039026
+# script 7
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Ag 1.321059072
+E Pb 0.9010617761
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=1.45 t=25 p=6.752609596 mass=0 ec=22.41918761 I=0.4988597683 q=0 gas=0 susp=0
+N Mg 0.619005
+N SO4 0.619005
+# script 8
+V A v=29.5 t=25.00000008 p=2.780493314 mass=0 ec=20.53889603 I=0.4141659606 q=1.023958431e-05 gas=0 susp=0
+N Fru 0.698694
+N NO3 6.175944
+N Cr 2.058648
+V B v=11.3 t=25 p=12.91472322 mass=0 ec=67.21675504 I=1.075106617 q=0 gas=0 susp=0
+N Na 8.94508
+N S 4.47254
+E Ag 0.5312048059
+V C v=10.31 t=25 p=4.570004712 mass=0 ec=33.23053728 I=0.6107649502 q=0 gas=0 susp=0
+N Cu 2.099116
+N NO3 4.198232
+# script 9
+V A v=46.59 t=25.00000127 p=13.16391562 mass=0 ec=84.49019411 I=0.7857441082 q=0.0002478759145 gas=0 susp=0
+N K 27.321582
+N Li 9.286236
+N I 27.321582
+E Cu 2.867214301
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 10
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=21.51 t=25.02780869 p=3.597271154 mass=0 ec=76.67812691 I=1.813822012 q=2.500329011 gas=0 susp=0
+N Cu 12.26548
+N Al 2.0315
+N NO3 24.53096
+N SO4 3.04725
+# script 11
+V A v=16.05 t=25 p=11.88069473 mass=0 ec=127.0595602 I=2.843216946 q=0 gas=0 susp=0
+N K 30.53352
+N C 15.26676
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=1.89 t=25 p=11.88069473 mass=0 ec=127.0595602 I=2.843216946 q=0 gas=0 susp=0
+N K 3.595536
+N C 1.797768
+# script 12
+V A v=89.54 t=25.09030218 p=9.662885911 mass=0 ec=51.23230002 I=0.5994058959 q=4.094588633 gas=0 susp=0
+N Na 31.95383756
+N K 21.408282
+N Cl 28.09523572
+N NO3 21.408282
+N C 1.604880364
+N P 0.6488411155
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=12.78 t=25.09604411 p=4.473257001 mass=23.60096653 ec=55.70035236 I=0.9739578691 q=-0.5600526888 gas=0 susp=1
+N Na 6.12190844
+N Al 5.635168
+N Cl 5.382654285
+N SO4 8.452752
+N C 0.3074726355
+N P 0.1243088845
+S AlHyd 0.1082290199
+S AlP 0.1243058874
+# script 13
+V A v=21.85 t=25 p=1.570301898 mass=0 ec=11.18952641 I=0.03187992985 q=0 gas=0 susp=0
+N Tart 17.927925
+V B v=33.12 t=25 p=2.727313294 mass=0 ec=0.7422382757 I=0.001968415995 q=0 gas=0 susp=0
+N Lac 0.907488
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 14
+ERR Add solvent to the receiving vessel first.
+V A v=35.88 t=25.02645162 p=5.555751769 mass=0 ec=16.67235333 I=0.323238663 q=3.967171607 gas=0 susp=0
+N Na 1.039092
+N Zn 6.44889
+N Cl 1.039092
+N SO4 6.44889
+V B v=73.95 t=25.0406139 p=4.900508147 mass=0.085545858 ec=21.8426556 I=0.4810962496 q=12.55420466 gas=0 susp=1
+N Cu 26.837274
+N SO4 26.837274
+N Urea 17.397153
+S CuHyd 0.000876853813
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 15
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Ag 1.306226128
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Pb 1.156370656
+# script 16
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Zn 1.757418171
+V C v=17.4 t=25 p=6.999765361 mass=0 ec=67.07422213 I=0.7002001366 q=0 gas=0 susp=0
+N K 12.18348
+N I 12.18348
+# script 17
+ERR Transfer volume (mL) must be between 0 and 4.78.
+V A v=6.75 t=25 p=5.966625921 mass=0 ec=28.09972524 I=0.6491699555 q=0 gas=0 susp=0
+N SO4 4.037175
+N Ni 4.037175
+V B v=4.78 t=25 p=5.966625921 mass=0 ec=28.09972524 I=0.6491699555 q=0 gas=0 susp=0
+N SO4 2.858918
+N Ni 2.858918
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 18
+ERR Transfer volume (mL) must be between 0 and 0.
+ERR Transfer volume (mL) must be between 0 and 0.
+ERR Add solvent to the receiving vessel first.
+V A v=33.91 t=25 p=2.46289165 mass=0 ec=1.380137829 I=0.003679596871 q=0 gas=0 susp=0
+N Ac 23.062191
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=1.19 t=25 p=5.560650314 mass=0 ec=0.001067541628 I=2.755478541e-06 q=0 gas=0 susp=0
+N MP 0.002261
+# script 19
+V A v=45.53 t=25.07377333 p=4.432545445 mass=0 ec=46.57138247 I=0.9728183796 q=14.04019991 gas=0 susp=0
+N K 18.97767
+N Fe 19.968536
+N SO4 19.968536
+N P 18.97767
+V B v=16.47 t=25 p=12.71042045 mass=0 ec=37.13115379 I=0.474537692 q=0 gas=0 susp=0
+N Na 5.981904
+N S 2.990952
+V C v=38.45 t=24.99986794 p=4.909115389 mass=0 ec=49.42993995 I=0.5059215616 q=-0.02122519905 gas=0 susp=0
+N NO3 19.452684
+N N 19.452684
+N Suc 8.565517
+# script 20
+ERR Transfer volume (mL) must be between 0 and 0.
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Fe 0.5962933118
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=13.28 t=25 p=11.58623566 mass=0 ec=45.00561881 I=0.7378293382 q=0 gas=0 susp=0
+N K 6.578912
+N C 3.289456
+# script 21
+ERR Add solvent to the receiving vessel first.
+V A v=39.66 t=25 p=6.333014645 mass=0 ec=26.45028016 I=0.6060182231 q=0 gas=0 susp=0
+N Mn 19.4334
+N SO4 19.4334
+V B v=7.72 t=25 p=6.198796379 mass=0 ec=56.18145069 I=1.119899179 q=0 gas=0 susp=0
+N Mg 2.881876
+N Cl 5.763752
+E Mg 3.933347048
+E MnO2 0.1518340868
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 22
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 23
+V A v=10.91 t=24.98511262 p=5.499269851 mass=0 ec=61.58721673 I=0.8585987895 q=-0.6789211063 gas=0 susp=0
+N Na 4.00362
+N K 3.653195
+N Zn 0.8665758176
+N NO3 4.00362
+N SO4 0.8665758176
+N SCN 3.653195
+V B v=2.41 t=25 p=6.999765361 mass=0 ec=47.45912921 I=0.4633001369 q=0 gas=0 susp=0
+N K 1.116553
+N Cl 1.116553
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 24
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=44.96 t=24.97445241 p=13.53598674 mass=0 ec=95.09878156 I=0.6563832451 q=-4.801230912 gas=0 susp=0
+N K 30.003377
+N SO4 4.468281
+V C v=16.25 t=25 p=8.666260512 mass=0 ec=32.67617186 I=0.5535000029 q=0 gas=0 susp=0
+N Na 8.994375
+N Lac 8.994375
+# script 25
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=23.08 t=25 p=6.999765361 mass=0 ec=5.48532563e-05 I=1.0009132e-07 q=0 gas=0 susp=0
+N Fru 12.352416
+V C v=56.46 t=25.05271834 p=3.142909861 mass=0 ec=46.89023469 I=1.076150212 q=12.44167677 gas=0 susp=0
+N Na 0.95705746
+N K 3.220965
+N I 3.220965
+N NO3 29.336025
+N P 0.3190191533
+N Cr 9.778675
+N I2 1.073655
+# script 26
+V A v=22.18 t=25 p=5.320081793 mass=0 ec=77.22365738 I=1.454761295 q=0 gas=0 susp=0
+N Cl 33.039328
+N Co 16.519664
+V B v=47.46 t=25.00000121 p=4.493398898 mass=0 ec=81.00310714 I=1.354567011 q=0.000239715856 gas=0 susp=0
+N K 22.416214
+N Cu 13.957845
+N Br 22.416214
+N NO3 27.91569
+E MnO2 1.077791964
+V C v=36.91 t=25 p=4.863388774 mass=0 ec=0.005401630436 I=1.375623106e-05 q=0 gas=0 susp=0
+N B 12.03266
+# script 27
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=28.12 t=25 p=5.348601874 mass=0 ec=86.87989808 I=1.57302031 q=0 gas=0 susp=0
+N SO4 14.746128
+N N 29.492256
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 28
+ERR Transfer volume (mL) must be between 0 and 0.
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=29.99 t=25 p=6.999765361 mass=0 ec=13.89124818 I=0.1230001301 q=0 gas=0 susp=0
+N K 3.68877
+N I 3.68877
+N I2 1.22959
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Cu 0.936329588
+# script 29
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Al 7.11214884
+# script 30
+ERR Add solvent to the receiving vessel first.
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=9.26 t=25 p=5.354986109 mass=41.77651954 ec=13.43056333 I=0.2087001521 q=0 gas=0 susp=0.9591894571
+N Ac 15.12158
+N Pb 7.56079
+S PbHyd 0.1731956368
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Zn 0.5613337412
+E Fe 0.8058017728
+# script 31
+V A v=22.02 t=25.00005081 p=8.587023442 mass=0 ec=30.64234796 I=0.5585990338 q=0.004676995541 gas=0 susp=0
+N Na 8.200248
+N Zn 3.039180935e-05
+N Ox 4.100124
+E Zn 1.700795549
+G H2 3.039180935e-05
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 32
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=28.04 t=25 p=3.152225986 mass=0 ec=0.27646501 I=0.0007262513272 q=0 gas=0 susp=0
+N Sal 0.033648
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 33
+ERR Add solvent to the receiving vessel first.
+V A v=7.27 t=25 p=6.999765361 mass=0 ec=5.48532563e-05 I=1.0009132e-07 q=0 gas=0 susp=0
+N Caf 0.331512
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 34
+V A v=12.88 t=24.999997 p=8.975131719 mass=0 ec=44.61026478 I=0.8141967406 q=-0.0001614057498 gas=0 susp=0
+N Na 10.486854
+N Ac 1.108536
+N Bz 9.378318
+V B v=42.04 t=27.10123025 p=7.372225396 mass=0 ec=45.87811333 I=0.8215842566 q=0 gas=0 susp=0
+N Na 14.40811268
+N K 11.24133746
+N P 11.24133746
+N S 7.204056342
+V C v=5.16 t=27.10123025 p=7.372225396 mass=0 ec=45.87811333 I=0.8215842566 q=0 gas=0 susp=0
+N Na 1.768455315
+N K 1.379764541
+N P 1.379764541
+N S 0.8842276576
+# script 35
+V A v=26.69 t=25.00008071 p=0.03963621142 mass=0 ec=315.2856245 I=1.671325592 q=0.009004728501 gas=0 susp=0
+N Cl 33.25608
+N NO3 11.35134
+N N 11.35134
+N Fm 0.978121
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=36.57 t=25.00000103 p=2.221221171 mass=0 ec=33.19049215 I=0.3118264003 q=8.957218006e-05 gas=0 susp=0
+N K 9.291333
+N Ca 0.603272
+N Cl 10.497877
+N Cit 2.053165
+# script 36
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=7.64 t=25 p=0.6108300385 mass=0 ec=102.4579305 I=0.3352 q=0 gas=0 susp=0
+N Cl 2.560928
+V B v=63.82 t=24.98448574 p=1.406454467 mass=0 ec=30.82502307 I=0.2844106654 q=-4.138700732 gas=0 susp=0
+N K 10.509912
+N NO3 3.41015
+N Cr6 10.509912
+V C v=36.11 t=25 p=11.55687936 mass=0 ec=40.35961624 I=0.6451738377 q=0 gas=0 susp=0
+N K 15.650074
+N C 7.825037
+# script 37
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=92.11 t=24.98835816 p=2.118414699 mass=0 ec=6.358400335 I=0.06568000008 q=0.5601840668 gas=0 susp=0
+N Zn 2.01481
+N SO4 2.01481
+N Cit 11.565477
+N Glc 29.189952
+V C v=74.94 t=24.9923081 p=4.034572186 mass=0 ec=30.54110562 I=0.5128948227 q=-2.409482689 gas=0 susp=0
+N K 3.215616
+N Zn 13.904712
+N Cl 27.809424
+N Cr6 3.215616
+# script 38
+V A v=4.59 t=25 p=9.233856977 mass=0 ec=91.81277188 I=2.096513698 q=0 gas=0 susp=0
+N K 6.40764
+N P 3.20382
+V B v=19.74 t=25 p=4.953185357 mass=0 ec=24.8345648 I=0.3303316118 q=0 gas=0 susp=0
+N K 5.537702284
+N SO4 2.768851142
+N Van 0.225036
+V C v=36.69 t=25 p=8.350633126 mass=0 ec=43.31934878 I=0.6327000061 q=0 gas=0 susp=0
+N Na 23.213763
+N F 23.213763
+# script 39
+V A v=31.69 t=25 p=2.923457383 mass=0 ec=147.9541624 I=5.501147865 q=0 gas=0 susp=0
+N Al 29.072406
+N Cl 87.217218
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 40
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Zn 4.48761089
+E Ni 0.4923926192
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 41
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=13.44 t=25 p=8.400592881 mass=0 ec=52.305358 I=0.7967000054 q=0 gas=0 susp=0
+N Na 10.707648
+N F 10.707648
+# script 42
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=9.69 t=25 p=2.944403466 mass=0 ec=138.3452682 I=4.994301192 q=0 gas=0 susp=0
+N Al 8.070801
+N Cl 24.212403
+V C v=32.78 t=25 p=9.235271782 mass=0 ec=12.53259625 I=0.2333462757 q=0 gas=0 susp=0
+N Na 5.094012
+N P 2.547006
+E Ni 3.911880463
+# script 43
+V A v=21.94 t=25.07072025 p=5.724791523 mass=0 ec=40.30092897 I=0.5750440954 q=6.485697502 gas=0 susp=0
+N K 4.596542
+N Cl 8.853804
+N SO4 2.298271
+N Co 4.426902
+V B v=56.29 t=25.00001115 p=6.294125543 mass=0 ec=11.343103 I=0.1642300798 q=0.00262435418 gas=0 susp=0
+N Na 9.243482
+N Gly 6.735244
+N Sal 9.243482
+V C v=35.12 t=24.45443176 p=1.473781844 mass=0 ec=43.32803079 I=0.5908259146 q=-80.09029112 gas=0 susp=0
+N Na 6.842088
+N Cl 12.106992
+N Co 6.053496
+N EDTA 3.421044
+# script 44
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=94.01 t=24.69196109 p=7.332526375 mass=111.9608607 ec=40.72248163 I=0.5827248798 q=-120.9661804 gas=0 susp=1
+N K 37.61167
+N Cu 1.148242
+N Cl 2.296484
+N Suc 1.70766
+N Cr6 18.805835
+S CuHyd 1.147610298
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=3.39 t=25 p=4.283514283 mass=0 ec=74.97922986 I=1.448028937 q=0 gas=0 susp=0
+N NO3 3.272706
+N Pb 1.636353
+# script 45
+ERR Transfer volume (mL) must be between 0 and 0.
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=13.17 t=25 p=4.411950931 mass=0 ec=26.88314093 I=0.475878471 q=0 gas=0 susp=0
+N Na 6.241263
+N P 6.241263
+V B v=4.02 t=25 p=9.253612204 mass=0 ec=9.918267895 I=0.1789769093 q=0 gas=0 susp=0
+N Na 0.479184
+N P 0.239592
+V C v=15.03 t=25 p=7.732214609 mass=0 ec=42.18962363 I=0.702055088 q=0 gas=0 susp=0
+N Na 12.859668
+N C 12.859668
+# script 46
+V A v=38.05 t=25 p=6.010784861 mass=0 ec=0.0007797127016 I=5.662751551e-06 q=0 gas=0 susp=0
+N Gly 0.833295
+V B v=32.48 t=25 p=5.098268324 mass=0 ec=38.45924091 I=0.6778741349 q=0 gas=0 susp=0
+N Zn 10.11752
+N Cl 20.23504
+V C v=1.56 t=25 p=14.44631831 mass=0 ec=407.6663134 I=3.819 q=0 gas=0 susp=0
+N Na 5.95764
+# script 47
+ERR Add solvent to the receiving vessel first.
+V A v=17.86 t=25 p=4.531085301 mass=0 ec=47.18241726 I=0.842460427 q=0 gas=0 susp=0
+N Cu 6.27779
+N Cl 12.55558
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=18.55 t=25 p=0.1994185165 mass=0 ec=210.9344389 I=0.8954382386 q=0 gas=0 susp=0
+N SO4 15.387225
+# script 48
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=31.69 t=24.99616746 p=11.75326455 mass=7.868186155 ec=3.318989163 I=0.025308981 q=-0.5076738434 gas=0 susp=1
+N Cl 0.451572
+N N 104.179941
+N Co 0.225786
+S CoHyd 0.08464966278
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 49
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=57.07 t=24.99952113 p=6.666992025 mass=0.1983054945 ec=57.23262224 I=0.7000266747 q=-0.1142349832 gas=0 susp=1
+N Na 7.282377
+N Ag 32.66984
+N NO3 32.66984
+N F 7.282377
+S AgO 0.0008557240636
+# script 50
+V A v=6.44 t=25 p=3.005867033 mass=0 ec=0.388084241 I=0.001022892779 q=0 gas=0 susp=0
+N Bz 0.107548
+V B v=18.74 t=25 p=9.230954266 mass=0 ec=37.20494733 I=0.8481963804 q=0 gas=0 susp=0
+N Na 10.584352
+N P 5.292176
+V C v=23.51 t=25 p=1.391840578 mass=0 ec=16.93729342 I=0.04951117233 q=0 gas=0 susp=0
+N Ox 1.843184
+# script 51
+V A v=37.32 t=25 p=4.411803873 mass=0 ec=43.07621769 I=0.6227609167 q=0 gas=0 susp=0
+N K 23.145864
+N P 23.145864
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=22.44 t=25 p=12.79533026 mass=0 ec=47.38678541 I=0.661397634 q=0 gas=0 susp=0
+N Na 11.170632
+N S 5.585316
+# script 52
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Al 10.25127863
+V B v=13.33 t=25 p=1.786770013 mass=0 ec=66.39087439 I=1.668565956 q=0 gas=0 susp=0
+N Fe3 3.805715
+N NO3 11.417145
+V C v=35.93 t=25 p=8.786043804 mass=0 ec=51.26660831 I=0.9611000022 q=0 gas=0 susp=0
+N Na 34.532323
+N Lac 34.532323
+# script 53
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=6.13 t=25 p=11.72585188 mass=0 ec=1.493660924 I=0.00577517578 q=0 gas=0 susp=0
+N N 9.754669
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 54
+V A v=28.23 t=25.00310999 p=13.00587028 mass=0 ec=25.22631114 I=0.1328657142 q=0.3669827264 gas=0 susp=0
+N Li 3.748944
+N Zn 0.00238470808
+E Zn 4.32462661
+G H2 0.00238470808
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 55
+V A v=38.35 t=25 p=8.412074104 mass=0 ec=11.26391282 I=0.1613000051 q=0 gas=0 susp=0
+N Na 6.185855
+N Lac 6.185855
+V B v=11.45 t=25 p=9.233346862 mass=0 ec=77.1697969 I=1.667592302 q=0 gas=0 susp=0
+N K 12.71408
+N P 6.35704
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 56
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=8.03 t=25 p=6.697264162 mass=0 ec=88.9037752 I=1.902299862 q=0 gas=0 susp=0
+N Ca 5.091823
+N Cl 10.183646
+V C v=35.12 t=25 p=2.524806059 mass=0 ec=1.188508879 I=0.003176886014 q=0 gas=0 susp=0
+N Lac 2.381136
+# script 57
+V A v=5.49 t=25 p=2.189965315 mass=0 ec=2.593012236 I=0.007056587093 q=0 gas=0 susp=0
+N Lac 1.696959
+V B v=17.9 t=25 p=1.474835627 mass=0 ec=13.54342015 I=0.04022067756 q=0 gas=0 susp=0
+N P 3.54599
+V C v=37.45 t=25 p=13.09134493 mass=0 ec=34.91918775 I=0.1637 q=0 gas=0 susp=0
+N K 6.130565
+# script 58
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=21.98 t=25 p=9.231513287 mass=0 ec=50.02206385 I=0.9587307056 q=0 gas=0 susp=0
+N K 14.032032
+N P 7.016016
+V C v=26.75 t=25.00097878 p=6.384835659 mass=0.2121987323 ec=35.2099229 I=0.8151915947 q=0.1094422673 gas=0 susp=1
+N Na 4.291995
+N Zn 18.5969
+N SO4 18.5969
+N Lac 4.291995
+S ZnHyd 0.002135010889
+# script 59
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=3.07 t=25 p=1.937548414 mass=0 ec=4.674153139 I=0.01296448418 q=0 gas=0 susp=0
+N Lac 3.004916
+V B v=30.51 t=25 p=6.238242523 mass=0 ec=48.41617951 I=0.9290992586 q=0 gas=0 susp=0
+N Mg 9.448947
+N Cl 18.897894
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 60
+V A v=39.67 t=25 p=2.984633704 mass=0 ec=121.4132134 I=4.147975724 q=0 gas=0 susp=0
+N Al 27.443706
+N Cl 82.331118
+E Cu 2.741321248
+V B v=19.07 t=25 p=-0.4133010546 mass=0 ec=653.3968447 I=3.5356 q=0 gas=0 susp=0
+N NO3 67.423892
+V C v=9.52 t=25 p=12.77866179 mass=0 ec=45.13663531 I=0.6187095595 q=0 gas=0 susp=0
+N Na 4.447744
+N S 2.223872
+E Ag 1.663143842
+# script 61
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=34.28 t=24.97192417 p=4.863779938 mass=3.530270978 ec=35.97935547 I=0.6561955765 q=-4.043762359 gas=0 susp=0.9591899142
+N Na 7.764639
+N Cu 4.9471
+N NO3 9.8942
+N Sal 7.764639
+S CuHyd 0.03618563938
+V C v=43.17 t=24.99999975 p=6.95605325 mass=0 ec=8.287369318 I=0.1123628427 q=-4.512269383e-05 gas=0 susp=0
+N Ca 1.6169
+N Cl 3.2338
+N Glc 21.230913
+# script 62
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=50.61 t=25.00001506 p=4.417648351 mass=0 ec=20.11605208 I=0.3282855677 q=0.003186929122 gas=0 susp=0
+N Na 11.877208
+N Sr 1.56191
+N Cl 3.12382
+N P 11.877208
+E Al 4.254688311
+V B v=50.02 t=24.99999752 p=5.900717326 mass=0 ec=76.76122391 I=1.510266959 q=-0.0005183249479 gas=0 susp=0
+N Ba 25.181156
+N Cl 50.362312
+N B 0.1361
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 63
+V A v=2.11 t=25 p=2.444927255 mass=0 ec=1.439081887 I=0.003840026144 q=0 gas=0 susp=0
+N Ac 1.558446
+E Cu 1.049633336
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 64
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=35.72 t=25 p=2.14151189 mass=0 ec=3.021453538 I=0.007926723457 q=0 gas=0 susp=0
+N Fm 10.75172
+V C v=33.31 t=25 p=6.824584592 mass=0 ec=109.8402431 I=2.522699978 q=0 gas=0 susp=0
+N Sr 28.010379
+N Cl 56.020758
+# script 65
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=44.36 t=28.10305084 p=2.906865937 mass=554.2388439 ec=36.0768393 I=0.3955839447 q=575.3825819 gas=0 susp=1
+N Na 15.662724
+N Fe3 5.749314
+N Cl 17.247942
+N S 7.831362
+S Fe3Hyd 5.186103152
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 66
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Zn 2.970327317
+V B v=45.69 t=24.98399169 p=3.731541599 mass=0 ec=47.81437957 I=0.9692134266 q=-3.057334382 gas=0 susp=0
+N K 23.82432
+N Zn 3.298122
+N NO3 6.596244
+N Cr6 23.82432
+V C v=35.23 t=42.86746193 p=4.552014804 mass=385.2160622 ec=0.1291128444 I=0.001625263638 q=2631.187458 gas=0 susp=1
+N Al 4.955155289
+N Sal 0.03523
+S AlHyd 4.938667464
+G H2 7.432732933
+# script 67
+V A v=10.06 t=25 p=6.999765361 mass=0 ec=5.48532563e-05 I=1.0009132e-07 q=0 gas=0 susp=0
+N Suc 4.822764
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 68
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=92.02 t=29.31432811 p=3.84971479 mass=1391.465817 ec=36.58100142 I=0.4394435534 q=1676.967014 gas=0 susp=1
+N K 14.41304
+N Mg 7.856430816
+N Ag 20.19785237
+N NO3 25.069278
+N SO4 5.420718
+N P 14.41304
+S AgS 4.372273304
+S AgP 0.0673491347
+E Ag 4.871425633
+V C v=14.84 t=25 p=4.181173016 mass=0 ec=107.2862288 I=2.319810053 q=0 gas=0 susp=0
+N NO3 22.951544
+N Pb 11.475772
+# script 69
+V A v=8.27 t=25 p=6.999765361 mass=0 ec=7.370570447 I=0.05700012305 q=0 gas=0 susp=0
+N K 0.47139
+N I 0.47139
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 70
+ERR Add solvent to the receiving vessel first.
+V A v=18.34 t=25.0000007 p=2.692789947 mass=0 ec=50.07693337 I=1.095010516 q=5.395171678e-05 gas=0 susp=0
+N Ca 2.997918
+N NO3 11.590992
+N Cr 1.865052
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=27.98 t=24.99999627 p=7.653352424 mass=0 ec=33.42566812 I=0.5578067981 q=-0.0004367244231 gas=0 susp=0
+N Na 1.330826
+N Sr 4.758872
+N Cl 9.517744
+N Sal 1.330826
+# script 71
+V A v=31.68 t=25 p=13.8000774 mass=0 ec=136.2936085 I=1.166360425 q=0 gas=0 susp=0
+N Na 9.629466255
+N Li 27.320832
+N Fm 9.629466255
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=35.78 t=24.99999984 p=6.999765364 mass=0 ec=41.63669089 I=0.4318457491 q=-2.43001029e-05 gas=0 susp=0
+N K 15.451436
+N SCN 15.451436
+N Glc 10.331029
+# script 72
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=34.18 t=25 p=4.92621122 mass=0 ec=0.004673588211 I=1.189996254e-05 q=0 gas=0 susp=0
+N B 8.343338
+# script 73
+ERR Add solvent to the receiving vessel first.
+V A v=12.52 t=25 p=5.369108471 mass=0 ec=41.09371192 I=0.6158328984 q=0 gas=0 susp=0
+N SO4 2.570356
+N N 5.140712
+V B v=32.57 t=25.00000002 p=6.960523383 mass=0 ec=61.35904225 I=1.135373206 q=2.193668154e-06 gas=0 susp=0
+N Na 0.756432
+N Ba 11.948152
+N Cl 23.896304
+N S2O3 0.378216
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 74
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Zn 2.812786785
+V B v=8.65 t=25 p=9.232547419 mass=0 ec=62.17510407 I=1.261799051 q=0 gas=0 susp=0
+N K 7.26773
+N P 3.633865
+E Pb 0.4145752896
+V C v=5.57 t=25 p=5.97675374 mass=0 ec=23.08523288 I=0.512234189 q=0 gas=0 susp=0
+N SO4 2.224658
+N Ni 2.224658
+# script 75
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=105.86 t=25.57268007 p=4.950691322 mass=1820.555821 ec=26.71549459 I=0.4586468756 q=253.4149105 gas=0 susp=1
+N Ba 7.800496
+N Zn 26.78208
+N Cl 20.68942
+N SO4 26.78208
+N N 5.088428
+S Barite 7.800487686
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Mg 8.29870397
+# script 76
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 77
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=39.81 t=25 p=4.634927083 mass=0 ec=25.80683156 I=0.4511699442 q=0 gas=0 susp=0
+N Cu 5.987424
+N NO3 11.974848
+V C v=23.84 t=25 p=4.428810392 mass=0 ec=57.32955326 I=1.200850879 q=0 gas=0 susp=0
+N Cu 9.543152
+N NO3 19.086304
+# script 78
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=1.06 t=25 p=6.999765361 mass=0 ec=16.8613406 I=0.1590001323 q=0 gas=0 susp=0
+N K 0.16854
+N MnO4 0.16854
+V C v=34.07 t=25 p=9.175099646 mass=0 ec=42.15144117 I=0.7328000009 q=0 gas=0 susp=0
+N Na 24.966496
+N Ac 24.966496
+# script 79
+V A v=9.48 t=25 p=3.6862471 mass=0 ec=0.08173855716 I=0.0002094200602 q=0 gas=0 susp=0
+N C 0.906288
+V B v=6.83 t=25 p=6.71915645 mass=0 ec=77.22929538 I=1.659599883 q=0 gas=0 susp=0
+N Ca 3.778356
+N NO3 7.556712
+V C v=22.98 t=24.24174107 p=5.102367549 mass=0 ec=116.6555194 I=2.989406483 q=-72.83562295 gas=0 susp=0
+N K 2.086980604
+N NO3 46.4935326
+N Co 22.203276
+# script 80
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Fe 0.5927119706
+# script 81
+ERR Add solvent to the receiving vessel first.
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=4.96 t=25 p=6.829618187 mass=0 ec=106.4503989 I=2.418299983 q=0 gas=0 susp=0
+N Sr 3.998256
+N Cl 7.996512
+V C v=37.49 t=25 p=9.230421921 mass=0 ec=34.18593347 I=0.7640941863 q=0 gas=0 susp=0
+N Na 19.074912
+N P 9.537456
+E Ni 1.40902663
+# script 82
+V A v=27.78 t=24.61227581 p=1.934994777 mass=0 ec=63.20384961 I=1.425443286 q=-45.02268845 gas=0 susp=0
+N Cu 3.549491
+N Fe3 7.738434
+N NO3 23.215302
+N SO4 3.549491
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=12.31 t=25 p=5.465432109 mass=0 ec=10.89854193 I=0.132886787 q=0 gas=0 susp=0
+N SO4 0.545333
+N N 1.090666
+# script 83
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Mg 5.718987863
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=15.87 t=25 p=12.94711312 mass=0 ec=73.91241784 I=1.229311499 q=0 gas=0 susp=0
+N Na 14.286174
+N S 7.143087
+# script 84
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=13.03 t=25 p=6.999765361 mass=0 ec=2.021777842 I=0.01630011367 q=0 gas=0 susp=0
+N K 0.212389
+N MnO4 0.212389
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 85
+ERR Transfer volume (mL) must be between 0 and 0.
+ERR Add solvent to the receiving vessel first.
+V A v=3.66 t=25 p=8.467619896 mass=0 ec=27.17877899 I=0.4838959942 q=0 gas=0 susp=0
+N Na 1.180716
+N Ox 0.590358
+E MnO2 3.006775021
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=9.81 t=25 p=5.971830009 mass=0 ec=0.01110012917 I=0.0001277007259 q=0 gas=0 susp=0
+N Gly 5.254236
+# script 86
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=21.7 t=25 p=1.564835732 mass=0 ec=135.4851408 I=4.566813112 q=0 gas=0 susp=0
+N Fe3 16.78495
+N NO3 50.35485
+# script 87
+V A v=38.51 t=25 p=13.36259174 mass=0 ec=67.41687363 I=0.6164716856 q=0 gas=0 susp=0
+N K 7.743289198
+N Li 12.126799
+N C 3.871644599
+V B v=63.88 t=24.98793278 p=5.69008362 mass=0 ec=29.27121997 I=0.4770661272 q=-2.699638673 gas=0 susp=0
+N Na 29.633405
+N P 11.67384
+N Ac 9.829625
+N Fm 8.12994
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 88
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=13.45 t=25 p=6.999765361 mass=0 ec=5.48532563e-05 I=1.0009132e-07 q=0 gas=0 susp=0
+N Fru 6.620535152e-09
+N Glc 6.620535152e-09
+N Suc 8.890449993
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 89
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=2.21 t=25 p=8.240016756 mass=0 ec=28.40723788 I=0.3825000079 q=0 gas=0 susp=0
+N Na 0.845325
+N F 0.845325
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=11.63 t=25 p=1.830373151 mass=0 ec=57.41514483 I=1.37042691 q=0 gas=0 susp=0
+N Fe3 2.734213
+N NO3 8.202639
+# script 90
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=8.8 t=25 p=3.877972694 mass=0 ec=14.10617672 I=0.3084753395 q=0 gas=0 susp=0
+N Na 1.79168
+N EDTA 0.89584
+V C v=10.56 t=25.00000072 p=1.817554662 mass=0 ec=6.28479787 I=0.01738203997 q=4.372871862e-07 gas=0 susp=0
+N Fe 3.519545026e-07
+N Cit 3.472128
+N MP 0.04704
+E Fe 4.922553144
+G H2 3.519545026e-07
+# script 91
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=34.33 t=25 p=5.342989339 mass=0 ec=127.7599393 I=2.623496412 q=0 gas=0 susp=0
+N SO4 30.025018
+N N 60.050036
+V C v=48.39 t=24.93752662 p=0.4851290679 mass=0 ec=133.067373 I=0.7574687889 q=-24.25063499 gas=0 susp=0
+N Na 0.711152
+N Mg 5.314608
+N NO3 26.624369
+N SO4 5.314608
+N P 0.355576
+# script 92
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=37.42 t=25 p=4.471837466 mass=0 ec=236.4141322 I=3.7901 q=0 gas=0 susp=0
+N NO3 141.825542
+N N 141.825542
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 93
+V A v=36.65 t=25 p=6.11000982 mass=0 ec=77.7373942 I=1.700098976 q=0 gas=0 susp=0
+N Mg 20.769555
+N Cl 41.53911
+V B v=12.01 t=24.94720093 p=5.360040325 mass=48.36734961 ec=35.29763634 I=0.4341127764 q=-2.650608351 gas=0 susp=1
+N K 2.891735
+N NO3 2.891735
+N Ac 16.301124
+N Pb 8.150562
+S PbHyd 0.20051967
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 94
+ERR Add solvent to the receiving vessel first.
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=17.45 t=25 p=1.154952462 mass=0 ec=28.28306673 I=0.08889975303 q=0 gas=0 susp=0
+N P 13.570865
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 95
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=42.16 t=24.36922958 p=-0.1719273578 mass=0 ec=435.8913287 I=2.225765861 q=-111.1599136 gas=0 susp=0
+N Na 8.363411
+N Cl 93.833039
+N F 8.363411
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 96
+V A v=34.06 t=25 p=6.91502761 mass=0 ec=75.13804522 I=1.469100059 q=0 gas=0 susp=0
+N Ba 16.679182
+N Cl 33.358364
+V B v=20.03 t=24.9926542 p=6.097286165 mass=0.0163356818 ec=26.23090089 I=0.5859414158 q=-0.6150300836 gas=0 susp=1
+N Na 0.786538
+N SO4 8.98863
+N Ni 8.98863
+N Sal 0.786538
+S NiHyd 0.0001762019394
+V C v=34 t=25 p=6.190724596 mass=0 ec=57.89761934 I=1.163399162 q=0 gas=0 susp=0
+N Mg 13.1852
+N Cl 26.3704
+# script 97
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=35.2 t=25 p=7.412448614 mass=0 ec=58.62106526 I=0.8962821483 q=0 gas=0 susp=0
+N K 34.50304
+N SO4 17.25152
+V B v=5.17 t=25 p=5.971291138 mass=0 ec=0.01561206804 I=0.0001814468044 q=0 gas=0 susp=0
+N Gly 3.929717
+V C v=26.72 t=25 p=1.939918923 mass=0 ec=4.722683415 I=0.01291916874 q=0 gas=0 susp=0
+N Cit 5.0768
+# script 98
+ERR Add solvent to the receiving vessel first.
+ERR Add solvent to the receiving vessel first.
+V A v=35.68 t=25 p=11.82255363 mass=0 ec=104.3804638 I=2.17761795 q=0 gas=0 susp=0
+N K 52.014304
+N C 26.007152
+V B v=39.96 t=25 p=14.47714192 mass=0 ec=428.812512 I=4.0999 q=0 gas=0 susp=0
+N Na 163.832004
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 99
+ERR Add solvent to the receiving vessel first.
+V A v=28.38 t=25 p=6.999765361 mass=0 ec=5.48532563e-05 I=1.0009132e-07 q=0 gas=0 susp=0
+N Urea 18.53214
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=33.1 t=24.65559778 p=1.966885099 mass=202.1608735 ec=27.23609212 I=0.4551029854 q=-47.65080294 gas=0 susp=1
+N Na 5.0994
+N Al 8.33596
+N SO4 12.50394
+N P 5.0994
+S AlP 1.65773574
+# script 100
+V A v=37.19 t=25 p=6.999765361 mass=0 ec=5.48532563e-05 I=1.0009132e-07 q=0 gas=0 susp=0
+N Suc 27.338369
+V B v=52.18 t=25.03194691 p=4.341177315 mass=0 ec=124.6313436 I=1.960864571 q=6.968016912 gas=0 susp=0
+N Zn 24.123456
+N NO3 75.03564
+N SO4 24.123456
+N N 75.03564
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 101
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Ag 1.251529647
+V B v=15.63 t=25 p=5.970778693 mass=0 ec=25.81600262 I=0.5858503751 q=0 gas=0 susp=0
+N SO4 7.836882
+N Ni 7.836882
+V C v=60.44 t=24.96525162 p=4.412370906 mass=0 ec=48.49805194 I=0.9124947509 q=-8.778803682 gas=0 susp=0
+N Na 30.46823
+N K 17.949642
+N SO4 2.893078
+N P 48.417872
+N Ni 2.893078
+# script 102
+V A v=25.38 t=25 p=2.47315495 mass=0 ec=50.29871318 I=0.9598055509 q=0 gas=0 susp=0
+N Mg 6.42114
+N Fe3 1.832922318
+N Cl 18.34104695
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 103
+ERR Transfer volume (mL) must be between 0 and 0.
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=36.58 t=25 p=11.4869761 mass=0 ec=48.72316809 I=0.8962829083 q=0 gas=0 susp=0
+N Na 47.107724
+N C 23.553862
+# script 104
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=33.14 t=25 p=4.906258928 mass=0 ec=66.42670967 I=1.460983074 q=0 gas=0 susp=0
+N Zn 16.13918
+N NO3 32.27836
+E MnO2 0.3094194647
+V C v=15.82 t=24.99038287 p=7.728447999 mass=1.35755211 ec=22.81700045 I=0.5014562925 q=-0.6359580495 gas=0 susp=1
+N Na 3.584934
+N Ag 0.798336
+N NO3 0.798336
+N Cit 1.194978
+S AgO 0.005858082807
+# script 105
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=28.25 t=25 p=7.108248655 mass=0 ec=16.52067819 I=0.1876001041 q=0 gas=0 susp=0
+N K 5.2997
+N IO3 5.2997
+V B v=10.72 t=25 p=4.710095982 mass=0 ec=104.3944722 I=2.594718802 q=0 gas=0 susp=0
+N NO3 18.543456
+N B 6.040756914
+N Co 9.271728
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 106
+ERR Transfer volume (mL) must be between 0 and 1.31.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=1.31 t=25 p=1.534784141 mass=0 ec=12.15348769 I=0.03478784077 q=0 gas=0 susp=0
+N Tart 1.262709
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 107
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=35.03 t=25 p=2.348054194 mass=0 ec=94.75898916 I=2.928350238 q=0 gas=0 susp=0
+N NO3 51.504609
+N Cr 17.168203
+V B v=38.62 t=25.33480448 p=4.921063585 mass=428.4334222 ec=38.46281448 I=0.6362561586 q=54.0480222 gas=0 susp=1
+N Ba 8.479947
+N Cu 1.8357
+N Cl 16.959894
+N SO4 1.8357
+S Barite 1.835697426
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 108
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=30.63 t=25 p=5.794745503 mass=0 ec=24.13870489 I=0.540353004 q=0 gas=0 susp=0
+N Fe 12.380646
+N SO4 12.380646
+E Fe 4.057659594
+E Al 3.498628715
+V C v=16.22 t=24.96001151 p=1.675937994 mass=0 ec=18.25560831 I=0.1822846953 q=-2.711203941 gas=0 susp=0
+N Na 2.5004
+N P 9.526962
+# script 109
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=30.59 t=25 p=8.163019841 mass=0 ec=20.59979968 I=0.2634000093 q=0 gas=0 susp=0
+N Na 8.057406
+N F 8.057406
+V C v=33.07 t=25 p=2.624233011 mass=0 ec=0.9411961278 I=0.002510679932 q=0 gas=0 susp=0
+N Sal 0.261253
+# script 110
+ERR Add solvent to the receiving vessel first.
+V A v=35.22 t=25 p=5.771603784 mass=0 ec=0.0006690816966 I=1.694575887e-06 q=0 gas=0 susp=0
+N H2O2 44.880846
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 111
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Al 6.956489512
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 112
+ERR Transfer volume (mL) must be between 0 and 0.
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=30.8 t=25 p=6.955945261 mass=0 ec=39.6141496 I=0.6882000959 q=0 gas=0 susp=0
+N Ba 7.06552
+N NO3 14.13104
+# script 113
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=39.54 t=25 p=14.47428306 mass=0 ec=426.8114484 I=4.073 q=0 gas=0 susp=0
+N Na 161.04642
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 114
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=25.81 t=66.69964165 p=4.921815541 mass=660.5720797 ec=99.12535437 I=1.100372878 q=4498.799199 gas=0 susp=1
+N Zn 15.333721
+N Al 8.472314877
+N Cl 30.667442
+S AlHyd 8.468872817
+G H2 12.70847231
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 115
+V A v=15.91 t=24.99999481 p=5.86766506 mass=0 ec=72.83719761 I=1.561436698 q=-0.0003451302538 gas=0 susp=0
+N Mg 8.053668
+N Fe 0.227161
+N Cl 16.561658
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Ag 2.411280454
+# script 116
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=31.44 t=25 p=6.379181212 mass=0 ec=12.67854638 I=0.2551831403 q=0 gas=0 susp=0
+N Mn 3.986592
+N SO4 3.986592
+V C v=1.91 t=25 p=4.470309482 mass=0 ec=10.53518406 I=0.1226318523 q=0 gas=0 susp=0
+N K 0.233211
+N P 0.233211
+# script 117
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 118
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=16.77 t=25 p=4.4376378 mass=0 ec=74.53363349 I=1.446385059 q=0 gas=0 susp=0
+N Cu 11.383476
+N Cl 22.766952
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 119
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Zn 2.10156011
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Ag 2.452998109
+# script 120
+ERR Transfer volume (mL) must be between 0 and 12.49.
+V A v=16.82 t=25 p=1.560906434 mass=0 ec=11.43690336 I=0.03262421031 q=0 gas=0 susp=0
+N Tart 14.401284
+V B v=12.49 t=25 p=2.553269138 mass=0 ec=1.118371923 I=0.002969696385 q=0 gas=0 susp=0
+N Ac 5.609259
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Fe 1.283910825
+# script 121
+V A v=13.62 t=25 p=4.517240087 mass=0 ec=203.3056929 I=3.075 q=0 gas=0 susp=0
+N NO3 41.8815
+N N 41.8815
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=4.46 t=25 p=5.971056185 mass=0 ec=0.01902461358 I=0.000222172108 q=0 gas=0 susp=0
+N Gly 4.146462
+# script 122
+V A v=24.1 t=25 p=5.313485614 mass=0 ec=14.65287807 I=0.2210997377 q=0 gas=0 susp=0
+N Zn 1.94487
+N Cl 3.88974
+V B v=2.07 t=25 p=1.796511716 mass=0 ec=6.602884594 I=0.01834571175 q=0 gas=0 susp=0
+N Fru 0.05772646536
+N Tart 0.612099
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 123
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Ag 2.186005117
+V B v=58.88 t=27.81251027 p=14.11398755 mass=0 ec=318.438222 I=2.509994565 q=692.210528 gas=0 susp=0
+N K 141.59808
+N Ox 6.1904
+V C v=35.89 t=24.95240632 p=5.862137293 mass=0 ec=34.66616139 I=0.4968301796 q=-7.140013229 gas=0 susp=0
+N K 15.504796
+N Ac 10.42989
+N Cr6 5.074906
+# script 124
+ERR Transfer volume (mL) must be between 0 and 10.62.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=10.62 t=25 p=3.293055102 mass=0 ec=0.1995442122 I=0.000522756634 q=5.804857284e-08 gas=0 susp=0
+N Bz 0.049914
+E Ni 2.664712997
+G H2 1.074973571e-09
+V C v=42.33 t=24.97808189 p=4.285767878 mass=0 ec=39.94865451 I=0.6755681231 q=-3.878176943 gas=0 susp=0
+N K 23.329355
+N P 11.049595
+N Cr6 12.27976
+# script 125
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Cu 0.4484940043
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 126
+ERR Add solvent to the receiving vessel first.
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=24.8 t=25 p=5.314660186 mass=0 ec=0.001880746005 I=4.858074031e-06 q=0 gas=0 susp=0
+N MP 0.14632
+# script 127
+V A v=30.44 t=25 p=1.126055159 mass=0 ec=31.15421902 I=0.09566605181 q=0 gas=0 susp=0
+N Ox 5.923624
+E Ag 2.530871065
+V B v=32.35 t=25 p=3.870829947 mass=0 ec=26.56341586 I=0.6543261581 q=0 gas=0 susp=0
+N Na 13.98167
+N EDTA 6.990835
+V C v=29.19 t=25 p=6.999765361 mass=0 ec=5.48532563e-05 I=1.0009132e-07 q=0 gas=0 susp=0
+N Urea 1.786428
+# script 128
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Ag 1.797567397
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Al 5.551849381
+# script 129
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=15.69 t=25 p=5.073127229 mass=0 ec=5.101073589 I=0.09213510558 q=0 gas=0 susp=0
+N Cu 0.607203
+N SO4 0.607203
+V C v=26.99 t=25 p=2.171538769 mass=0 ec=2.817012388 I=0.007375441313 q=0 gas=0 susp=0
+N Fm 7.087574
+# script 130
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=20.38 t=25 p=5.356817736 mass=0 ec=59.93948183 I=0.9799901526 q=0 gas=0 susp=0
+N SO4 6.658146
+N N 13.316292
+V B v=77.98 t=24.9912646 p=5.938256534 mass=0 ec=27.38187828 I=0.4245739671 q=1.426715536 gas=0 susp=0
+N Na 17.912388
+N SO4 2.473119
+N N 4.946238
+N Gly 29.551803
+N S2O3 8.956194
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 131
+V A v=9.81 t=25.00000497 p=5.514337395 mass=0 ec=31.43370124 I=0.7526409171 q=0.00020397696 gas=0 susp=0
+N Zn 8.597484
+N Fe 2.289303704e-06
+N SO4 8.597484
+E Fe 2.426356382
+G H2 2.289303704e-06
+V B v=8.47 t=25 p=6.999765361 mass=0 ec=64.46449874 I=0.8246001366 q=0 gas=0 susp=0
+N Na 6.984362
+N Cl 6.984362
+V C v=25.36 t=25 p=6.999765361 mass=0 ec=40.78570974 I=0.5300001366 q=0 gas=0 susp=0
+N Li 13.4408
+N Cl 13.4408
+# script 132
+V A v=31.78 t=25 p=5.34246692 mass=0 ec=133.8470975 I=2.794776203 q=0 gas=0 susp=0
+N SO4 29.609426
+N N 59.218852
+V B v=26.79 t=24.99984977 p=4.874439258 mass=0 ec=80.88109227 I=1.14452202 q=-0.0076678786 gas=0 susp=0
+N K 0.499381
+N Ba 4.427093
+N Cl 8.854186
+N NO3 16.881115
+N N 16.881115
+N IO3 0.499381
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E MnO2 0.4301965791
+# script 133
+ERR Add solvent to the receiving vessel first.
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=28.57 t=25 p=6.768803898 mass=0 ec=15.70729083 I=0.3280717566 q=0 gas=0 susp=0
+N Mg 6.025413
+N SO4 6.025413
+E Mg 3.90043201
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=30.98 t=25.0000199 p=2.546981201 mass=0 ec=108.5578098 I=2.633168863 q=0.002577034077 gas=0 susp=0
+N Mg 27.150093
+N Cl 54.300186
+N Ox 0.1188
+# script 134
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=64.02 t=24.98808654 p=12.29228446 mass=0 ec=16.48445467 I=0.1494302594 q=-2.472641404 gas=0 susp=0
+N Fru 0.997965
+N Na 5.09472
+N K 3.577779
+N SCN 3.577779
+N S 2.54736
+V C v=10.97 t=25 p=1.527278042 mass=0 ec=12.36748359 I=0.03543614754 q=0 gas=0 susp=0
+N Tart 10.940381
+# script 135
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 136
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=31.75 t=25 p=-0.6201714846 mass=0 ec=914.1319267 I=5.6929 q=0 gas=0 susp=0
+N NO3 180.749575
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 137
+V A v=35.42 t=25 p=8.241640241 mass=0 ec=28.59058592 I=0.3854000079 q=0 gas=0 susp=0
+N Na 13.650868
+N F 13.650868
+V B v=9.64 t=25 p=0.3707617477 mass=0 ec=163.0829942 I=0.5813 q=0 gas=0 susp=0
+N Cl 5.603732
+V C v=11.67 t=25.43252292 p=6.498374703 mass=12.63605261 ec=86.46365566 I=1.994901141 q=21.0987274 gas=0 susp=1
+N Zn 0.1371026538
+N NO3 15.5211
+N Co 7.76055
+S CoHyd 0.135944622
+E Zn 1.71667526
+G H2 0.1371026538
+# script 138
+V A v=30.23 t=25 p=5.202108976 mass=0 ec=80.48470451 I=1.833891434 q=0 gas=0 susp=0
+N NO3 36.959198
+N Co 18.479599
+V B v=52.6 t=24.99988224 p=9.215504235 mass=0 ec=25.61206149 I=0.389014744 q=-0.0258919606 gas=0 susp=0
+N K 15.352156
+N P 5.09312
+N IO3 5.165916
+V C v=41.93 t=25.00000044 p=4.488323527 mass=0 ec=36.63668541 I=0.5828789099 q=7.709134414e-05 gas=0 susp=0
+N K 0.79704
+N NO3 15.763288
+N Pb 7.881644
+N MnO4 0.79704
+# script 139
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=11.92 t=25 p=11.32542708 mass=0 ec=15.80001318 I=0.2119513825 q=0 gas=0 susp=0
+N K 1.706944
+N C 0.853472
+V B v=4.81 t=25 p=12.83744389 mass=0 ec=53.59612348 I=0.7838114921 q=0 gas=0 susp=0
+N Na 2.814812
+N S 1.407406
+V C v=12.42 t=25 p=-0.2668095841 mass=0 ec=484.0654665 I=2.558032154 q=0 gas=0 susp=0
+N SO4 30.908412
+# script 140
+V A v=14.37 t=25 p=7.522160308 mass=0 ec=112.9458309 I=2.639399627 q=0 gas=0 susp=0
+N Na 25.285452
+N S2O3 12.642726
+V B v=28.72 t=25 p=4.411976181 mass=0 ec=41.78105395 I=0.600170867 q=0 gas=0 susp=0
+N K 17.165944
+N P 17.165944
+V C v=3.45 t=25 p=6.990562969 mass=0 ec=8.006834272 I=0.1047001204 q=0 gas=0 susp=0
+N Ba 0.120405
+N Cl 0.24081
+E Pb 1.444498069
+# script 141
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=63.75 t=25 p=6.999765361 mass=0 ec=5.48532563e-05 I=1.0009132e-07 q=0 gas=0 susp=0
+N Suc 4.02727
+N Urea 20.447024
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Pb 1.359555985
+V C v=38.86 t=25 p=0.5299389473 mass=0 ec=120.2733529 I=0.4044414211 q=0 gas=0 susp=0
+N Cl 15.70872
+N Tart 1.86534
+# script 142
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E MnO2 0.6982067474
+V B v=36.3 t=25 p=6.999765361 mass=0 ec=49.84172438 I=0.6753001366 q=0 gas=0 susp=0
+N Li 24.51339
+N Cl 24.51339
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 143
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Ag 1.92457448
+V C v=50.01 t=24.88402187 p=2.281100076 mass=148.8485927 ec=42.24917052 I=0.671329422 q=-24.24436465 gas=0 susp=1
+N K 4.230996
+N Cu 12.735536
+N Cl 25.471072
+N P 4.230996
+N Urea 5.85312
+S CuPsolid 0.3911098656
+# script 144
+ERR Add solvent to the receiving vessel first.
+V A v=13.09 t=25 p=9.14324122 mass=0 ec=37.37207097 I=0.632800001 q=0 gas=0 susp=0
+N Na 8.283352
+N Ac 8.283352
+V B v=2.22 t=25 p=5.118213192 mass=0 ec=35.34920259 I=0.6112678695 q=0 gas=0 susp=0
+N Zn 0.601176
+N Cl 1.202352
+V C v=23.91 t=25 p=9.233926972 mass=0 ec=94.31981023 I=2.173106806 q=0 gas=0 susp=0
+N K 34.59777
+N P 17.298885
+# script 145
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=43.72 t=24.99853904 p=3.003684867 mass=0 ec=109.4581683 I=3.586745097 q=-0.2681955489 gas=0 susp=0
+N Al 26.153458
+N Cl 78.460374
+N Bz 0.042025
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 146
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 147
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=65.99 t=25 p=0.2789766857 mass=0 ec=193.1343906 I=0.7181007577 q=0 gas=0 susp=0
+N Fru 1.921625222
+N Cl 27.385344
+N NO3 20.002125
+V C v=39.66 t=25 p=6.999765361 mass=0 ec=5.48532563e-05 I=1.0009132e-07 q=0 gas=0 susp=0
+N Caf 2.938806
+# script 148
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Zn 2.814316305
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Al 10.39581944
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 149
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E MnO2 2.201594258
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Cu 2.284958927
+# script 150
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 151
+V A v=52.41 t=25.00002523 p=13.3612279 mass=0 ec=56.22985463 I=0.3685307575 q=0.005527284626 gas=0 susp=0
+N Na 2.802817
+N Li 16.51188
+N Bz 2.802817
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=15.53 t=25 p=5.346839171 mass=0 ec=96.38995357 I=1.801593363 q=0 gas=0 susp=0
+N SO4 9.327318
+N N 18.654636
+# script 152
+V A v=19.5 t=25 p=2.136747063 mass=0 ec=79.52164039 I=1.611667724 q=0 gas=0 susp=0
+N Fe3 14.88435
+N Cl 44.65305
+V B v=34.58 t=24.99092454 p=11.40254068 mass=0 ec=33.05700454 I=0.5577462141 q=-1.311807566 gas=0 susp=0
+N Na 24.031286
+N C 11.15055
+N F 1.730186
+E Ag 1.042941373
+V C v=2.34 t=25 p=8.318619591 mass=0 ec=38.32759038 I=0.5458000066 q=0 gas=0 susp=0
+N Na 1.277172
+N F 1.277172
+# script 153
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Pb 1.240830116
+V C v=8.41 t=25 p=9.23350646 mass=0 ec=81.1741352 I=1.781731047 q=0 gas=0 susp=0
+N K 9.977624
+N P 4.988812
+# script 154
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=28.02 t=25.00000069 p=5.47997092 mass=0 ec=56.68195044 I=1.049091167 q=8.104166938e-05 gas=0 susp=0
+N Ba 0.797132
+N Cl 23.12728
+N NO3 1.594264
+N Ni 11.56364
+V C v=4.86 t=25 p=-0.3389467561 mass=0 ec=546.9933896 I=3.014125775 q=0 gas=0 susp=0
+N SO4 14.309784
+# script 155
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=12.25 t=25 p=3.871115014 mass=0 ec=25.71162373 I=0.628909432 q=0 gas=0 susp=0
+N Na 5.08865
+N EDTA 2.544325
+# script 156
+V A v=26.9 t=26.20125178 p=10.1981196 mass=72.18219036 ec=106.648744 I=1.323393383 q=0 gas=0 susp=1
+N Na 1.331150994
+N K 31.28495178
+N Al 1.737896319
+N NO3 31.67284034
+N SO4 1.94988663
+N N 30.34168934
+S AlHyd 0.9254126969
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=24.17 t=26.20125178 p=10.1981196 mass=0 ec=106.648744 I=1.323393383 q=0 gas=0 susp=0
+N Na 1.196056488
+N K 28.10993622
+N Al 0.7300271061
+N NO3 28.45845914
+N SO4 1.751998508
+N N 27.26240266
+# script 157
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=32.13 t=25 p=4.474364155 mass=0 ec=0.01304112229 I=3.377430886e-05 q=0 gas=0 susp=0
+N Van 0.909279
+# script 158
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Ag 0.6285460007
+# script 159
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=11.68 t=25.00000002 p=2.689848663 mass=0 ec=0.8141147352 I=0.002150263971 q=1.136241872e-06 gas=0 susp=0
+N Ac 2.8032
+E Ni 3.467193682
+G H2 2.104151614e-08
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 160
+ERR Add solvent to the receiving vessel first.
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 161
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E MnO2 2.25910717
+V B v=7.78 t=25 p=3.869165051 mass=0 ec=17.29095365 I=0.3914035779 q=0 gas=0 susp=0
+N Na 2.010352
+N EDTA 1.005176
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 162
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=29.43 t=25 p=13.58245495 mass=0 ec=83.09374203 I=0.5225 q=0 gas=0 susp=0
+N Li 15.377175
+V B v=38.8 t=25 p=8.48356425 mass=0 ec=15.64229924 I=0.2338000044 q=0 gas=0 susp=0
+N Na 9.07144
+N Lac 9.07144
+V C v=34.22 t=25.00000479 p=7.615244667 mass=40.73906117 ec=5.698569161 I=0.05507588598 q=0.0006849929598 gas=0 susp=1
+N Na 1.874872
+N Mg 0.658099
+N Cl 1.316198
+N F 1.874872
+S MgF2 0.6539175148
+# script 163
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=18.63 t=25 p=0.8869045923 mass=0 ec=53.08400661 I=0.1726580537 q=0 gas=0 susp=0
+N Ox 8.776593
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 164
+V A v=16.75 t=25.03384327 p=3.308741024 mass=0 ec=144.4189542 I=5.311120008 q=2.369536783 gas=0 susp=0
+N Al 14.84385
+N Fe 0.02659412775
+N Cl 44.53155
+E Fe 2.462438015
+G H2 0.02659412775
+V B v=22.18 t=25 p=6.7423559 mass=0 ec=30.05585187 I=0.7108146393 q=0 gas=0 susp=0
+N Mg 17.557688
+N SO4 17.557688
+E Cu 3.587952035
+V C v=28.58 t=25.28820037 p=11.38700088 mass=0 ec=3.933684318 I=0.03355360244 q=34.42968434 gas=0 susp=0
+N N 113.561784
+N B 0.879648
+# script 165
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Mg 3.497222794
+V B v=28.68 t=25 p=12.66842644 mass=0 ec=33.03276585 I=0.4055728014 q=0 gas=0 susp=0
+N Na 8.97684
+N S 4.48842
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 166
+V A v=5.66 t=25 p=6.999765361 mass=0 ec=22.50952518 I=0.194700134 q=0 gas=0 susp=0
+N K 1.102002
+N I 1.102002
+V B v=17.66 t=25 p=6.999765361 mass=0 ec=5.48532563e-05 I=1.0009132e-07 q=0 gas=0 susp=0
+N Fru 7.912541538e-10
+N Glc 7.912541538e-10
+N Suc 12.75052
+V C v=41.47 t=24.96567539 p=11.83043966 mass=0 ec=21.60386629 I=0.2470634733 q=-5.977635504 gas=0 susp=0
+N Na 2.725164
+N K 5.554791
+N I 5.554791
+N P 0.908388
+# script 167
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=39.28 t=24.99997254 p=5.031276724 mass=0 ec=68.95728641 I=1.434944542 q=-0.004509291627 gas=0 susp=0
+N Ca 6.110976
+N Zn 20.264336
+N Cl 40.528672
+N NO3 12.221952
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=33.19 t=25 p=6.999765361 mass=0 ec=67.98986808 I=0.7365043246 q=0 gas=0 susp=0
+N K 21.592014
+N Li 2.85256
+N Cl 2.85256
+N I 21.592014
+# script 168
+ERR Add solvent to the receiving vessel first.
+V A v=2.1 t=25 p=8.703750936 mass=0 ec=19.00272841 I=0.2954000027 q=0 gas=0 susp=0
+N Na 0.62034
+N Bz 0.62034
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=14.02 t=25 p=6.999765361 mass=0 ec=22.4357194 I=0.1921001339 q=0 gas=0 susp=0
+N K 2.693242
+N Br 2.693242
+# script 169
+ERR Add solvent to the receiving vessel first.
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=28.73 t=25 p=4.997708766 mass=0 ec=57.46341248 I=1.163232586 q=0 gas=0 susp=0
+N Zn 19.312306
+N Cl 38.624612
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Pb 0.6534749035
+# script 170
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=34.58 t=25 p=6.999765361 mass=0 ec=5.48532563e-05 I=1.0009132e-07 q=0 gas=0 susp=0
+N Caf 0.221312
+V C v=16.09 t=25 p=6.999765361 mass=0 ec=50.60926648 I=0.6880001366 q=0 gas=0 susp=0
+N Li 11.06992
+N Cl 11.06992
+# script 171
+V A v=38.68 t=25 p=12.92078245 mass=0 ec=68.42155188 I=1.102328931 q=0 gas=0 susp=0
+N Na 31.361744
+N S 15.680872
+V B v=6.54 t=25 p=7.748412906 mass=0 ec=39.00939372 I=0.6382497771 q=0 gas=0 susp=0
+N Na 5.004408
+N C 5.004408
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 172
+ERR Transfer volume (mL) must be between 0 and 0.
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=39.36 t=25 p=9.750982638 mass=0 ec=117.7199276 I=4.915645957 q=0 gas=0 susp=0
+N Na 96.742944
+N Cit 32.247648
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Cu 4.138734145
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 173
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 174
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=74.28 t=24.36434592 p=1.955319417 mass=0 ec=54.80480165 I=1.147288145 q=-178.068363 gas=0 susp=0
+N K 6.628878
+N Fe 6.390182841
+N Fe3 10.27036516
+N I 0.2386951595
+N NO3 49.981644
+N I2 3.19509142
+N Sal 0.097515
+# script 175
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=22.26 t=25 p=6.469149554 mass=0.001091568371 ec=73.12876889 I=0.9027000403 q=0 gas=0 susp=0.006737946999
+N Ag 20.094102
+N NO3 20.094102
+N Suc 1.746713409
+S AgO 4.710314884e-06
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 176
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=10.11 t=25 p=5.341931784 mass=0 ec=140.7839667 I=2.994552629 q=0 gas=0 susp=0
+N SO4 10.092813
+N N 20.185626
+N Urea 0.2297702298
+# script 177
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=4.8 t=25 p=9.255149492 mass=0 ec=9.740640799 I=0.1753723046 q=0 gas=0 susp=0
+N Na 0.56064
+N P 0.28032
+V C v=6.24 t=25 p=6.109069827 mass=0 ec=77.99956675 I=1.707598973 q=0 gas=0 susp=0
+N Mg 3.551808
+N Cl 7.103616
+# script 178
+V A v=6.17 t=25 p=12.03281723 mass=0 ec=13.75671845 I=0.2551021047 q=0 gas=0 susp=0
+N Na 0.877374
+N P 0.292458
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=22.26 t=25 p=4.952915377 mass=0 ec=41.96120418 I=0.4165000012 q=0 gas=0 susp=0
+N NO3 9.27129
+N N 9.27129
+# script 179
+ERR Add solvent to the receiving vessel first.
+ERR Transfer volume (mL) must be between 0 and 1.94.
+V A v=1.94 t=25 p=2.391094015 mass=0 ec=82.02381771 I=2.403906036 q=0 gas=0 susp=0
+N NO3 2.34255
+N Cr 0.78085
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 180
+ERR Add solvent to the receiving vessel first.
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=15.38 t=24.99726868 p=9.924255925 mass=702.7394642 ec=61.29671677 I=2.00288063 q=-0.1755923904 gas=0 susp=1
+N Na 15.392304
+N Ca 7.029884001
+N C 7.029884001
+N Cit 5.130768
+S CaC 7.021286123
+V C v=8.3 t=25 p=6.820761148 mass=0 ec=45.26210362 I=0.8045999746 q=0 gas=0 susp=0
+N Ca 2.22606
+N Cl 4.45212
+# script 181
+ERR Add solvent to the receiving vessel first.
+V A v=25.96 t=25 p=6.999765361 mass=0 ec=5.48532563e-05 I=1.0009132e-07 q=0 gas=0 susp=0
+N Urea 3.561712
+V B v=48.91 t=24.99999679 p=7.801716721 mass=0 ec=0.7338742965 I=0.009455313734 q=-0.0006568857898 gas=0 susp=0
+N Na 0.308328
+N Ox 0.154164
+N Caf 1.609404
+V C v=58.69 t=25.00000056 p=2.715249606 mass=0 ec=25.8064383 I=0.5457337244 q=0.0001376511921 gas=0 susp=0
+N NO3 16.168887
+N Cr 5.389629
+N Caf 0.369
+# script 182
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Fe 3.490017011
+E Ni 3.489342852
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 183
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=28.69 t=25 p=1.338430795 mass=0 ec=31.4141992 I=0.2567863295 q=0 gas=0 susp=0
+N Na 4.41826
+N SO4 4.41826
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 184
+V A v=3.8 t=25 p=6.999765361 mass=0 ec=5.48532563e-05 I=1.0009132e-07 q=0 gas=0 susp=0
+N Glc 1.86884
+V B v=20.37 t=25 p=6.999765361 mass=0 ec=5.48532563e-05 I=1.0009132e-07 q=0 gas=0 susp=0
+N Caf 0.822948
+V C v=5.55 t=25 p=5.529150877 mass=25.89378858 ec=104.1155566 I=2.388893247 q=0 gas=0 susp=1
+N Na 0.91131
+N Mg 4.585652768
+N Cl 9.171305535
+N P 0.455655
+S MgPsolid 0.09850790755
+# script 185
+V A v=34.86 t=25 p=3.750686143 mass=0 ec=55.12047138 I=1.31198479 q=0 gas=0 susp=0
+N Al 52.631628
+N SO4 78.947442
+E MnO2 2.856091192
+V B v=33.78 t=25 p=3.120619596 mass=0 ec=76.87114436 I=2.213736125 q=0 gas=0 susp=0
+N Al 12.474954
+N Cl 37.424862
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 186
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=67.35 t=24.57775318 p=0.5198262995 mass=0 ec=124.7967102 I=0.7792584454 q=-118.8721913 gas=0 susp=0
+N NO3 35.134272
+N SO4 9.29514
+N Cit 4.296826
+N Ni 9.29514
+V C v=18.93 t=25 p=14.60780002 mass=0 ec=579.3787217 I=5.539 q=0 gas=0 susp=0
+N K 104.85327
+# script 187
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=60.85 t=25.01879223 p=7.069423265 mass=194.4617401 ec=34.03552381 I=0.4464882562 q=-2.520122282 gas=0 susp=1
+N Na 20.985475
+N Li 3.915905
+N Zn 2.665355
+N NO3 20.985475
+N SO4 2.665355
+S ZnHyd 1.95655237
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 188
+V A v=5.66 t=47.5587636 p=4.248819798 mass=0.03136417258 ec=125.4028355 I=2.062144915 q=533.7132762 gas=0 susp=1
+N Zn 3.447537473
+N NO3 7.781368
+N Pb 0.4431465268
+S PbHyd 0.0001300284921
+E Pb 3.447537473
+V B v=32.66 t=25 p=3.330191489 mass=0 ec=0.1831121209 I=0.0004793974428 q=0 gas=0 susp=0
+N Bz 0.13064
+V C v=21.84 t=25 p=11.27617899 mass=0 ec=13.49461718 I=0.2071672674 q=0 gas=0 susp=0
+N Na 4.398576
+N C 2.199288
+E Cu 0.2942750134
+# script 189
+V A v=26.48 t=25 p=6.999765361 mass=0 ec=5.48532563e-05 I=1.0009132e-07 q=0 gas=0 susp=0
+N Caf 1.146584
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=26.68 t=25 p=8.813718059 mass=0 ec=29.32833073 I=0.4916000021 q=0 gas=0 susp=0
+N Na 13.115888
+N Bz 13.115888
+# script 190
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=4.34 t=25 p=4.161148086 mass=0 ec=114.8911793 I=2.543905809 q=0 gas=0 susp=0
+N NO3 7.36064
+N Pb 3.68032
+# script 191
+ERR Add solvent to the receiving vessel first.
+V A v=47.93 t=24.99442616 p=6.937548112 mass=0 ec=21.96662059 I=0.2194009278 q=-1.116704763 gas=0 susp=0
+N K 4.470935
+N NO3 6.066684
+N N 6.066684
+N Ac 4.470935
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Al 6.719294344
+E Ag 2.606889902
+V C v=14.89 t=25 p=4.69400524 mass=0 ec=0.007859640671 I=2.033706429e-05 q=0 gas=0 susp=0
+N Van 0.153367
+# script 192
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=25.16 t=25 p=5.136670882 mass=0 ec=0.002877745984 I=7.323330488e-06 q=0 gas=0 susp=0
+N B 2.329816
+V C v=8.52 t=25 p=5.136670882 mass=0 ec=0.002877745984 I=7.323330488e-06 q=0 gas=0 susp=0
+N B 0.788952
+# script 193
+V A v=5.87 t=23.52901478 p=1.64775613 mass=0 ec=106.2527545 I=3.158104779 q=0 gas=0 susp=0
+N Ag 0.5554474586
+N Fe 0.5554474586
+N Fe3 2.762863541
+N NO3 9.954933
+N Tart 0.6204622778
+V B v=26.86 t=25 p=6.769386929 mass=0 ec=15.51074356 I=0.323304299 q=0 gas=0 susp=0
+N Mg 5.541218
+N SO4 5.541218
+V C v=17.32 t=23.52901478 p=1.64775613 mass=0 ec=106.2527545 I=3.158104779 q=0 gas=0 susp=0
+N Ag 1.63890119
+N Fe 1.63890119
+N Fe3 8.15209481
+N NO3 29.372988
+N Tart 1.830733671
+# script 194
+V A v=37.71 t=25 p=3.96310385 mass=0 ec=6.899247617 I=0.1367715514 q=0 gas=0 susp=0
+N Na 3.401442
+N EDTA 1.700721
+V B v=22.47 t=24.97307686 p=4.858246418 mass=0 ec=48.66996724 I=0.7590053115 q=-2.528745116 gas=0 susp=0
+N Al 0.820896
+N SO4 6.847524
+N N 11.23236
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 195
+V A v=21.25 t=25 p=6.999765361 mass=0 ec=22.66268007 I=0.2135001346 q=0 gas=0 susp=0
+N K 4.536875
+N SCN 4.536875
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=49.54 t=25.0000012 p=4.648029276 mass=0 ec=29.26044956 I=0.4703758747 q=0.0002486027138 gas=0 susp=0
+N K 0.837425
+N Cu 8.532362981
+N Cl 17.064726
+N I 0.8374249615
+# script 196
+V A v=34.87 t=25 p=6.999765361 mass=0 ec=6.08957776 I=0.05590012288 q=0 gas=0 susp=0
+N Na 1.949233
+N Cl 1.949233
+V B v=17.18 t=25 p=1.677295932 mass=0 ec=8.72051553 I=0.02452915191 q=0 gas=0 susp=0
+N Tart 8.687926
+V C v=4.62 t=25 p=9.657457623 mass=0 ec=86.6149359 I=3.195475802 q=0 gas=0 susp=0
+N Na 7.381836
+N Cit 2.460612
+# script 197
+V A v=33.39 t=25 p=7.476006276 mass=0 ec=63.41314491 I=1.24847441 q=0 gas=0 susp=0
+N Na 45.403722
+N SO4 22.701861
+V B v=9.19 t=25 p=1.976375394 mass=0 ec=4.268980866 I=0.01180161903 q=0 gas=0 susp=0
+N Lac 7.531205
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 198
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=31.5 t=25 p=7.299905779 mass=0 ec=28.34941664 I=0.3843407526 q=0 gas=0 susp=0
+N K 10.5903
+N SO4 5.29515
+V C v=38.09 t=25.00597811 p=13.09130109 mass=0 ec=30.4882003 I=0.1642387766 q=0.951811847 gas=0 susp=0
+N Li 6.255855
+N Sal 0.017024
+# script 199
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=5.74 t=25 p=6.999765361 mass=0 ec=8.163082305 I=0.06870012472 q=0 gas=0 susp=0
+N K 0.394338
+N I 0.394338
+N I2 0.131446
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 200
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Cu 2.240896359
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 201
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 202
+ERR Transfer volume (mL) must be between 0 and 8.04.
+V A v=20.04 t=25.00004028 p=11.48766477 mass=0 ec=31.2745329 I=0.4733921526 q=0.003373836685 gas=0 susp=0
+N K 6.380736
+N Zn 2.19236902e-05
+N C 3.190368
+E Zn 2.47780004
+G H2 2.19236902e-05
+V B v=8.04 t=25 p=6.999765361 mass=0 ec=5.48532563e-05 I=1.0009132e-07 q=0 gas=0 susp=0
+N Glc 6.847668
+V C v=22.27 t=24.99998985 p=4.927051821 mass=0 ec=76.28307059 I=0.9453559848 q=-0.000944959285 gas=0 susp=0
+N K 17.466361
+N Cu 1.781829389
+N I 17.46633329
+N SO4 1.781843243
+N I2 1.385367666e-05
+E Cu 1.385367666e-05
+# script 203
+ERR Add solvent to the receiving vessel first.
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=19.27 t=25 p=0.8582146412 mass=0 ec=87.13931629 I=0.9147774752 q=0 gas=0 susp=0
+N Na 13.79732
+N SO4 13.79732
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 204
+V A v=66.7 t=24.9995577 p=4.117351151 mass=2.265005264 ec=19.53371857 I=0.1919034052 q=-0.1233147478 gas=0 susp=1
+N K 0.672539
+N Ag 12.135555
+N NO3 12.135555
+N P 0.672539
+S AgP 0.005411164567
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 205
+ERR Reaction heat would take the sample outside the 1–100 °C model. Use smaller amounts.
+V A v=36.58 t=25.59291781 p=14.01321201 mass=0 ec=203.1768386 I=1.562338163 q=90.65974215 gas=0 susp=0
+N Na 55.5288
+N Cit 0.54051
+V B v=32.72 t=25 p=5.05901382 mass=0 ec=105.004933 I=2.510088087 q=0 gas=0 susp=0
+N Fe 27.376824
+N Cl 54.753648
+V C v=6.19 t=25 p=6.751915995 mass=0 ec=65.42661389 I=1.339199913 q=0 gas=0 susp=0
+N Ca 2.763216
+N NO3 5.526432
+# script 206
+ERR Transfer volume (mL) must be between 0 and 2.18.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=28.44 t=24.99999997 p=6.999765362 mass=0 ec=24.13362723 I=0.2685095594 q=-3.830549994e-06 gas=0 susp=0
+N Na 7.636408
+N NO3 7.636408
+N Suc 0.895326
+V C v=50.71 t=25.00000069 p=14.40769154 mass=594.1992587 ec=421.5311762 I=3.595127204 q=0.000147204104 gas=0 susp=1
+N K 182.3089
+N Ag 5.128155
+N NO3 5.128155
+S AgO 2.564077236
+# script 207
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 208
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=29.36 t=25 p=2.540178195 mass=0 ec=1.144392518 I=0.003063233401 q=0 gas=0 susp=0
+N Sal 0.32296
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E MnO2 1.818558266
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 209
+ERR Transfer volume (mL) must be between 0 and 8.18.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Fe 2.902677053
+V B v=33.44 t=25.00000015 p=1.678834894 mass=0 ec=8.689276957 I=0.02443711993 q=2.12022552e-05 gas=0 susp=0
+N Tart 16.793568
+N Ni 3.926343556e-07
+E Ni 1.783857989
+G H2 3.926343556e-07
+V C v=8.18 t=25 p=2.137356113 mass=0 ec=80.34310609 I=1.630279925 q=0 gas=0 susp=0
+N Fe3 6.352588
+N Cl 19.057764
+# script 210
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=24.14 t=32.05584569 p=3.467649068 mass=0 ec=16.46170775 I=0.2808033259 q=711.9715209 gas=0 susp=0
+N Al 1.13344
+N Cl 3.40032
+N C 0.044854
+E Cu 1.70016
+E Al 6.278908973
+V C v=39.22 t=25 p=4.783489152 mass=0 ec=0.006493780216 I=1.654171326e-05 q=0 gas=0 susp=0
+N B 18.47262
+# script 211
+V A v=4.02 t=24.99916078 p=6.821724095 mass=0 ec=49.69127506 I=0.8607298262 q=-0.0141018479 gas=0 susp=0
+N K 0.250977
+N Ca 1.069719
+N Cl 2.139438
+N I 0.250977
+N I2 0.083659
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Mg 9.858053898
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 212
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=6.03 t=25 p=6.999765361 mass=0 ec=39.87173983 I=0.3772001371 q=0 gas=0 susp=0
+N K 2.274516
+N Cl 2.274516
+E Mg 7.521086196
+V C v=24.69 t=25 p=6.825214616 mass=0 ec=109.4143355 I=2.509499979 q=0 gas=0 susp=0
+N Sr 20.653185
+N Cl 41.30637
+# script 213
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Ag 0.2243482775
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Mg 11.59020778
+E Pb 1.082046332
+V C v=24.85 t=25.02105611 p=7.769494796 mass=0 ec=38.97742728 I=0.6259168691 q=2.18716164 gas=0 susp=0
+N Na 16.699452
+N K 1.307232
+N SO4 0.653616
+N C 16.699452
+# script 214
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=20.97 t=25.0000014 p=2.373708784 mass=0 ec=59.88279634 I=0.738307021 q=0.000122789168 gas=0 susp=0
+N Na 15.361224
+N Cl 15.361224
+N Lac 2.838645
+V C v=23.08 t=25 p=6.999765361 mass=0 ec=5.48532563e-05 I=1.0009132e-07 q=0 gas=0 susp=0
+N Glc 2.247992
+# script 215
+V A v=52.46 t=25.06368517 p=12.60856893 mass=291.6831822 ec=35.20164587 I=0.4697065136 q=13.96506171 gas=0 susp=1
+N Na 19.879662
+N Fe 3.317975
+N SO4 3.317975
+N S 9.939831
+S FeS 3.317975
+V B v=1.41 t=25 p=11.90150864 mass=0 ec=2.250163241 I=0.008800380437 q=0 gas=0 susp=0
+N N 5.032431
+V C v=15.81 t=25 p=4.850947752 mass=0.03413991989 ec=26.426533 I=0.6052246851 q=0 gas=0 susp=1
+N Cu 8.520009
+N SO4 8.520009
+S CuHyd 0.0003499376783
+# script 216
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=33.97 t=25 p=6.999765361 mass=0 ec=66.83097518 I=0.6971001366 q=0 gas=0 susp=0
+N K 23.680487
+N I 23.680487
+V B v=44.36 t=24.99445407 p=6.764340387 mass=0.7571961486 ec=19.5190614 I=0.3062829211 q=-1.028353622 gas=0 susp=1
+N Na 9.386003
+N Zn 1.459602
+N Cl 2.919204
+N Bz 9.386003
+S ZnHyd 0.007618433933
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Fe 1.289282836
+# script 217
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=32.96 t=25 p=8.753972079 mass=0 ec=45.52213139 I=0.8291000024 q=0 gas=0 susp=0
+N Na 27.327136
+N Lac 27.327136
+# script 218
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=78.89 t=25.00000136 p=4.901249834 mass=0 ec=11.30656468 I=0.1447573609 q=0.0004790554121 gas=0 susp=0
+N K 3.32025
+N Cu 2.70028
+N NO3 5.40056
+N Urea 32.953112
+N MnO4 3.32025
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 219
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=11.02 t=25 p=14.46611367 mass=0 ec=421.1384402 I=3.9971 q=0 gas=0 susp=0
+N Na 44.048042
+V C v=6.98 t=25 p=7.374240456 mass=0 ec=62.19602932 I=1.206299792 q=0 gas=0 susp=0
+N Na 5.613316
+N S2O3 2.806658
+# script 220
+ERR Transfer volume (mL) must be between 0 and 0.
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=13.14 t=25 p=14.55427215 mass=0 ec=531.7533485 I=4.8967 q=0 gas=0 susp=0
+N K 64.342638
+V C v=36.32 t=25 p=9.896512626 mass=0 ec=110.1105337 I=2.054030059 q=0 gas=0 susp=0
+N K 51.61019141
+N SO4 1.902903707
+N Cr6 23.902192
+# script 221
+ERR Transfer volume (mL) must be between 0 and 0.
+ERR Add solvent to the receiving vessel first.
+V A v=5.57 t=25 p=14.17806718 mass=0 ec=259.0943692 I=2.0592 q=0 gas=0 susp=0
+N Na 11.469744
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Zn 0.7402875497
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 222
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=17.29 t=25 p=7.05738081 mass=0 ec=7.472865453 I=0.07800011024 q=0 gas=0 susp=0
+N K 1.34862
+N IO3 1.34862
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 223
+ERR Transfer volume (mL) must be between 0 and 0.
+ERR Transfer volume (mL) must be between 0 and 0.
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 224
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=36.13 t=25 p=6.857315167 mass=0 ec=88.29710106 I=1.885200007 q=0 gas=0 susp=0
+N Sr 22.704092
+N Cl 45.408184
+# script 225
+V A v=55.22 t=25 p=0.1699022298 mass=0 ec=237.8509497 I=0.9231235719 q=0 gas=0 susp=0
+N Cl 50.969042
+N Fm 16.278951
+V B v=29.8 t=25 p=1.905567474 mass=0 ec=5.241489485 I=0.01400953988 q=0 gas=0 susp=0
+N Fm 26.30446
+V C v=14.94 t=25 p=7.805446954 mass=0 ec=28.90133804 I=0.4457326962 q=0 gas=0 susp=0
+N Na 7.57458
+N C 7.57458
+# script 226
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=1.09 t=25.00010496 p=8.534397299 mass=0 ec=68.60291829 I=0.7224039478 q=0.000478217085 gas=0 susp=0
+N K 0.787416
+N Zn 3.107525408e-06
+N Cl 0.787416
+E Zn 0.9559467242
+G H2 3.107525408e-06
+V C v=9.21 t=25 p=6.999765361 mass=0 ec=4.981252548 I=0.04060012017 q=0 gas=0 susp=0
+N K 0.373926
+N SCN 0.373926
+# script 227
+V A v=13.56 t=25 p=4.841846432 mass=0 ec=83.3651465 I=1.965880365 q=0 gas=0 susp=0
+N Zn 8.885868
+N NO3 17.771736
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=20.48 t=25 p=4.820120324 mass=0 ec=89.89087884 I=2.172879357 q=0 gas=0 susp=0
+N Zn 14.833664
+N NO3 29.667328
+# script 228
+V A v=13.49 t=25.00003306 p=8.75951323 mass=0 ec=21.67729059 I=0.3442011999 q=0.001864023279 gas=0 susp=0
+N Na 4.643258
+N Zn 1.211269919e-05
+N Bz 4.643258
+E Zn 2.620055186
+G H2 1.211269919e-05
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=16.88 t=25 p=6.862593749 mass=0 ec=33.2881403 I=0.5535000119 q=0 gas=0 susp=0
+N Ca 3.11436
+N Cl 6.22872
+# script 229
+ERR Transfer volume (mL) must be between 0 and 26.11.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=26.11 t=25 p=5.969823217 mass=0 ec=26.30963597 I=0.5994031862 q=0 gas=0 susp=0
+N SO4 13.613754
+N Ni 13.613754
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 230
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=21.25 t=25 p=5.167851498 mass=0 ec=0.002637472659 I=6.815213489e-06 q=0 gas=0 susp=0
+N MP 0.2465
+# script 231
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=25.07 t=25 p=5.775804484 mass=0 ec=0.0006626567442 I=1.678251788e-06 q=0 gas=0 susp=0
+N H2O2 31.332486
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 232
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=34.03 t=25 p=2.14473259 mass=0 ec=89.32811819 I=1.835428776 q=0 gas=0 susp=0
+N Fe3 31.559422
+N Cl 94.678266
+V B v=3.39 t=25 p=6.999765361 mass=0 ec=27.82226806 I=0.2699001361 q=0 gas=0 susp=0
+N K 0.914961
+N SCN 0.914961
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 233
+ERR Transfer volume (mL) must be between 0 and 1.97.
+V A v=1.97 t=25 p=6.770827725 mass=0 ec=15.03619264 I=0.3118508446 q=0 gas=0 susp=0
+N Mg 0.385135
+N SO4 0.385135
+V B v=31.11 t=25 p=-0.5937352539 mass=0 ec=876.4009847 I=5.3567 q=0 gas=0 susp=0
+N NO3 166.646937
+V C v=12.39 t=25 p=2.134759551 mass=0 ec=44.13665761 I=0.829821548 q=0 gas=0 susp=0
+N Fe3 3.479112
+N Cl 10.437336
+# script 234
+ERR Transfer volume (mL) must be between 0 and 19.12.
+V A v=40.31 t=25.33856653 p=3.319611172 mass=1651.7182 ec=57.81941048 I=1.336042615 q=57.04703904 gas=0 susp=1
+N Ca 14.90594
+N Al 7.426198
+N Cl 29.81188
+N SO4 11.139297
+S Gypsum 9.593530811
+V B v=19.12 t=25 p=1.625604811 mass=0 ec=9.835578481 I=0.02777957981 q=0 gas=0 susp=0
+N Cit 14.959488
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 235
+ERR Add solvent to the receiving vessel first.
+ERR Add solvent to the receiving vessel first.
+V A v=33.46 t=25 p=6.999765361 mass=0 ec=8.763318417 I=0.07730012579 q=0 gas=0 susp=0
+N K 2.586458
+N MnO4 2.586458
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Pb 1.034266409
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Mg 3.657683604
+# script 236
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=33.29 t=25 p=7.054021267 mass=0 ec=69.53731188 I=0.8259336034 q=0 gas=0 susp=0
+N Na 1.775556181
+N K 25.93291
+N SO4 0.8877780907
+N SCN 25.93291
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 237
+V A v=28.96 t=25 p=6.999765361 mass=0 ec=21.36836526 I=0.2102001345 q=0 gas=0 susp=0
+N Ag 6.087392
+N NO3 6.087392
+E Ag 0.7166166055
+V B v=10.36 t=25 p=2.569292977 mass=0 ec=1.069455349 I=0.002859127843 q=0 gas=0 susp=0
+N Sal 0.101528
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 238
+ERR Add solvent to the receiving vessel first.
+V A v=18.93 t=25 p=11.59589005 mass=0 ec=1.103395037 I=0.004236137259 q=0 gas=0 susp=0
+N N 16.577001
+V B v=37.75 t=25 p=6.502071322 mass=0.001689295981 ec=68.79440233 I=0.8368000434 q=0 gas=0 susp=0.006737946999
+N Ag 31.5892
+N NO3 31.5892
+S AgO 7.289617592e-06
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 239
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E MnO2 1.908278409
+V B v=24.1 t=25 p=5.721775754 mass=0 ec=18.24992104 I=0.2807081783 q=0 gas=0 susp=0
+N Cl 4.91158
+N Ni 2.45579
+E Ni 0.8638168095
+V C v=11.69 t=25 p=5.721775754 mass=0 ec=18.24992104 I=0.2807081783 q=0 gas=0 susp=0
+N Cl 2.382422
+N Ni 1.191211
+# script 240
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=31.6 t=24.99473954 p=3.773636269 mass=0 ec=35.51344976 I=0.6090968326 q=-0.69484308 gas=0 susp=0
+N Na 2.810464
+N K 11.469488
+N Cl 2.810464
+N Cr6 11.469488
+# script 241
+ERR Transfer volume (mL) must be between 0 and 0.
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=35.35 t=25 p=-0.3424322221 mass=0 ec=550.2091965 I=3.038138822 q=0 gas=0 susp=0
+N SO4 104.93294
+# script 242
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=34.23 t=25 p=13.81307416 mass=0 ec=128.4429645 I=0.88860082 q=0 gas=-2.80719174e-05 susp=0
+N Li 30.416778
+N C 2.80719174e-05
+E Ni 0.9149302302
+# script 243
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Pb 0.6486486486
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=34.08 t=25 p=6.77248458 mass=0 ec=14.50949825 I=0.2992345046 q=0 gas=0 susp=0
+N Mg 6.27072
+N SO4 6.27072
+# script 244
+V A v=19.07 t=25.0765334 p=0.7847537258 mass=76.86419272 ec=100.0977672 I=1.054192454 q=6.144193386 gas=0 susp=0.9591895448
+N Na 15.724062
+N Ca 0.609938
+N Cl 1.219876
+N SO4 15.724062
+S Gypsum 0.446443589
+V B v=25.39 t=25.00000118 p=14.114522 mass=0 ec=236.6138451 I=1.897853052 q=0.0001248945996 gas=0 susp=0
+N Na 45.166464
+N K 3.020025
+N MnO4 3.020025
+V C v=14.06 t=25 p=6.999765361 mass=0 ec=49.00287958 I=0.6188001366 q=0 gas=0 susp=0
+N Na 8.700328
+N NO3 8.700328
+# script 245
+V A v=44.38 t=24.06650816 p=11.65584055 mass=0 ec=69.52732858 I=1.182815381 q=-173.1705781 gas=0 susp=0
+N Na 7.62468
+N K 36.230768
+N NO3 7.62468
+N C 18.115384
+V B v=31.36 t=25 p=0.8565846931 mass=0 ec=87.42221677 I=0.9185811229 q=0 gas=0 susp=0
+N Na 22.56352
+N SO4 22.56352
+V C v=36.99 t=25 p=1.018274056 mass=0 ec=39.70947803 I=0.1249348334 q=0 gas=0 susp=0
+N Ox 10.642023
+# script 246
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 247
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=33.55 t=24.97384174 p=4.747095523 mass=7.962153253 ec=43.60507624 I=0.7069198333 q=0 gas=0 susp=0.9591898927
+N Na 5.45664284
+N Cl 1.474613742
+N NO3 12.52781936
+N N 1.474613742
+N Pb 6.263909679
+N Sal 5.45664284
+S PbHyd 0.03300921709
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=25.65 t=24.97386341 p=4.747094823 mass=6.087319724 ec=43.6050941 I=0.7069198296 q=0 gas=0 susp=0.9591899618
+N Na 4.17177016
+N Cl 1.127387258
+N NO3 9.577900642
+N N 1.127387258
+N Pb 4.788950321
+N Sal 4.17177016
+S PbHyd 0.02523659767
+# script 248
+V A v=4.48 t=25 p=9.227858861 mass=0 ec=24.73000045 I=0.5159928057 q=0 gas=0 susp=0
+N Na 1.539328
+N P 0.769664
+V B v=8.33 t=25 p=6.999765361 mass=0 ec=76.68341467 I=0.8254001366 q=0 gas=0 susp=0
+N K 6.875582
+N I 6.875582
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 249
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=24.53 t=25 p=5.858694563 mass=0 ec=0.0005478386045 I=1.38645849e-06 q=0 gas=0 susp=0
+N H2O2 20.894654
+V C v=2.53 t=25 p=6.757596224 mass=0 ec=20.06075482 I=0.4371234265 q=0 gas=0 susp=0
+N Mg 0.849321
+N SO4 0.849321
+# script 250
+V A v=22.13 t=25 p=0.8885781911 mass=0 ec=82.01031302 I=0.8465510967 q=0 gas=0 susp=0
+N Na 14.461955
+N SO4 14.461955
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=9 t=24.98052257 p=6.176551009 mass=0 ec=34.01562608 I=0.8044700751 q=-0.7327410855 gas=0 susp=0
+N Zn 0.164964
+N Mn 6.833898
+N Cl 0.329928
+N SO4 6.833898
+# script 251
+ERR Transfer volume (mL) must be between 0 and 0.
+ERR Transfer volume (mL) must be between 0 and 0.
+ERR Transfer volume (mL) must be between 0 and 2.05.
+V A v=13.06 t=25 p=2.975833509 mass=0 ec=0.4160703745 I=0.001097493437 q=0 gas=0 susp=0
+N Bz 0.249446
+V B v=2.05 t=25 p=8.436618751 mass=0 ec=24.29422897 I=0.4235962623 q=0 gas=0 susp=0
+N Na 0.57892
+N Ox 0.28946
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 252
+ERR Add solvent to the receiving vessel first.
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=17.85 t=25 p=4.723331699 mass=0 ec=0.007345902469 I=1.900578875e-05 q=0 gas=0 susp=0
+N Van 0.16065
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 253
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=23.92 t=25 p=5.97516734 mass=0 ec=0.00413157078 I=4.498576843e-05 q=0 gas=0 susp=0
+N Gly 4.501744
+V C v=8.37 t=25 p=6.999765361 mass=0 ec=76.88249383 I=0.9083001366 q=0 gas=0 susp=0
+N K 7.602471
+N SCN 7.602471
+N Caf 0.4449250734
+# script 254
+V A v=34.46 t=53.21899276 p=5.145802542 mass=433.5503235 ec=45.84246944 I=0.6683953857 q=7.590146852 gas=0 susp=0.6065344448
+N Zn 23.1808
+N NO3 2.860008
+N SO4 23.1808
+N Pb 1.430004
+S PbSO4 1.429632406
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=18.11 t=25 p=2.044060709 mass=0 ec=3.590493232 I=0.01002207651 q=0 gas=0 susp=0
+N P 0.389365
+# script 255
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Cu 2.195260127
+V B v=15.9 t=25 p=6.999765361 mass=0 ec=56.37772128 I=0.5672001366 q=0 gas=0 susp=0
+N K 9.01848
+N I 9.01848
+V C v=13.73 t=25 p=6.63454861 mass=0.0004100786624 ec=53.61653104 I=0.6168000589 q=0 gas=0 susp=1
+N Ag 8.468664
+N NO3 8.468664
+S AgO 1.769563573e-06
+# script 256
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=21.46 t=25 p=6.999765361 mass=0 ec=5.23640444 I=0.04260012056 q=0 gas=0 susp=0
+N K 0.914196
+N I 0.914196
+N I2 0.304732
+# script 257
+V A v=2.94 t=25 p=4.827660322 mass=0 ec=69.67373706 I=0.7362000009 q=0 gas=0 susp=0
+N Cl 2.164428
+N N 2.164428
+V B v=38.09 t=33.19133697 p=6.142137086 mass=402.9401853 ec=7.155527914 I=0.1135918137 q=1304.193545 gas=0 susp=1
+N Cu 4.130865829
+N SO4 1.84299
+N Ni 1.84299
+N H2O2 102.3014362
+S CuHyd 4.124173922
+S NiHyd 0.006318385507
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Al 8.083166555
+# script 258
+V A v=64.22 t=24.99999986 p=6.999765364 mass=0 ec=14.93607217 I=0.1230821139 q=-3.815637682e-05 gas=0 susp=0
+N Fru 27.553266
+N K 7.904325
+N I 7.904325
+V B v=29.32 t=28.42459641 p=5.346060497 mass=0 ec=27.50686864 I=0.2993938543 q=419.7103172 gas=0 susp=0
+N K 4.389204
+N Zn 1.463068
+N I 7.31534
+E Zn 2.435677794
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 259
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=5.63 t=25 p=9.227877091 mass=0 ec=24.77811392 I=0.5171942646 q=0 gas=0 susp=0
+N Na 1.938972
+N P 0.969486
+V B v=33.74 t=25 p=1.145022749 mass=0 ec=29.84197783 I=0.09127029489 q=0 gas=0 susp=0
+N Ox 6.137306
+V C v=5.74 t=25 p=11.93433552 mass=0 ec=9.091357323 I=0.1501195919 q=0 gas=0 susp=0
+N Na 0.495936
+N P 0.165312
+# script 260
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=71.85 t=25.90803199 p=6.637601768 mass=0 ec=17.04918634 I=0.3193203144 q=273.11549 gas=0 susp=0
+N Na 12.556985
+N Li 5.247333
+N P 12.556985
+N Sal 0.108771
+V C v=26.74 t=25 p=1.573135407 mass=0 ec=11.11425263 I=0.03160033637 q=0 gas=0 susp=0
+N Cit 26.544798
+# script 261
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=24.88 t=24.99999992 p=6.999765363 mass=0 ec=20.60702734 I=0.1917009377 q=-8.067783958e-06 gas=0 susp=0
+N K 4.769516
+N SCN 4.769516
+N Urea 1.685016
+# script 262
+V A v=38.69 t=25 p=7.367882038 mass=0 ec=33.22560058 I=0.5707695871 q=0 gas=0 susp=0
+N Na 19.592616
+N SO4 9.796308
+V B v=17.07 t=25 p=4.805460248 mass=0 ec=12.33947348 I=0.1814448671 q=0 gas=0 susp=0
+N Cu 1.097601
+N Cl 2.195202
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 263
+ERR Add solvent to the receiving vessel first.
+V A v=13.23 t=24.97189262 p=7.288252635 mass=0 ec=32.21871816 I=0.4641519094 q=-1.554377522 gas=0 susp=0
+N Na 4.15276
+N K 1.427045
+N I 1.427045
+N SO4 2.07638
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Al 2.746275295
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Mg 5.558527052
+# script 264
+V A v=50.61 t=24.98251207 p=11.23787815 mass=0 ec=12.79552421 I=0.1608230311 q=-1.944720335 gas=0 susp=0
+N K 5.963048
+N C 2.292016
+N Ac 1.379016
+N Suc 11.983412
+V B v=11.24 t=25 p=6.916277064 mass=0.5455752459 ec=60.38790588 I=0.97371553 q=0 gas=0 susp=1
+N Na 7.320612
+N Ag 3.628657208
+N NO3 3.628657208
+N Lac 7.320612
+S AgO 0.00235425583
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 265
+V A v=35.23 t=25 p=6.919164342 mass=0 ec=71.71010823 I=1.383300062 q=0 gas=0 susp=0
+N Ba 16.244553
+N Cl 32.489106
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=7.52 t=25 p=5.669799419 mass=0 ec=14.27273129 I=0.2098466399 q=0 gas=0 susp=0
+N Cl 1.153568
+N Co 0.576784
+# script 266
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Pb 0.5897683398
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=17.47 t=25 p=6.999765361 mass=0 ec=5.48532563e-05 I=1.0009132e-07 q=0 gas=0 susp=0
+N Glc 7.681559
+# script 267
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Fe 3.590294565
+# script 268
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=12.9 t=25 p=2.066756178 mass=0 ec=3.597420428 I=0.009488450223 q=0 gas=0 susp=0
+N Fm 5.4567
+# script 269
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=64.78 t=28.82224005 p=4.532009116 mass=2264.690543 ec=53.82037207 I=0.9182138994 q=1034.999252 gas=0 susp=1
+N Ag 15.80282
+N Cl 48.98474
+N NO3 15.80282
+N C 0.120159
+N Co 24.49237
+S AgCl 15.8016365
+# script 270
+V A v=37.14 t=25 p=6.866708526 mass=0 ec=82.31595823 I=1.719300016 q=0 gas=0 susp=0
+N Sr 21.284934
+N Cl 42.569868
+V B v=27.71 t=25 p=9.233065442 mass=0 ec=71.06349255 I=1.498186381 q=0 gas=0 susp=0
+N K 27.643496
+N P 13.821748
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 271
+V A v=30.4 t=25 p=4.497614188 mass=0 ec=0.01236040791 I=3.200802089e-05 q=0 gas=0 susp=0
+N Van 0.773015
+V B v=39.86 t=25 p=6.999765361 mass=0 ec=44.38286413 I=0.5867001366 q=0 gas=0 susp=0
+N Li 23.385862
+N Cl 23.385862
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 272
+V A v=17.1 t=25 p=8.963140157 mass=0 ec=51.48917861 I=0.9773000015 q=0 gas=0 susp=0
+N Na 16.71183
+N Bz 16.71183
+V B v=35.97 t=25.00000011 p=-0.1019957215 mass=0 ec=384.0923627 I=1.733760856 q=1.663831361e-05 gas=0 susp=0
+N K 0.26243
+N NO3 62.100948
+N MnO4 0.26243
+V C v=19.01 t=25.04169922 p=5.521318378 mass=0 ec=52.54863598 I=0.8937830837 q=3.313495417 gas=0 susp=0
+N Na 9.639686
+N Zn 6.7487
+N Cl 9.639686
+N SO4 6.7487
+# script 273
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=21.86 t=25 p=9.228733475 mass=0 ec=33.23986341 I=0.5805712331 q=0 gas=0 susp=0
+N K 8.451076
+N P 4.225538
+# script 274
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Pb 0.1052123552
+V B v=37.42 t=25 p=6.711932176 mass=0 ec=82.96262537 I=1.736999876 q=0 gas=0 susp=0
+N Ca 21.66618
+N Cl 43.33236
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 275
+ERR Add solvent to the receiving vessel first.
+V A v=19.39 t=25 p=6.637532073 mass=0 ec=111.4321965 I=2.703599804 q=0 gas=0 susp=0
+N Ca 17.474268
+N NO3 34.948536
+V B v=8.14 t=25 p=4.838113099 mass=0 ec=66.98627861 I=0.7016000009 q=0 gas=0 susp=0
+N Cl 5.711024
+N N 5.711024
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 276
+ERR Add solvent to the receiving vessel first.
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 277
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=37.3 t=25 p=6.905840415 mass=0 ec=82.76573682 I=1.66560005 q=0 gas=0 susp=0
+N Ba 20.70896
+N Cl 41.41792
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=1.33 t=25 p=5.978399599 mass=0 ec=0.002662470583 I=2.762714488e-05 q=0 gas=0 susp=0
+N Gly 0.152817
+# script 278
+ERR Add solvent to the receiving vessel first.
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=22.93 t=25 p=3.857458966 mass=0 ec=0.05504142065 I=0.0001407725554 q=0 gas=0 susp=0
+N C 0.997455
+# script 279
+V A v=47.55 t=25.06365737 p=6.884457301 mass=0 ec=16.32096996 I=0.2971790207 q=16.69926726 gas=0 susp=0
+N Fru 27.32862
+N Na 4.543236
+N Mg 5.354478
+N SO4 7.626096
+V B v=16.97 t=25 p=8.423015111 mass=0 ec=56.86421839 I=0.8835000052 q=0 gas=0 susp=0
+N Na 14.992995
+N F 14.992995
+V C v=18.19 t=25 p=4.970208648 mass=0.004705016455 ec=16.8195792 I=0.3538107903 q=0 gas=0 susp=1
+N Cu 3.959963
+N SO4 3.959963
+S CuHyd 4.822690093e-05
+# script 280
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=27.77 t=25 p=12.00095071 mass=0 ec=2.838176449 I=0.01118487597 q=0 gas=0 susp=0
+N N 156.606138
+V C v=38.45 t=25 p=5.357167378 mass=0 ec=63.32110456 I=1.152639285 q=0 gas=0 susp=0
+N Cl 42.61798
+N Co 21.30899
+# script 281
+ERR Add solvent to the receiving vessel first.
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=39.81 t=25 p=4.778237987 mass=0.1793069943 ec=34.74389067 I=0.8459014799 q=0 gas=0 susp=1
+N Cu 38.559966
+N SO4 38.559966
+S CuHyd 0.001837915071
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 282
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=12.79 t=25 p=6.91993967 mass=0 ec=71.06787775 I=1.367400063 q=0 gas=0 susp=0
+N Ba 5.829682
+N Cl 11.659364
+E Ag 1.23947788
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 283
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=29.07 t=25 p=6.861603885 mass=0 ec=33.55804192 I=0.558900011 q=0 gas=0 susp=0
+N Ca 5.415741
+N Cl 10.831482
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 284
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Cu 2.099266673
+V B v=30.84 t=24.91918588 p=4.743206842 mass=25.85381101 ec=63.77658442 I=1.31961387 q=-29.42496528 gas=0 susp=1
+N Na 10.479
+N Cu 8.210903486
+N Fe 8.096446972
+N Fe3 0.2420650281
+N NO3 16.663872
+N SO4 8.338512
+N Fm 10.479
+S Fe3Hyd 0.2419183215
+E Cu 0.121032514
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 285
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 286
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=12.96 t=24.99756 p=3.830725652 mass=0 ec=27.60328633 I=0.401002212 q=-0.1321814824 gas=0 susp=0
+N Cu 1.653912
+N Cl 4.117608
+N N 0.809784
+V C v=42.14 t=25.00282259 p=4.841856193 mass=0.1318963034 ec=31.20550923 I=0.7414450001 q=0.9119577993 gas=0 susp=0.004089164671
+N Mg 5.364336
+N Cu 27.50162
+N SO4 32.865956
+S CuHyd 0.00135195063
+# script 287
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=36.07 t=25 p=2.318050347 mass=0 ec=1.955613644 I=0.005257634124 q=0 gas=0 susp=0
+N Tart 1.078019855
+N Urea 12.999628
+# script 288
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 289
+V A v=34.27 t=25 p=6.323319137 mass=0 ec=33.10359142 I=0.7969939174 q=0 gas=0 susp=0
+N Mn 26.891669
+N SO4 26.891669
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Fe 2.45321873
+# script 290
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=18.13 t=25 p=6.999765361 mass=0 ec=5.48532563e-05 I=1.0009132e-07 q=0 gas=0 susp=0
+N Caf 1.428644
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 291
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 292
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=4.56 t=25 p=5.506216902 mass=0 ec=4.682118161 I=0.06325155503 q=0 gas=0 susp=0
+N Zn 0.099408
+N Cl 0.198816
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=19.6 t=25 p=4.550166788 mass=0 ec=4.519167016 I=0.0488256696 q=0 gas=0 susp=0
+N K 0.95256
+N P 0.95256
+# script 293
+V A v=9.1 t=25 p=6.999765361 mass=0 ec=19.37960202 I=0.1882001337 q=0 gas=0 susp=0
+N Ag 1.71262
+N NO3 1.71262
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Ni 4.704138483
+E MnO2 1.807055684
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 294
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Al 7.019494478
+# script 295
+V A v=15.59 t=25.00000529 p=1.165916059 mass=0 ec=30.02500104 I=0.1122628527 q=0 gas=0 susp=0
+N Zn 0.1258191937
+N Cl 0.2516383873
+N Ox 2.658891603
+V B v=8.11 t=25.00000529 p=1.165916059 mass=0 ec=30.02500104 I=0.1122628527 q=0 gas=0 susp=0
+N Zn 0.06545180633
+N Cl 0.1309036127
+N Ox 1.383169397
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 296
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=45.49 t=24.09351481 p=7.14754742 mass=226.3481914 ec=25.55346801 I=0.423914168 q=-181.7258602 gas=0 susp=0.6066269521
+N Na 11.159736
+N NO3 8.577934
+N P 3.719912
+N Co 4.288967
+S CoHyd 2.435160746
+# script 297
+V A v=19.39 t=30.52069188 p=3.816696606 mass=0 ec=25.74621534 I=0.5466997418 q=447.4531814 gas=0 susp=0
+N Zn 2.907617008
+N Ox 3.949743
+G H2 2.907617008
+V B v=11.28 t=25 p=8.957490937 mass=0 ec=50.42881767 I=0.9522000015 q=0 gas=0 susp=0
+N Na 10.740816
+N Bz 10.740816
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 298
+V A v=20.19 t=25 p=-0.1060107162 mass=0 ec=386.6762175 I=1.7425 q=0 gas=0 susp=0
+N NO3 35.181075
+V B v=56.34 t=24.93867452 p=4.337429416 mass=181.302252 ec=28.48040174 I=0.2941956838 q=-14.4205881 gas=0 susp=1
+N K 14.119332
+N Ca 2.643472
+N Cl 5.286944
+N P 2.335392
+N SCN 9.448548
+S CaPsolid 0.5845065834
+V C v=33.18 t=24.04223805 p=2.315594895 mass=0 ec=66.09464237 I=1.416325859 q=-132.8343031 gas=0 susp=0
+N Fe3 9.813843
+N Mn 13.4175
+N NO3 29.441529
+N SO4 13.4175
+# script 299
+V A v=14.91 t=25 p=2.924808449 mass=0 ec=147.317192 I=5.466957979 q=0 gas=0 susp=0
+N Al 13.593447
+N Cl 40.780341
+V B v=19.48 t=25 p=4.395421552 mass=0 ec=64.90590473 I=1.407546823 q=0 gas=0 susp=0
+N Cu 9.140016
+N NO3 18.280032
+V C v=25.32 t=25 p=1.53410921 mass=0 ec=19.86854661 I=0.14930167 q=0 gas=0 susp=0
+N Na 2.05092
+N SO4 2.05092
+# script 300
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=16.43 t=25 p=1.877422978 mass=0 ec=5.508268927 I=0.01502015414 q=0 gas=0 susp=0
+N Cit 2.777214
+N Fm 5.399506
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 301
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=21.05 t=25 p=8.873288613 mass=0 ec=36.8056067 I=0.6461000018 q=0 gas=0 susp=0
+N Na 13.600405
+N Bz 13.600405
+V C v=13.72 t=25 p=9.979614471 mass=0 ec=141.5245415 I=2.886470673 q=0 gas=0 susp=0
+N K 26.402768
+N Cr6 13.201384
+# script 302
+ERR Add solvent to the receiving vessel first.
+ERR Add solvent to the receiving vessel first.
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 303
+V A v=34.87 t=24.99946862 p=5.547675212 mass=0 ec=28.35092171 I=0.444430516 q=-0.07745241121 gas=0 susp=0
+N K 2.338995
+N I 2.338995
+N NO3 8.772288
+N Co 4.386144
+N I2 0.779665
+V B v=26.67 t=25 p=4.410176684 mass=0 ec=61.43754048 I=0.9640211192 q=0 gas=0 susp=0
+N K 25.605867
+N P 25.605867
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 304
+V A v=24.82 t=25 p=2.533529974 mass=0 ec=1.211999401 I=0.003111872481 q=0 gas=0 susp=0
+N Fm 1.273266
+V B v=32.33 t=25 p=7.135769177 mass=0 ec=22.03835778 I=0.2604000993 q=0 gas=0 susp=0
+N K 8.418732
+N IO3 8.418732
+V C v=31.17 t=25.00000079 p=5.974666597 mass=0 ec=0.002305561211 I=2.334100848e-05 q=0.0001030046894 gas=0 susp=0
+N Gly 2.9783
+N H2O2 8.405124
+# script 305
+V A v=28.92 t=25.00954349 p=3.221245715 mass=0 ec=0.3950026381 I=0.003286576292 q=2.273452135 gas=0 susp=0
+N Fe 0.02551573664
+N Sal 0.107004
+E Fe 3.756380584
+G H2 0.02551573664
+V B v=19.75 t=25 p=6.999765361 mass=0 ec=57.87990242 I=0.8112001366 q=0 gas=0 susp=0
+N Li 16.0212
+N Cl 16.0212
+V C v=4.52 t=25 p=3.788485457 mass=0 ec=45.43177208 I=1.03610335 q=0 gas=0 susp=0
+N Al 5.037992
+N SO4 7.556988
+E MnO2 2.498360882
+# script 306
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=34.73 t=25 p=13.24245185 mass=0 ec=42.17245335 I=0.2366 q=0 gas=0 susp=0
+N Li 8.217118
+# script 307
+V A v=13.77 t=25 p=12.52865702 mass=0 ec=70.04166487 I=2.184075289 q=0 gas=0 susp=0
+N Na 15.673014
+N P 5.224338
+V B v=44.11 t=24.9985778 p=3.019814574 mass=0 ec=109.4773598 I=3.564616184 q=-0.2622243747 gas=0 susp=0
+N Al 25.944741
+N Cl 79.793815
+N Co 0.979796
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 308
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E MnO2 2.261407686
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 309
+V A v=27.9 t=25 p=3.86534292 mass=0 ec=27.85860812 I=0.5844356698 q=0 gas=0 susp=0
+N Al 14.04486
+N SO4 21.06729
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 310
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 311
+V A v=11.45 t=25 p=6.97068022 mass=0 ec=4.679798848 I=0.06030009898 q=0 gas=0 susp=0
+N Ca 0.230145
+N Cl 0.46029
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=8.39 t=25 p=12.01398727 mass=0 ec=2.925904319 I=0.01154288306 q=0 gas=0 susp=0
+N N 50.23932
+# script 312
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=44.99 t=24.99995838 p=9.400584069 mass=0 ec=45.14310797 I=1.162332128 q=-0.007826331416 gas=0 susp=0
+N Na 30.322296
+N Cit 7.324704
+N F 8.348184
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 313
+ERR Add solvent to the receiving vessel first.
+ERR Transfer volume (mL) must be between 0 and 0.
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=39.75 t=25 p=8.850081456 mass=0 ec=33.69412663 I=0.5806000019 q=0 gas=0 susp=0
+N Na 23.07885
+N Bz 23.07885
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 314
+V A v=1.88 t=25.00012442 p=7.585921421 mass=404.3991207 ec=0.0001044094702 I=5.343226755e-07 q=0.0009777424324 gas=0 susp=1
+N Cu 4.145141451
+N Urea 0.64484
+S CuHyd 4.145132439
+V B v=26.07 t=25.00020689 p=-0.1764911912 mass=0 ec=478.8787786 I=3.581180667 q=0.02254547166 gas=0 susp=0
+N Cl 53.431128
+N NO3 39.930252
+N N 39.930252
+V C v=17.31 t=25 p=-0.3439235366 mass=0 ec=588.771587 I=3.0136 q=0 gas=0 susp=0
+N Cl 52.165416
+# script 315
+ERR Transfer volume (mL) must be between 0 and 3.44.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=3.44 t=25 p=6.866864813 mass=0 ec=82.21713009 I=1.716600016 q=0 gas=0 susp=0
+N Sr 1.968368
+N Cl 3.936736
+V C v=29.78 t=25 p=1.643951054 mass=0 ec=9.425520125 I=0.02661328326 q=0 gas=0 susp=0
+N Tart 17.507662
+# script 316
+ERR Transfer volume (mL) must be between 0 and 1.59.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=1.59 t=20.89623799 p=4.915444379 mass=0 ec=238.6513594 I=5.054826167 q=-27.27442309 gas=0 susp=0
+N Na 6.993497604
+N Cl 8.037173604
+N N 1.043676
+V C v=51.68 t=24.25054714 p=7.030868897 mass=130.9804268 ec=53.6420207 I=0.8326565252 q=-161.8342997 gas=0 susp=1
+N K 16.992028
+N Cl 21.450816
+N N 8.395356
+N P 8.496014
+N Co 6.52773
+S CoHyd 1.409149293
+# script 317
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=31.11 t=25 p=11.49030703 mass=0 ec=49.83198356 I=0.9205218586 q=0 gas=0 susp=0
+N Na 41.419854
+N C 20.709927
+V C v=54.31 t=25.00001975 p=6.726077929 mass=0 ec=42.58741986 I=0.7281696483 q=4.642405522e-05 gas=0 susp=0
+N Na 8.588616
+N Fe 2.518947893e-06
+N Cl 26.35908
+N Ox 2.810322
+N Co 11.695554
+E Fe 1.939293748
+G H2 2.518947893e-06
+# script 318
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=15.82 t=25 p=6.999765361 mass=0 ec=14.47397816 I=0.1440001315 q=0 gas=0 susp=0
+N Na 2.27808
+N Cl 2.27808
+V C v=15.11 t=25.00000031 p=2.160375526 mass=0 ec=14.76726118 I=0.1797652434 q=1.987007372e-05 gas=0 susp=0
+N Sr 0.85902
+N Cl 1.71804
+N Lac 5.369334
+# script 319
+V A v=17.03 t=25 p=6.999765361 mass=0 ec=5.48532563e-05 I=1.0009132e-07 q=0 gas=0 susp=0
+N Glc 1.726842
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=25.66 t=25 p=3.81788172 mass=0 ec=38.43527412 I=0.8486023357 q=0 gas=0 susp=0
+N Al 21.893112
+N SO4 32.839668
+# script 320
+V A v=54.9 t=24.96279871 p=2.305092878 mass=0 ec=25.74748532 I=0.4261297142 q=-8.537027253 gas=0 susp=0
+N Cu 3.240792
+N Fe3 3.841992
+N Cl 18.00756
+V B v=14.99 t=25.01444919 p=8.968768527 mass=0 ec=29.75335011 I=0.4458319687 q=0.9053603935 gas=0 susp=0
+N Na 4.275486
+N K 2.178176
+N SO4 1.089088
+N Ac 4.275486
+V C v=34.47 t=25 p=9.220857976 mass=0 ec=49.99510391 I=0.9047000008 q=0 gas=0 susp=0
+N Na 31.185009
+N Ac 31.185009
+# script 321
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=35.87 t=25 p=4.743567248 mass=0 ec=0.007011143005 I=1.813841939e-05 q=0 gas=0 susp=0
+N Van 0.294134
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 322
+ERR Transfer volume (mL) must be between 0 and 0.
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Zn 0.3273172224
+V B v=1.87 t=25 p=5.512398877 mass=0 ec=30.0916356 I=0.7134529142 q=0 gas=0 susp=0
+N Zn 1.490016
+N SO4 1.490016
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 323
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=25.5 t=25 p=5.168253773 mass=0 ec=104.0815187 I=2.559726104 q=0 gas=0 susp=0
+N K 1.311682243
+N NO3 42.6411
+N Co 21.32055
+N IO3 1.311682243
+V C v=56.99 t=24.88469215 p=11.15496178 mass=0 ec=34.0732907 I=0.8467435482 q=-27.46842856 gas=0 susp=0
+N Na 31.304972
+N C 5.90932
+N Cit 6.495444
+# script 324
+V A v=61.6 t=27.16733937 p=13.71502232 mass=0 ec=166.811995 I=1.354642222 q=551.0492253 gas=0 susp=0
+N K 89.78636
+N Zn 0.1132037797
+N SO4 14.070915
+N Fm 10.000152
+E Zn 1.659509588
+G H2 0.1132037797
+V B v=7.47 t=25 p=6.886309936 mass=0 ec=99.10833467 I=2.112000033 q=0 gas=0 susp=0
+N Ba 5.25888
+N Cl 10.51776
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 325
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=25.89 t=25.00003936 p=4.901608528 mass=0 ec=110.5222193 I=2.690293668 q=0.004259732675 gas=0 susp=0
+N Fe 23.21724
+N Cl 46.43448
+N Van 0.049408
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 326
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=32.61 t=25 p=8.301033446 mass=0 ec=13.26315529 I=0.2102973215 q=0 gas=0 susp=0
+N Na 4.571922
+N Ox 2.285961
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=52.65 t=25.00005217 p=3.239295898 mass=0 ec=29.84037822 I=0.496181008 q=0.01148036338 gas=0 susp=0
+N Zn 10.844028
+N Cl 21.688056
+N Bz 0.323102
+# script 327
+V A v=18.19 t=25 p=9.308378897 mass=0 ec=5.078889302 I=0.08525842548 q=0 gas=0 susp=0
+N Na 1.033192
+N P 0.516596
+V B v=35.14 t=25 p=9.018276072 mass=0 ec=29.12647746 I=0.3582000013 q=0 gas=0 susp=0
+N K 12.587148
+N Ac 12.587148
+V C v=30.67 t=25 p=6.999765361 mass=0 ec=5.48532563e-05 I=1.0009132e-07 q=0 gas=0 susp=0
+N Fru 29.970724
+# script 328
+ERR Add solvent to the receiving vessel first.
+V A v=18.63 t=25 p=6.624591612 mass=0 ec=121.9586537 I=2.908199791 q=0 gas=0 susp=0
+N Ca 18.059922
+N Cl 36.119844
+V B v=36.72 t=25 p=5.974239317 mass=0 ec=0.004967225563 I=5.487842403e-05 q=0 gas=0 susp=0
+N Gly 8.441928
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 329
+V A v=67.33 t=25.00150524 p=7.267755834 mass=128.6853969 ec=36.52542661 I=0.5041067169 q=-8.780949051 gas=0 susp=1
+N Na 3.359394
+N NO3 11.475216
+N SO4 9.770226
+N N 19.540452
+N Co 5.737608
+S CoHyd 1.384458277
+E Ni 1.945717547
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Al 5.737158105
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 330
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=15.94 t=25 p=9.474164017 mass=0 ec=45.91501231 I=1.373918564 q=0 gas=0 susp=0
+N Na 10.95078
+N Cit 3.65026
+V B v=31.33 t=25 p=6.999765361 mass=0 ec=13.37786396 I=0.1229001301 q=0 gas=0 susp=0
+N K 3.850457
+N MnO4 3.850457
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 331
+ERR Add solvent to the receiving vessel first.
+ERR Add solvent to the receiving vessel first.
+V A v=54.98 t=23.31288854 p=5.638332371 mass=273.2427291 ec=56.93521195 I=1.567836839 q=-387.7258827 gas=0 susp=1
+N Na 53.357535
+N Al 3.505668
+N Cl 10.517004
+N Cit 17.785845
+S AlHyd 3.503111911
+V B v=16.01 t=25 p=-0.149679718 mass=0 ec=395.4920572 I=1.961245706 q=0 gas=0 susp=0
+N SO4 30.297324
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 332
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Pb 0.9353281853
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 333
+V A v=17.32 t=25 p=13.79271329 mass=0 ec=123.6794715 I=0.8479 q=0 gas=0 susp=0
+N Li 14.685628
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=20.64 t=25 p=8.977701408 mass=0 ec=24.62535593 I=0.2947000014 q=0 gas=0 susp=0
+N K 6.082608
+N Ac 6.082608
+# script 334
+V A v=49.65 t=24.99997269 p=8.506636647 mass=0 ec=7.642443767 I=0.105939581 q=-0.005667973638 gas=0 susp=0
+N Fru 1.414842
+N Na 5.2599
+N Bz 5.2599
+V B v=21.91 t=25 p=8.462153183 mass=0 ec=21.33840749 I=0.2767000047 q=0 gas=0 susp=0
+N Na 6.062497
+N Fm 6.062497
+V C v=27 t=25 p=6.401457092 mass=0 ec=9.269538354 I=0.1787958655 q=0 gas=0 susp=0
+N Mn 2.1735
+N SO4 2.1735
+# script 335
+ERR Transfer volume (mL) must be between 0 and 0.
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Mg 5.805389837
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 336
+V A v=33.9 t=24.9765159 p=4.921809541 mass=0.01172467005 ec=29.96012258 I=0.5364503269 q=-0.2051310543 gas=0 susp=1
+N K 4.785033
+N Cu 9.253269
+N SO4 9.253269
+N SCN 4.785033
+S CuHyd 0.0001201790698
+V B v=4.19 t=25 p=12.46269674 mass=0 ec=56.82791638 I=1.634284583 q=0 gas=0 susp=0
+N Na 3.589992
+N P 1.196664
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Zn 2.61394922
+# script 337
+V A v=6.8 t=25 p=5.434200655 mass=0 ec=43.28206562 I=0.7406029513 q=0 gas=0 susp=0
+N Cl 4.3656
+N Co 2.1828
+V B v=31.89 t=25 p=11.97043798 mass=0 ec=2.643003801 I=0.01039045277 q=0 gas=0 susp=0
+N N 156.286512
+V C v=16.17 t=25 p=4.418128592 mass=0 ec=82.498565 I=1.632511177 q=0 gas=0 susp=0
+N Cu 12.777534
+N Cl 25.555068
+# script 338
+V A v=19.2 t=25 p=6.956747538 mass=0 ec=28.00382271 I=0.4503000969 q=0 gas=0 susp=0
+N Sr 2.88192
+N Cl 5.76384
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=60.11 t=24.97262122 p=5.535602271 mass=6.009142848 ec=48.8710671 I=0.8523623572 q=-6.879308887 gas=0 susp=1
+N Na 10.463792
+N Sr 13.159152
+N Cu 0.575598
+N Cl 26.318304
+N NO3 1.151196
+N Fm 10.463792
+S CuHyd 0.06159433013
+# script 339
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=29.61 t=25 p=5.779593669 mass=0 ec=33.29111654 I=0.7988583952 q=0 gas=0 susp=0
+N Fe 23.329719
+N SO4 23.329719
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 340
+ERR Transfer volume (mL) must be between 0 and 0.
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=25.54 t=25 p=7.40390169 mass=0 ec=55.23068311 I=0.835049762 q=0 gas=0 susp=0
+N K 22.848084
+N SO4 11.424042
+V B v=30.19 t=25 p=6.999765361 mass=0 ec=5.949486586 I=0.05150012217 q=0 gas=0 susp=0
+N Ag 1.554785
+N NO3 1.554785
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 341
+ERR Add solvent to the receiving vessel first.
+V A v=4.92 t=25 p=7.389428519 mass=0 ec=50.04269296 I=0.7431445814 q=0 gas=0 susp=0
+N K 3.7884
+N SO4 1.8942
+V B v=12.82 t=25 p=5.192694858 mass=0 ec=15.04807201 I=0.124500002 q=0 gas=0 susp=0
+N Cl 1.59609
+N N 1.59609
+V C v=3.1 t=25 p=6.999765361 mass=0 ec=78.54926074 I=0.9329001366 q=0 gas=0 susp=0
+N K 2.89199
+N SCN 2.89199
+# script 342
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=35.1 t=25 p=6.999765361 mass=0 ec=27.87874533 I=0.3172001367 q=0 gas=0 susp=0
+N Na 11.13372
+N NO3 11.13372
+E Cu 0.3745318352
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 343
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Pb 0.5361969112
+E MnO2 0.8477403177
+# script 344
+ERR Transfer volume (mL) must be between 0 and 11.62.
+V A v=11.62 t=25 p=12.78577403 mass=0 ec=46.08305748 I=0.6365541322 q=0 gas=0 susp=0
+N Na 5.5776
+N S 2.7888
+V B v=1.83 t=25 p=6.999765361 mass=0 ec=5.48532563e-05 I=1.0009132e-07 q=0 gas=0 susp=0
+N Caf 0.085461
+E Cu 4.628143392
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 345
+ERR Add solvent to the receiving vessel first.
+V A v=9 t=25 p=12.27637508 mass=0 ec=31.13362392 I=0.7289541181 q=0 gas=0 susp=0
+N Na 3.5127
+N P 1.1709
+V B v=24.23 t=25 p=4.345346529 mass=0 ec=77.91927807 I=1.784940123 q=0 gas=0 susp=0
+N Cu 14.41685
+N NO3 28.8337
+V C v=16.56 t=25 p=6.999765361 mass=0 ec=8.698417247 I=0.08220012636 q=0 gas=0 susp=0
+N Na 1.361232
+N Cl 1.361232
+# script 346
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Ag 2.624504023
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 347
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=66.68 t=24.94425588 p=2.136742292 mass=0 ec=41.22619847 I=0.7680538959 q=-15.53713482 gas=0 susp=0
+N Fe3 16.7067
+N Cl 50.1201
+N Bz 0.698819
+V B v=35.12 t=25 p=2.733412405 mass=0 ec=0.7302897829 I=0.001940318349 q=0 gas=0 susp=0
+N Sal 0.182624
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 348
+V A v=22.31 t=25 p=6.088087345 mass=0 ec=5.258623801 I=0.09492456247 q=0 gas=0 susp=0
+N SO4 0.885707
+N Ni 0.885707
+V B v=6.19 t=25 p=-0.4549438039 mass=0 ec=708.007449 I=3.8914 q=0 gas=0 susp=0
+N Cl 24.087766
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 349
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Ni 1.722522277
+# script 350
+V A v=23.32 t=25 p=8.197693895 mass=0 ec=7.46896345 I=0.1106979799 q=0 gas=0 susp=0
+N Na 1.721016
+N Ox 0.860508
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 351
+V A v=6.55 t=25 p=5.961867691 mass=0 ec=31.23956617 I=0.7387677363 q=0 gas=0 susp=0
+N SO4 4.906605
+N Ni 4.906605
+V B v=2.6 t=25 p=4.42595981 mass=0 ec=44.51449145 I=0.7514488091 q=0 gas=0 susp=0
+N NO3 1.3026
+N Pb 0.6513
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 352
+V A v=24.2 t=25 p=11.45162961 mass=0 ec=38.55248582 I=0.6810832802 q=0 gas=0 susp=0
+N Na 22.03168
+N C 11.01584
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=4.4 t=25 p=4.910762292 mass=0 ec=0.004842969214 I=1.233178569e-05 q=0 gas=0 susp=0
+N B 1.15324
+# script 353
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=38.81 t=25 p=2.02903771 mass=0 ec=29.12801413 I=0.5620368009 q=0 gas=0 susp=0
+N Fe3 3.799499
+N NO3 11.398497
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 354
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Zn 1.960844295
+V B v=8.28 t=25 p=5.965221779 mass=0 ec=28.96119488 I=0.6734625675 q=0 gas=0 susp=0
+N SO4 5.277672
+N Ni 5.277672
+V C v=50.71 t=25.00000097 p=1.989169497 mass=0 ec=34.37641544 I=0.2870272099 q=0.0002051097664 gas=0 susp=0
+N K 13.843644
+N Br 13.843644
+N Cit 7.834725
+E MnO2 2.230350714
+# script 355
+V A v=22.53 t=25 p=14.58604739 mass=0 ec=511.4504657 I=5.2684 q=0 gas=0 susp=0
+N Na 118.697052
+V B v=20.42 t=25 p=2.046262111 mass=0 ec=3.626226077 I=0.009968917307 q=0 gas=0 susp=0
+N Lac 12.158068
+V C v=29.23 t=25 p=1.258877945 mass=0 ec=23.00894429 I=0.06881515708 q=0 gas=0 susp=0
+N Lac 1.808064
+N Ox 3.565835
+# script 356
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=26.89 t=25 p=6.999765361 mass=0 ec=42.27373706 I=0.5180001366 q=0 gas=0 susp=0
+N Na 13.92902
+N NO3 13.92902
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=65.51 t=25.00000072 p=13.1258984 mass=0 ec=39.10963401 I=0.3288884985 q=0.000196986592 gas=0 susp=0
+N Fru 8.320123
+N Li 18.35877
+N Ox 3.186715539
+# script 357
+ERR Transfer volume (mL) must be between 0 and 0.
+ERR Transfer volume (mL) must be between 0 and 21.85.
+V A v=38.95 t=25 p=5.318265557 mass=0 ec=78.00618109 I=1.472127594 q=0 gas=0 susp=0
+N Cl 58.90798
+N Co 29.45399
+V B v=24.84 t=25 p=7.771071139 mass=0 ec=34.82387691 I=0.5565977112 q=0 gas=0 susp=0
+N Na 16.223004
+N C 16.223004
+V C v=21.85 t=25 p=1.102211329 mass=0 ec=31.87600047 I=0.101335782 q=0 gas=0 susp=0
+N P 21.402075
+# script 358
+V A v=25.57 t=25.67642904 p=2.151494761 mass=0 ec=34.99092171 I=0.6324460557 q=72.29849421 gas=0 susp=0
+N Fe 1.801158301
+N Fe3 1.425775699
+N NO3 9.680802
+N Pb 0.9005791506
+V B v=23.9 t=25.00034772 p=2.937447775 mass=0 ec=134.6766591 I=1.899521988 q=0.03473824461 gas=0 susp=0
+N NO3 43.06334
+N N 40.65278
+N Cr 0.80352
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 359
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=63.74 t=25.00000003 p=1.735858269 mass=0 ec=30.17553545 I=0.3923328755 q=6.661472652e-06 gas=0 susp=0
+N Cl 17.993184
+N Tart 24.884496
+N Co 8.996592
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 360
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=8.58 t=48.04655965 p=4.033264209 mass=97.27259041 ec=13.3587818 I=0.2041832138 q=826.551034 gas=0 susp=1
+N Al 1.556593284
+N Fm 1.233804
+S AlHyd 1.247084492
+G H2 2.334889927
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 361
+V A v=83.89 t=24.94498413 p=5.483559184 mass=816.5090856 ec=68.90309978 I=1.396079901 q=-19.29102395 gas=0 susp=1
+N Sr 23.37
+N Mn 4.454208
+N Cl 46.74
+N NO3 39.96744
+N SO4 4.454208
+N Co 19.98372
+S Celestite 4.4452803
+V B v=62.26 t=24.93052208 p=1.807765659 mass=0 ec=62.23992218 I=1.530560867 q=-0.7228678479 gas=0 susp=0
+N K 0.081104
+N Fe3 16.31048
+N NO3 48.93144
+N Glc 15.341325
+N IO3 0.081104
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 362
+V A v=3.36 t=25 p=6.818679998 mass=0 ec=45.88994642 I=0.8183999728 q=0 gas=0 susp=0
+N Ca 0.916608
+N Cl 1.833216
+V B v=60.62 t=24.99897047 p=11.2009799 mass=0 ec=60.28843424 I=0.6151399865 q=-0.2608736298 gas=0 susp=0
+N K 37.158205
+N Cl 37.158205
+N N 8.701557
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Cu 0.5507821106
+# script 363
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Ni 2.864055339
+V C v=8.68 t=25 p=6.329845533 mass=0 ec=28.32307201 I=0.6584405756 q=0 gas=0 susp=0
+N Mn 4.897256
+N SO4 4.897256
+# script 364
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=24.39 t=25 p=4.333273673 mass=0 ec=81.37936766 I=1.889938389 q=0 gas=0 susp=0
+N Cu 15.3657
+N NO3 30.7314
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Ni 2.339290886
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 365
+V A v=14.61 t=27.8201026 p=5.02523098 mass=104.9898157 ec=32.62701766 I=0.6357022873 q=190.098991 gas=0 susp=0.6105688552
+N Ca 6.773107397
+N C 6.773107397
+N Ac 13.759698
+S CaC 1.048985539
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Al 8.357423467
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 366
+V A v=11.34 t=25 p=6.999765361 mass=0 ec=63.32886497 I=0.9069001366 q=0 gas=0 susp=0
+N Li 10.284246
+N Cl 10.284246
+V B v=54.75 t=24.9999428 p=9.022459582 mass=0 ec=63.94255529 I=0.8342038552 q=-0.01309013487 gas=0 susp=0
+N Na 19.864284
+N K 25.808377
+N Cl 25.808377
+N Ac 19.864284
+V C v=61.13 t=25.05790838 p=12.97405321 mass=0 ec=28.99661497 I=0.1922732259 q=14.79694538 gas=0 susp=0
+N Li 11.75265
+N Cl 4.006872
+N N 4.006872
+# script 367
+V A v=15.73 t=25 p=6.526351825 mass=0.0006567824756 ec=65.74886732 I=0.7913000459 q=0 gas=0 susp=1
+N Ag 12.447149
+N NO3 12.447149
+S AgO 2.834135133e-06
+V B v=26.78 t=25 p=6.789800447 mass=0 ec=54.94587671 I=1.024199947 q=0 gas=0 susp=0
+N Ca 9.142692
+N Cl 18.285384
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 368
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=3.23 t=25 p=6.999765361 mass=0 ec=45.38273075 I=0.6027001366 q=0 gas=0 susp=0
+N Li 1.946721
+N Cl 1.946721
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=15.78 t=25 p=6.999765361 mass=0 ec=45.38273075 I=0.6027001366 q=0 gas=0 susp=0
+N Li 9.510606
+N Cl 9.510606
+# script 369
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=51.39 t=25.00002555 p=7.123157082 mass=0 ec=12.99584856 I=0.1428027843 q=0.005487660986 gas=0 susp=0
+N K 7.33863
+N Ac 7.33863
+N MP 0.368298
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 370
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=79.69 t=25.00000374 p=5.802400488 mass=0 ec=34.97275344 I=0.469834938 q=0.0001795079378 gas=0 susp=0
+N K 13.413848
+N Mg 4.732762
+N Cl 22.879372
+N NO3 7.65094
+N Co 3.82547
+V C v=34.56 t=25 p=11.46612756 mass=0 ec=42.38875645 I=0.7607385248 q=0 gas=0 susp=0
+N Na 36.211968
+N C 18.105984
+# script 371
+V A v=14.89 t=25 p=1.565238759 mass=0 ec=10.97611422 I=0.03218382839 q=0 gas=0 susp=0
+N P 2.029507
+V B v=22.28 t=25 p=6.323586813 mass=0 ec=32.87716023 I=0.7902803871 q=0 gas=0 susp=0
+N Mn 17.226896
+N SO4 17.226896
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 372
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=7.64 t=25 p=2.217220594 mass=0 ec=2.473577195 I=0.006676369395 q=0 gas=0 susp=0
+N Tart 0.352204
+# script 373
+V A v=31.11 t=25 p=5.52459568 mass=0 ec=23.51651361 I=0.529357994 q=0 gas=0 susp=0
+N Zn 14.708808
+N SO4 14.708808
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=27.51 t=25 p=6.999765361 mass=0 ec=46.07846469 I=0.5478001366 q=0 gas=0 susp=0
+N Na 15.069978
+N Cl 15.069978
+# script 374
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Fe 3.199928373
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=18.51 t=25 p=6.999765361 mass=0 ec=61.63374833 I=0.6340001366 q=0 gas=0 susp=0
+N K 11.73534
+N Cl 11.73534
+# script 375
+V A v=19.9 t=25 p=6.743160417 mass=0 ec=29.29050865 I=0.6887692039 q=0 gas=0 susp=0
+N Mg 14.89714
+N SO4 14.89714
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 376
+ERR Transfer volume (mL) must be between 0 and 0.
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=39.95 t=24.95458387 p=-0.2289886589 mass=0 ec=480.2794434 I=2.413411435 q=-7.584084249 gas=0 susp=0
+N K 4.019064
+N NO3 96.404332
+N P 2.009532
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 377
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=28.69 t=25.0064342 p=3.579024615 mass=0 ec=55.28283881 I=1.138201599 q=0.7774476533 gas=0 susp=0
+N Al 4.50546
+N Fe 0.01315579795
+N Cl 19.198298
+N N 5.681918
+N Urea 7.2663
+E Fe 3.611161509
+G H2 0.01315579795
+V C v=33.91 t=25 p=2.146311099 mass=0 ec=37.26287483 I=0.6826303202 q=0 gas=0 susp=0
+N Fe3 7.158401
+N Cl 21.475203
+# script 378
+V A v=21.86 t=24.57055913 p=5.6727911 mass=34.2509241 ec=14.40080564 I=0.2869717229 q=-39.24007337 gas=0 susp=1
+N Na 3.704058
+N Cu 0.430896
+N NO3 0.861792
+N Cit 1.234686
+S CuHyd 0.3510754828
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=7.69 t=25 p=6.999765361 mass=0 ec=9.002922553 I=0.07960012606 q=0 gas=0 susp=0
+N K 0.612124
+N MnO4 0.612124
+# script 379
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=91.4 t=25.24779361 p=11.08204674 mass=0 ec=40.15075356 I=0.7184610154 q=-2.299541564 gas=0 susp=0
+N Na 43.014375
+N K 5.92272
+N P 7.65336
+N Cr6 5.92272
+N F 20.054295
+# script 380
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Cu 0.1668082964
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 381
+V A v=12.93 t=25 p=6.999765361 mass=0 ec=32.59416233 I=0.3100001367 q=0 gas=0 susp=0
+N K 4.0083
+N NO3 4.0083
+E Al 8.642798903
+V B v=46.96 t=25.03674794 p=2.372669646 mass=0 ec=71.03429686 I=1.446050995 q=7.21335581 gas=0 susp=0
+N Ca 17.745928
+N Fe3 5.257932
+N Cl 35.491856
+N NO3 15.773796
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 382
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Ni 3.511492001
+V B v=25.1 t=25.11962963 p=7.142823899 mass=0 ec=3.456547108 I=0.05098962138 q=12.55130181 gas=0 susp=0
+N Na 0.9666
+N P 0.51296
+N S 0.22682
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 383
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=17.75 t=25 p=9.152609804 mass=0 ec=38.7233183 I=0.660700001 q=0 gas=0 susp=0
+N Na 11.727425
+N Ac 11.727425
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 384
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=33.57 t=25.6082844 p=6.486738334 mass=186.7683704 ec=71.89608175 I=0.8671107682 q=85.35604821 gas=0 susp=1
+N K 1.303158
+N Ag 29.108907
+N Cl 1.303158
+N NO3 29.108907
+S AgO 6.736140062e-06
+S AgCl 1.303145474
+E Ag 2.357511032
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 385
+V A v=8.77 t=25 p=6.999765361 mass=0 ec=17.00334111 I=0.1605001324 q=0 gas=0 susp=0
+N K 1.407585
+N MnO4 1.407585
+V B v=32.81 t=25 p=4.814888714 mass=0 ec=73.09077313 I=0.7808000009 q=0 gas=0 susp=0
+N Cl 25.618048
+N N 25.618048
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 386
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=58.89 t=25 p=2.92324354 mass=0 ec=61.2345148 I=1.111857349 q=4.577260213e-07 gas=0 susp=0
+N NO3 43.587752
+N Pb 21.793876
+N Sal 0.17576
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 387
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Cu 2.116576968
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=18.93 t=25 p=6.035473055 mass=0 ec=101.0784143 I=2.408098772 q=0 gas=0 susp=0
+N Mg 15.195111
+N Cl 30.390222
+# script 388
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Zn 1.095136127
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 389
+V A v=17.26 t=24.99972963 p=3.8546493 mass=0 ec=10.38092636 I=0.1108518452 q=-0.01950605487 gas=0 susp=0
+N K 1.91019
+N Ac 13.72651
+V B v=39.07 t=23.8930691 p=4.440235408 mass=122.4908906 ec=55.81545966 I=1.128365007 q=-180.7757628 gas=0 susp=1
+N Na 30.033506
+N Al 3.981906
+N Cl 11.945718
+N Lac 30.033506
+S AlHyd 1.570396033
+E Ni 2.663009217
+G H2 7.339773414e-11
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+E Zn 3.988987458
+# script 390
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=30.33 t=25 p=3.869437674 mass=0 ec=26.97350461 I=0.5634059808 q=0 gas=0 susp=0
+N Al 14.46741
+N SO4 21.701115
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 391
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=62.99 t=25.04528599 p=10.2932333 mass=1599.495769 ec=66.87794593 I=1.113495612 q=11.92371979 gas=0 susp=1
+N K 64.974836
+N Mg 20.162857
+N SO4 20.162857
+N C 32.487418
+S MgHyd 2.178700378
+S MgC 17.46452334
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 392
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 393
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=31.27 t=25 p=7.917720456 mass=0 ec=14.68557301 I=0.2037498779 q=0 gas=0 susp=0
+N Na 6.766828
+N C 6.766828
+# script 394
+ERR Transfer volume (mL) must be between 0 and 0.
+V A v=13.77 t=25 p=6.999765361 mass=0 ec=5.48532563e-05 I=1.0009132e-07 q=0 gas=0 susp=0
+N Glc 0.286416
+V B v=17.42 t=25.15017041 p=6.07061388 mass=0 ec=26.2364862 I=0.5280476295 q=10.9347484 gas=0 susp=0
+N Mg 5.061997
+N NO3 2.702952
+N SO4 5.061997
+N Co 1.351476
+V C v=5.81 t=25 p=2.392456292 mass=0 ec=81.64697142 I=2.388940781 q=0 gas=0 susp=0
+N NO3 6.972
+N Cr 2.324
+# script 395
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=16.39 t=25 p=7.352154152 mass=0 ec=39.15905998 I=0.5576930028 q=0 gas=0 susp=0
+N K 8.762094
+N SO4 4.381047
+V C v=49.45 t=33.20648754 p=7.386321835 mass=563.0301833 ec=29.88631291 I=0.3427290532 q=1696.289181 gas=0 susp=1
+N K 11.39472
+N Cr 5.465254785
+N Cr6 5.929465215
+S CrHyd 5.465251245
+G O2 13.15453159
+# script 396
+ERR Add solvent to the receiving vessel first.
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=21.75 t=24.99999941 p=5.970941259 mass=0 ec=25.73375009 I=0.5835993568 q=-5.372487599e-05 gas=0 susp=0
+N Fru 1.30445
+N SO4 10.834
+N Ni 10.834
+# script 397
+ERR Add solvent to the receiving vessel first.
+V A v=29.13 t=24.99991418 p=3.949933187 mass=0 ec=0.04440050947 I=0.0001136174064 q=-0.01044923743 gas=0 susp=0
+N C 0.76117
+N Van 0.747551
+V B v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V C v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+# script 398
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=43.42 t=25.00008781 p=4.421372788 mass=0 ec=189.4630982 I=2.95786194 q=0.01593712363 gas=0 susp=0
+N NO3 123.384188
+N N 113.289792
+N Pb 5.047198
+V C v=20.95 t=25 p=7.144314143 mass=0 ec=23.81505946 I=0.2847000977 q=0 gas=0 susp=0
+N K 5.964465
+N IO3 5.964465
+# script 399
+V A v=0 t=25 p=nan mass=0 ec=0 I=0 q=0 gas=0 susp=0
+V B v=9.63 t=25 p=6.883078129 mass=0 ec=27.06955547 I=0.4518000302 q=0 gas=0 susp=0
+N Ca 1.450278
+N NO3 2.900556
+V C v=27.29 t=26.73232653 p=5.345274388 mass=1257.998468 ec=79.37631185 I=1.564924011 q=197.6102984 gas=0 susp=1
+N Ba 14.235648
+N Fe 5.390115
+N Cl 28.471296
+N SO4 5.390115
+S Barite 5.390112976

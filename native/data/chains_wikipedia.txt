@@ -1,0 +1,138 @@
+# Decay data of chain members, from Wikipedia "Decay chain" (stored copy retrieved 2026-11-09).
+# nuclide | mode(branch %) ; ... | half-life | MeV per mode | product per mode
+U-238 | a | 4.463e9 y | 4.270 | Th-234
+Th-234 | b- | 24.11 d | 0.195 | Pa-234m
+Pa-234m | b- 99.84; IT 0.16 | 1.16 min | 2.273; 0.079 | U-234; Pa-234
+U-234 | a | 2.455e5 y | 4.858 | Th-230
+Th-230 | a | 7.54e4 y | 4.770 | Ra-226
+Ra-226 | a | 1600 y | 4.871 | Rn-222
+Rn-222 | a | 3.8215 d | 5.590 | Po-218
+Po-218 | a 99.98; b- 0.02 | 3.097 min | 6.115; 0.257 | Pb-214; At-218
+Pb-214 | b- | 27.06 min | 1.018 | Bi-214
+Bi-214 | b- 99.979; a 0.021 | 19.9 min | 3.269; 5.621 | Po-214; Tl-210
+Po-214 | a | 163.5 us | 7.833 | Pb-210
+Pb-210 | b- | 22.2 y | 0.0635 | Bi-210
+Bi-210 | b- | 5.012 d | 1.161 | Po-210
+Po-210 | a | 138.376 d | 5.407 | Pb-206
+Tl-210 | b- | 1.30 min | 5.481 | Pb-210
+Th-232 | a | 1.40e10 y | 4.082 | Ra-228
+Ra-228 | b- | 5.75 y | 0.046 | Ac-228
+Ac-228 | b- | 6.15 h | 2.123 | Th-228
+Th-228 | a | 1.9125 y | 5.520 | Ra-224
+Ra-224 | a | 3.632 d | 5.789 | Rn-220
+Rn-220 | a | 55.6 s | 6.405 | Po-216
+Po-216 | a | 0.144 s | 6.906 | Pb-212
+Pb-212 | b- | 10.627 h | 0.569 | Bi-212
+Bi-212 | b- 64.06; a 35.94 | 60.55 min | 2.252; 6.207 | Po-212; Tl-208
+Po-212 | a | 294.4 ns | 8.954 | Pb-208
+Tl-208 | b- | 3.053 min | 4.999 | Pb-208
+Ac-227 | b- 98.62; a 1.38 | 21.772 y | 0.045; 5.042 | Th-227; Fr-223
+Th-227 | a | 18.693 d | 6.147 | Ra-223
+Fr-223 | b- 99.994; a 0.006 | 22.00 min | 1.149; 5.561 | Ra-223; At-219
+Ra-223 | a | 11.435 d | 5.979 | Rn-219
+Rn-219 | a | 3.96 s | 6.946 | Po-215
+Po-215 | a | 1.781 ms | 7.526 | Pb-211
+Pb-211 | b- | 36.16 min | 1.366 | Bi-211
+Bi-211 | a 99.724; b- 0.276 | 2.14 min | 6.750; 0.573 | Tl-207; Po-211
+Po-211 | a | 516 ms | 7.595 | Pb-207
+Tl-207 | b- | 4.77 min | 1.418 | Pb-207
+Pa-231 | a | 3.27e4 y | 5.150 | Ac-227
+Am-241 | a | 432.6 y | 5.638 | Np-237
+Np-237 | a | 2.144e6 y | 4.957 | Pa-233
+Pa-233 | b- | 26.98 d | 0.570 | U-233
+U-233 | a | 1.592e5 y | 4.909 | Th-229
+Th-229 | a | 7920 y | 5.168 | Ra-225
+Pu-240 | a | 6561 y | 5.256 | U-236
+Cf-252 | a | 2.645 y | 6.217 | Cm-248
+Cm-248 | a | 3.48e5 y | 5.162 | Pu-244
+Pu-244 | a | 8.13e7 y | 4.666 | U-240
+# Superheavy chain members, from the Wikipedia "Isotopes of <element>" pages (stored copies 2026)
+Lv-290 | a | 8.3 ms | 10.8 | Fl-286
+Lv-293 | a | 57 ms | 10.7 | Fl-289
+Fl-286 | a 55; SF 45 | 105 ms | 10.2; 200 | Cn-282; SF
+Fl-289 | a | 1.9 s | 9.9 | Cn-285
+Cn-282 | SF | 0.83 ms | 200 | SF
+Cn-285 | a | 28 s | 9.3 | Ds-281
+Ds-281 | SF 90; a 10 | 14 s | 200; 9.0 | SF; Hs-277
+Hs-277 | SF | 18 ms | 200 | SF
+Hs-269 | a | 13 s | 9.35 | Sg-265
+Ts-294 | a | 51 ms | 11.0 | Mc-290
+Og-294 | a | 0.69 ms | 11.7 | Lv-290
+Mc-290 | a | 650 ms | 10.0 | Nh-286
+Nh-286 | a | 9.5 s | 9.7 | Rg-282
+Rg-282 | a | 100 s | 9.2 | Mt-278
+Mt-278 | a | 4.5 s | 9.6 | Bh-274
+Bh-274 | a | 57 s | 8.9 | Db-270
+Db-270 | a 13; SF 87 | 1 h | 8.3; 200 | Lr-266; SF
+Bh-270 | a | 2.4 min | 8.9 | Db-266
+Db-266 | SF | 11 min | 200 | SF
+Db-268 | a 51; SF 49 | 16 h | 8.13; 200 | Lr-264; SF
+Sg-265 | a | 9.2 s | 8.98 | Rf-261
+Sg-269 | a 87; SF 13 | 13 min | 8.6; 200 | Rf-265; SF
+Rf-261 | SF 82; a 18 | 2.1 s | 200; 8.5 | SF; No-257
+Rf-265 | SF | 1.3 min | 200 | SF
+Rf-267 | SF | 48 min | 200 | SF
+# Decay energies of the superheavy α decays are approximate (Q ≈ 8–12 MeV); about 200 MeV per fission.
+# From "Isotopes of californium / einsteinium / fermium / curium" (stored copies 2026); energies approximate
+Cf-249 | a | 351 y | 6.30 | Cm-245
+Cf-253 | b- 99.7; a 0.31 | 17.81 d | 0.29; 6.1 | Es-253; Cm-249
+Es-254 | a | 275.7 d | 6.6 | Bk-250
+Fm-255 | a | 20.07 h | 7.24 | Cf-251
+Fm-257 | a 99.79; SF 0.21 | 100.5 d | 6.86; 200 | Cf-253; SF
+Cm-244 | a | 18.11 y | 5.90 | Pu-240
+Cm-245 | a | 8250 y | 5.62 | Pu-241
+# 0.1.4.0: nuclides made at accelerators for superheavy chemistry and their decay chains, from the
+# Wikipedia "Isotopes of <element>" pages (stored copies 2026). Half-lives and branches are the page
+# values; α decay energies Q = Eα·A/(A−4) from the published α lines, approximate (±0.2 MeV); EC Q
+# values approximate. 261mRf is the 68–78 s α state used in Rf chemistry (formerly called 261aRf).
+Rf-261m | a | 74 s | 8.41 | No-257
+No-257 | a 85; EC 15 | 24.5 s | 8.35; 2.0 | Fm-253; Md-257
+Md-257 | EC 85; a 15 | 5.52 h | 0.4; 7.56 | Fm-257; Es-253
+Fm-253 | EC 88; a 12 | 3.00 d | 0.33; 7.05 | Es-253; Cf-249
+Db-262 | SF 52; a 48 | 34 s | 200; 8.59 | SF; Lr-258
+Lr-258 | a 97.4; EC 2.6 | 3.92 s | 8.73; 3.0 | Md-254; No-258
+No-258 | SF | 1.23 ms | 200 | SF
+Md-254 | EC | 10 min | 2.7 | Fm-254
+Fm-254 | a | 3.240 h | 7.30 | Cf-250
+Db-263 | SF 56; a 37; EC 7 | 27 s | 200; 8.49; 3.0 | SF; Lr-259; Rf-263
+Lr-259 | a 78; SF 22 | 6.2 s | 8.57; 200 | Md-255; SF
+Md-255 | EC 93; a 7 | 27 min | 1.04; 7.45 | Fm-255; Es-251
+Rf-263 | SF | 11 min | 200 | SF
+Sg-265m | a | 16.4 s | 8.83 | Rf-261m
+Sg-266 | SF | 390 ms | 200 | SF
+Bh-267 | a | 17 s | 8.96 | Db-263
+Hs-270 | a | 7.6 s | 8.96 | Sg-266
+Mt-266 | a | 2.0 ms | 10.62 | Bh-262
+Bh-262 | a 85; SF 15 | 84 ms | 10.21; 200 | Db-258; SF
+Db-258 | a 64; EC 36 | 2.17 s | 9.31; 4.0 | Lr-254; Rf-258
+Rf-258 | SF | 14.7 ms | 200 | SF
+Lr-254 | a 71.7; EC 28.3 | 12.0 s | 8.59; 3.0 | Md-250; No-254
+No-254 | a 90; EC 10 | 51.2 s | 8.23; 1.1 | Fm-250; Md-254
+Ds-271 | SF 75; a 25 | 144 ms | 200; 10.90 | SF; Hs-267
+Hs-267 | a | 52 ms | 10.03 | Sg-263
+Sg-263 | a 87; SF 13 | 940 ms | 9.20; 200 | Rf-259; SF
+Rf-259 | a 85; EC 15 | 2.63 s | 8.91; 3.0 | No-255; Lr-259
+No-255 | EC 70; a 30 | 3.52 min | 2.0; 8.25 | Md-255; Fm-251
+Fm-251 | EC 98.2; a 1.8 | 5.30 h | 1.47; 6.94 | Es-251; Cf-247
+Rg-272 | a | 3.8 ms | 11.16 | Mt-268
+Mt-268 | a | 21 ms | 10.25 | Bh-264
+Bh-264 | a 86; SF 14 | 1.07 s | 9.62; 200 | Db-260; SF
+Db-260 | a 90.4; SF 9.6 | 1.52 s | 9.18; 200 | Lr-256; SF
+Lr-256 | a 85; EC 15 | 27.9 s | 8.56; 3.0 | Md-252; No-256
+Md-252 | EC | 2.3 min | 3.0 | Fm-252
+No-256 | a 99.45; SF 0.55 | 2.91 s | 8.58; 200 | Fm-252; SF
+Fm-252 | a | 25.39 h | 7.15 | Cf-248
+Cn-283 | a 96; SF 4 | 3.81 s | 9.67; 200 | Ds-279; SF
+Ds-279 | SF 87; a 13 | 186 ms | 200; 9.84 | SF; Hs-275
+Hs-275 | a | 600 ms | 9.44 | Sg-271
+Sg-271 | a 73; SF 27 | 31 s | 8.67; 200 | Rf-267; SF
+Fl-288 | a | 653 ms | 10.09 | Cn-284
+Cn-284 | SF 98; a 2 | 121 ms | 200; 9.75 | SF; Ds-280
+Ds-280 | SF | 360 us | 200 | SF
+Mc-288 | a | 193 ms | 10.61 | Nh-284
+Nh-284 | a | 0.90 s | 10.14 | Rg-280
+Rg-280 | a 87; EC 13 | 3.9 s | 9.89; 4.0 | Mt-276; Ds-280
+Mt-276 | a | 620 ms | 9.89 | Bh-272
+Bh-272 | a | 8.8 s | 9.15 | Db-268
+Lr-264 | SF | 4.8 h | 200 | SF
+Lv-292 | a | 16 ms | 10.81 | Fl-288

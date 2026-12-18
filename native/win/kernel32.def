@@ -1,0 +1,10 @@
+LIBRARY kernel32.dll
+EXPORTS
+LoadLibraryExW
+GetProcAddress
+FreeLibrary
+FindFirstFileW
+FindNextFileW
+FindClose
+MultiByteToWideChar
+WideCharToMultiByte

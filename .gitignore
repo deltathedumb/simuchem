@@ -1,0 +1,7 @@
+build/
+test/shots/
+*.so
+*.dll
+*.class
+*.zip
+__pycache__/

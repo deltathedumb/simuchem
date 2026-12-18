@@ -1,0 +1,15 @@
+# Values checked against fetched sources (replacing recalled values in elements_chem.py)
+CODATA key values (codata.info/resources/databases/key1.html), ΔfH° kJ/mol: Li+ -278.47, Na+ -240.34, K+ -252.14, Rb+ -251.12, Cs+ -258.00, Mg2+ -467.0, Ca2+ -543.0, Cd2+ -75.92, Hg2+ 170.21, Sn2+ -8.9, UO2 2+ -1019.0, Zn2+ -153.39, Ag+ 105.79, Cl- -167.080, F- -335.35, Br- -121.41, I- -56.78
+OpenStax/pressbooks appendix: Sr2+ -545.8, Ba2+ -537.6
+Wikipedia Radium sulfate: Ksp 3.66e-11 (log -10.44)
+IUPAC Powell 2005 Hg(II): HgCl+ 7.31, HgCl2 14.00, HgCl3- 14.92 (step 0.92), HgCl4 2- 15.53 (step 0.61), Hg(OH)2 *β2 -5.98, HgOHCl 4.27, HgO *Ks 2.37
+Cruywagen & Kriek 2007 (I = 1.0 M) Pd(II): PdCl+ 4.47, PdCl2 7.80, PdCl3- 10.18, PdCl4 2- 11.53
+COST compilation (equilibriumdata.github.io/docs/COST/*.pdf): see hydrolysis_cost.txt. Recalled values confirmed: Pu4+ hydrolysis 0.6 (NEA), PuO2(am,hyd) *Ks -2.3 (NEA 58.3 OH form), NpO2+ hydrolysis -11.3 (NEA 2020), UO2OH+ -5.25 (NEA 2020). Corrected: schoepite 5.35 (was 5.0), NpO2OH(am) 5.21 (was 5.3), Nb(OH)5 pKa 4.95 (was 9.6 by analogy with Ta), H2SeO3 pK1 2.64 (was 2.62), SeO3 2- pK2 8.36 (was 8.50).
+Chlorine: Henry 6.1e-4 mol/(m3 Pa) (Aieta & Roberts 1986 via henrys-law.org); hydrolysis Kac 4.2e-4 (Wikipedia Chlorine); HOCl pKa 7.53 (Wikipedia Hypochlorous acid)
+Bromine: Henry 7.2e-3 mol/(m3 Pa) (Burkholder 2019 via henrys-law.org); hydrolysis Kac 7.2e-9 (Wikipedia Bromine); HOBr pKa 8.65 (Wikipedia Hypobromous acid); Br3- K = 16.73 at 25 °C (J. Solution Chem., doi 10.1007/BF00646261)
+Iodine: 1 g dissolves in 3450 mL at 20 °C; I3- K ≈ 700 at 20 °C (Wikipedia Iodine; chemistry module uses 10^2.87)
+Arsenic trioxide: 20 g/L at 25 °C (Wikipedia, citation needed)
+Radon: Henry 9.1e-5 mol/(m3 Pa) (Abraham & Matteoli 1988 via henrys-law.org)
+CdCl+ 1.98, CdCl2 2.64, CdCl3- 2.3 (IUPAC Powell 2011, Im = 0)
+Actinide potentials (IUPAC, Kihara et al. 1999, Pure Appl. Chem. 71, 1771; values favoured in the text): UO2 2+/U4+ 0.273, U4+/U3+ -0.573; NpO2 2+/NpO2+ 1.161, NpO2+/Np4+ 0.684, Np4+/Np3+ 0.218; PuO2 2+/PuO2+ 0.940, PuO2+/Pu4+ 1.035, Pu4+/Pu3+ 1.026, PuO2 2+/Pu4+ 1.000
+Ra/barite partition coefficient 1.8 ± 0.1 in dilute solution (Rosenberg, Metz & Ganor 2011)
