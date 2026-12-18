@@ -17,7 +17,7 @@
 #include <math.h>
 #include <stddef.h>
 
-#define VITRA_VERSION "0.2.0.0-indev3"
+#define VITRA_VERSION "0.2.0.0-indev4"
 #define VITRA_ABI 5
 
 #if defined(_WIN32)

@@ -32,6 +32,8 @@ static const Bottle B[] = {
   {"H2O2", "bench", "3 %", .88, 1.0, 3, 0, 1, 0, "Colourless", "Irritant"},
   {"Et", "conc", "Absolute ethanol (99.8 %)", 17.1, .789, 99.8, 0, 1, 0, "Colourless", "Flammable"},
   {"Et", "conc", "Ethanol 95 %", 16.3, .812, 95, 0, 1, 0, "Colourless", "Flammable"},
+  /* glycerol mixes with water with a little heat (about −5.8 kJ/mol at infinite dilution) */
+  {"Glyc", "conc", "Glycerol, 99.5 %", 13.66, 1.261, 99.5, 0, 1, -5.8, "Colourless, viscous, sweet-tasting; hygroscopic", "Low hazard"},
   /* solids that are only liquids in older versions */
   {"NaOH", "solid", "Pellets (≥ 98 %)", 0, 0, 0, 0, .98, 0, "White pellets; absorb water and CO₂ from the air", "Corrosive; dissolves with much heat"},
   {"KOH", "solid", "Pellets (≈ 85 %, rest water)", 0, 0, 0, 0, .85, 0, "White pellets; deliquescent", "Corrosive; dissolves with much heat"},

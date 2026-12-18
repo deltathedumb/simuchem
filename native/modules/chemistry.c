@@ -86,6 +86,15 @@ VITRA_EXPORT void vitra_module_init(VitraHost *host) {
   { AcidRow r[] = {{"HB", "B(OH)₃", 9.24, -13.49, NAN}}; acid("B", r, 1); }
   { AcidRow r[] = {{"HGly", "Glycine", 9.6, 0, NAN}, {"H2Gly", "GlyH⁺", 2.34, 0, NAN}}; acid("Gly", r, 2); }
   { AcidRow r[] = {{"HOx", "HC₂O₄⁻", 4.27, 0, NAN}, {"H2Ox", "H₂C₂O₄", 1.25, 0, NAN}}; acid("Ox", r, 2); }
+  /* 0.2.0.0: glycerol, a neutral fully water-miscible solute. With borate it forms the 1:1 and 1:2
+     esters B(OH)₂(C₃H₆O₃)⁻ and B(C₃H₆O₃)₂⁻, which is why boric acid can be titrated in excess glycerol
+     (apparent pKa near 7 instead of 9.24). Constants are estimates by analogy with the 1,2-diols
+     (log K₁ ≈ 1.8–2.3 for B(OH)₄⁻ + diol at I = 0.5 M, IUPAC compilation); glycerol binds a little less. */
+  { int kG = addBasis("Glyc", "Glycerol", 0, 0); species("Glyc", "Glycerol", nu1(kG, 1), 0, 0, 0);
+    species("BGlyc", "B(OH)₂(C₃H₆O₃)⁻", nu2(B("B"), 1, kG, 1), 1.5, 0, NAN);
+    species("BGlyc2", "B(C₃H₆O₃)₂⁻", nu2(B("B"), 1, kG, 2), 2.3, 0, NAN);
+    H->cite("species:BGlyc", "vitra-model", "Borate–glycerol 1:1 ester, log K ≈ 1.5 (estimate by analogy with 1,2-diols; Dawber et al. 1982, J. Chem. Soc. Faraday Trans. 1, 78, 2521)");
+    H->cite("species:BGlyc2", "vitra-model", "Borate–glycerol 1:2 ester, log β₂ ≈ 2.3 (estimate; 1:1 and 1:2 complexes shown by ¹¹B NMR, J. Chem. Soc. Faraday Trans. 1, 82, 3407 (1986))"); }
   /* hydroxo complexes */
   LIG("Cu", "OH", "OH", -7.95, -13.68, -26.9, -39.6);
   LIG("Ca", "OH", "OH", -12.78);
@@ -339,6 +348,7 @@ VITRA_EXPORT void vitra_module_init(VitraHost *host) {
   { Reagent *r = reagent("Starch", "Starch indicator", "(C₆H₁₀O₅)ₙ", "Indicators", NUE(), 0, 0, "#e8e2cf", .001); r->dye = di; }
   reagent("EBTind", "Eriochrome Black T", "C₂₀H₁₂N₃NaO₇S", "Indicators", NU("EBT:1"), 461.38, 0, "#3b3f8f", .002);
   reagent("Et", "Ethanol", "C₂H₅OH", "Solvents", NU("Et:1"), 46.07, 0, "#8bd1e0", 17.13);
+  reagent("Glyc", "Glycerol", "C₃H₅(OH)₃", "Organics", NU("Glyc:1"), 92.094, 0, "#e9f3f7", 13.7);
   reagent("Fru", "Fructose", "C₆H₁₂O₆", "Organics", NU("Fru:1"), 180.16, 1, NULL, 1);
   for (int i = 0; i < NPR; i++) { const Probe *P = &H->probes[i]; reagent(P->key, P->name, P->formula, "Organics", nu1(probeBasis[i], 1), P->mw, 1, "#d3adff", P->max); }
   reagent("NaBz", "Sodium benzoate", "C₇H₅NaO₂", "Salts", NU("Na:1 Bz:1"), 144.11, 1, NULL, 1);
