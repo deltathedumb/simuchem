@@ -15,7 +15,7 @@ public final class Session {
   private final List<Listener> listeners = new ArrayList<>();
   public boolean playing = true;
   public double speed = 1;
-  private long lastTick = System.nanoTime(), lastSave;
+  private long lastTick = System.nanoTime(), lastSave; private double owed;
   private final Path saveFile;
   public java.util.function.Consumer<String> errorSink = m -> {};
   public java.util.function.IntSupplier modalOpen = () -> 0;
@@ -65,8 +65,11 @@ public final class Session {
 
   /** Live clock: the bench advances in real time (times speed) while no modal dialog is open. */
   private void tick() {
-    long now = System.nanoTime(); double dt = Math.min(.5, (now - lastTick) / 1e9) * speed; lastTick = now;
-    if (!playing || lab == null || modalOpen.getAsInt() > 0 || dt < .01) return;
+    long now = System.nanoTime(); double real = Math.min(.5, (now - lastTick) / 1e9); lastTick = now;
+    if (!playing || lab == null || modalOpen.getAsInt() > 0) { owed = 0; return; }
+    owed += real * speed;                 /* slow motion: small steps accumulate instead of being dropped */
+    if (owed < .01) return;
+    double dt = owed; owed = 0;
     List<double[]> backup = new ArrayList<>();
     for (Vessel v : lab.b) backup.add(v.s.clone());
     for (Pump p : lab.pumps) backup.add(p.s.clone());

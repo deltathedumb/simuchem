@@ -25,7 +25,7 @@
 #endif
 
 static const char *BUILTINS[] = {"chemistry", "thermal", "handling", "kinetics", "redox", "solvents",
-                                 "equipment", "optics", "chromatography", "electrochem", "reference", "elements", "phases"};
+                                 "equipment", "optics", "chromatography", "electrochem", "reference", "elements", "phases", "stockroom"};
 #define NBUILTIN ((int)(sizeof BUILTINS / sizeof *BUILTINS))
 
 /* ---------- tables ---------- */

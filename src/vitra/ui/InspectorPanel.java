@@ -212,8 +212,10 @@ public final class InspectorPanel extends JPanel {
     return "about " + Fmt.time(s);
   }
   private String progressText(Vessel v) {
-    if (v.v() <= 0) return "<html><font color='#9daebf'>Nothing in solution.</font></html>";
     List<String> lines = new ArrayList<>();
+    for (Lab.Job j : app.session.lab.jobs) if (j.vessel() == v.id)   /* clock-driven processes: additions, pours, spins… */
+      lines.add("<b>" + j.label() + "</b> · " + Math.round(100 * j.fraction()) + " %" + (app.session.playing ? "" : " · waiting for the clock"));
+    if (v.v() <= 0) { if (lines.isEmpty()) return "<html><font color='#9daebf'>Nothing in solution.</font></html>"; return "<html>" + String.join("<br>", lines) + "</html>"; }
     try {
       double[] s = Ops.solids(v);
       for (int i = 0; i + 5 < s.length; i += 6) {
@@ -251,7 +253,7 @@ public final class InspectorPanel extends JPanel {
     java.util.List<String> seen = new java.util.ArrayList<>();
     if (v.steam() > 20 && v.t() > 99) seen.add("boiling"); else if (v.bubble() > 2) seen.add("fizzing hard"); else if (v.bubble() > .02) seen.add("bubbling");
     if (v.steam() > 1.5 && v.t() > 45 && !(v.steam() > 20 && v.t() > 99)) seen.add("steaming");
-    for (var g : Sim.cat.gases) if (v.fume(g.index()) > 1e-5) seen.add(g.label() + " escaping");
+    for (var g : Sim.cat.gases) if (!g.id().matches("N2|O2|Ar") && v.fume(g.index()) > (g.id().equals("CO2") ? 1e-3 : 1e-5)) seen.add(g.label() + " escaping");
     if (v.smoke() > 1e-4) seen.add("white smoke");
     if (v.heater() > 0) seen.add("hot plate " + Math.round(v.heater()) + " W");
     Lab.GasLine ln = lab.lineFrom(v.id); if (ln != null) seen.add("tube to " + ln.to() + (ln.intoLiquid() ? " (bubbling)" : ""));

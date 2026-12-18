@@ -177,12 +177,15 @@ final class PeriodicTable extends Instruments.Window {
     Catalog.Element e = sel; int f = form.getSelectedIndex() == 1 ? 1 : 0; char vid = v.id;
     String what = f == 1 ? e.cpdName() : e.form();
     String amt = amount.getText().trim() + " " + unit.getSelectedItem();
+    double gpmNow = gramsPerMmol() / 1000;
     boolean ok = app.session.apply(() -> {
-      Lab l = app.session.lab; Vessel b = l.vessel(vid);
-      Ops.element(l, b, e.z(), f, n);
-      return amt + " " + e.name() + " (" + what + ") → " + b.id;
+      Lab l = app.session.lab;
+      Lab check = Lab.fromJson(l.toJson()); Ops.element(check, check.vessel(vid), e.z(), f, n);   /* limits and chemistry, checked once on a copy */
+      double gpm = gpmNow;   /* mg per mmol → g per mmol */
+      l.jobs.add(new Ops.ElementAddition(vid, e.z(), f, n, gpm, amt + " " + e.name()));
+      return amt + " " + e.name() + " (" + what + ") → " + vid + (app.session.playing ? "" : " · starts when the clock runs");
     });
-    result.setText("<html>" + (ok ? "Added " + amt + " to " + vid + "." : app.session.lastError) + "</html>");
+    result.setText("<html>" + (ok ? "Adding " + amt + " to " + vid + "." : app.session.lastError) + "</html>");
     result.setForeground(ok ? Theme.MINT : Theme.WARN);
   }
 

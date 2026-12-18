@@ -21,7 +21,9 @@ public final class StockroomPanel extends JPanel {
   final Set<String> favorites = new LinkedHashSet<>();
   private final JPanel card = new JPanel(new BorderLayout(0, 8));
   private final JLabel name = Theme.label(" ", Theme.TITLE, Theme.INK), formula = Theme.label(" ", Theme.MONO, Theme.DIM), facts = Theme.label(" ", Theme.SMALL, Theme.DIM);
-  private final JComboBox<String> device = new JComboBox<>();
+  private final JComboBox<String> device = new JComboBox<>(), bottle = new JComboBox<>();
+  private final JLabel bottleInfo = Theme.label(" ", Theme.SMALL, Theme.DIM);
+  private List<Catalog.Bottle> shelf = new ArrayList<>();
   private final List<String> deviceIds = new ArrayList<>();
   private final JTextField amount = field(), conc = field(), temp = field();
   private final JLabel amountLabel = Theme.label("Volume · mL", Theme.SMALL, Theme.DIM), concLabel = Theme.label("Stock · mol/L", Theme.SMALL, Theme.DIM), hint = Theme.label(" ", Theme.SMALL, Theme.DIM);
@@ -37,7 +39,11 @@ public final class StockroomPanel extends JPanel {
     JButton table = Theme.button("Periodic table", 2); table.setToolTipText("Every element, in the form a laboratory holds it (Ctrl+Shift+E)");
     table.addActionListener(e -> { Catalog.Element el = elementOf(app.session.lab.stock); if (app.session.lab.selected() == null) app.toast("Add glassware first.", true); else Instruments.open(app, "elements", el); });
     JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0)); right.setOpaque(false);
-    right.add(Theme.label(Sim.cat.reagents.size() + " stocks", Theme.MONO.deriveFont(11f), Theme.DIM)); right.add(table);
+    JButton gas = Theme.button("Gas cylinders", 2); gas.setToolTipText("Connect a gas cylinder to the selected vessel");
+    gas.addActionListener(e -> { Vessel v = app.session.lab.selected(); if (v == null) { app.toast("Add glassware first.", true); return; }
+      JPopupMenu m = new JPopupMenu(); for (Component c : app.gasMenu(v).getMenuComponents()) if (c instanceof JMenu jm && jm.getText().equals("Gas cylinder")) for (Component it : jm.getMenuComponents()) m.add(it);
+      m.show(gas, 0, gas.getHeight()); });
+    right.add(Theme.label(Sim.cat.reagents.size() + " stocks", Theme.MONO.deriveFont(11f), Theme.DIM)); right.add(gas); right.add(table);
     title.add(right, BorderLayout.EAST);
     search.setToolTipText("Search name or formula (Ctrl+F)");
     search.getDocument().addDocumentListener(new DocumentListener() {
@@ -68,6 +74,9 @@ public final class StockroomPanel extends JPanel {
     top.add(names, BorderLayout.CENTER); top.add(tools, BorderLayout.EAST);
     star.setFont(Theme.symbols(16)); star.setToolTipText("Add to favorites"); star.addActionListener(e -> { String id = app.session.lab.stock; if (!favorites.remove(id)) favorites.add(id); app.savePrefs(); updateCard(); rebuild(); });
     details.addActionListener(e -> app.stockDetails(app.session.lab.stock));
+    JPanel bot = new JPanel(new BorderLayout(0, 3)); bot.setOpaque(false);
+    bot.add(labeled("Bottle", bottle), BorderLayout.NORTH); bot.add(bottleInfo, BorderLayout.SOUTH);
+    bottle.addActionListener(e -> { if (!loading) bottleChanged(); });
     JPanel grid = new JPanel(new GridLayout(2, 2, 8, 6)); grid.setOpaque(false);
     grid.add(labeled("Delivery", device)); grid.add(labeled(amountLabel, amount)); grid.add(labeled(concLabel, conc)); grid.add(labeled("Temp · °C", temp));
     device.addActionListener(e -> { if (!loading) deviceChanged(); });
@@ -77,7 +86,8 @@ public final class StockroomPanel extends JPanel {
     }
     add.addActionListener(e -> dispense());
     JPanel foot = new JPanel(new BorderLayout(8, 0)); foot.setOpaque(false); foot.add(hint, BorderLayout.CENTER); foot.add(add, BorderLayout.EAST);
-    card.add(top, BorderLayout.NORTH); card.add(grid, BorderLayout.CENTER); card.add(foot, BorderLayout.SOUTH);
+    JPanel mid = new JPanel(new BorderLayout(0, 8)); mid.setOpaque(false); mid.add(bot, BorderLayout.NORTH); mid.add(grid, BorderLayout.CENTER);
+    card.add(top, BorderLayout.NORTH); card.add(mid, BorderLayout.CENTER); card.add(foot, BorderLayout.SOUTH);
     JPanel cardWrap = Theme.card(new BorderLayout()); cardWrap.add(card); add(cardWrap, BorderLayout.SOUTH);
     rebuild(); updateCard();
   }
@@ -139,7 +149,7 @@ public final class StockroomPanel extends JPanel {
   public void choose(String id) {
     Lab l = app.session.lab; Catalog.Reagent a = Sim.cat.reagentOf(id); if (a == null) return;
     if (!id.equals(l.stock)) {
-      l.stock = id;
+      l.stock = id; l.bottle = "";
       if (id.equals("Tol")) { l.M = 9.3584; l.amount = 10; l.meter = "dispenser"; }
       else if (a.dye() >= 0 || a.indicator()) { l.amount = .1; l.meter = "drop"; l.M = a.dye() >= 0 ? .001 : a.max(); }
       else if (a.max() == 0 && !id.equals("water")) { l.meter = "balance"; l.amount = 100; }
@@ -156,19 +166,47 @@ public final class StockroomPanel extends JPanel {
     name.setText(a.name()); formula.setText(a.formula() + "   ·   " + a.group());
     facts.setText(a.mw() > 0 ? Fmt.num(a.mw()) + " g/mol" + (a.max() > 0 && a.dye() < 0 ? " · stock up to " + Fmt.num(a.max()) + " M" : a.powder() ? " · solid" : "") : "Optical tracer");
     star.setText(favorites.contains(a.id()) ? "★" : "☆");
+    shelf = Sim.cat.bottles(a);
+    bottle.removeAllItems(); for (var bt : shelf) bottle.addItem(bottleName(bt));
+    int bi = 0; for (int i = 0; i < shelf.size(); i++) if (shelf.get(i).label().equals(l.bottle)) bi = i;
+    if (!shelf.isEmpty()) { bottle.setSelectedIndex(bi); l.bottle = shelf.get(bi).label(); }
+    Catalog.Bottle bt = current();
+    bottleInfo.setText(bt == null ? " " : "<html>" + bottleDetail(a, bt) + "</html>");
     device.removeAllItems(); deviceIds.clear();
-    if (a.liquid()) for (var m : Sim.cat.meters) { deviceIds.add(m.id()); device.addItem(m.name()); }
-    if (a.powder()) { deviceIds.add("balance"); device.addItem("Analytical balance"); }
-    if (!deviceIds.contains(l.meter)) l.meter = deviceIds.isEmpty() ? "dispenser" : deviceIds.get(0);
+    if (bt == null ? a.liquid() : !bt.solid()) for (var m : Sim.cat.meters) { deviceIds.add(m.id()); device.addItem(m.name()); }
+    if (bt == null ? a.powder() : bt.solid()) { deviceIds.add("balance"); device.addItem("Analytical balance"); }
+    if (!deviceIds.contains(l.meter)) { l.meter = deviceIds.isEmpty() ? "dispenser" : deviceIds.get(0); l.amount = l.meter.equals("balance") ? 100 : 10; }
     device.setSelectedIndex(Math.max(0, deviceIds.indexOf(l.meter)));
     boolean pow = l.meter.equals("balance");
     amountLabel.setText(pow ? "Mass · mg" : "Volume · mL"); amount.setText(Fmt.num(l.amount, 6));
-    boolean concFixed = pow || a.max() == 0 || a.dye() >= 0 || a.id().equals("Tol");
+    if (bt != null && !bt.solid() && !bt.custom() && bt.M() > 0) l.M = bt.M();
+    boolean concFixed = pow || a.max() == 0 || a.dye() >= 0 || a.id().equals("Tol") || bt != null && !bt.custom();
     conc.setText(pow || a.max() == 0 ? "" : a.id().equals("Tol") ? "9.3584" : Fmt.num(l.M, 6)); conc.setEnabled(!concFixed);
     temp.setText(Fmt.num(l.temp)); temp.setEnabled(!pow);
     Vessel v = l.selected();
     add.setText((pow ? "Weigh into " : "Add to ") + (v == null ? "—" : v.id)); add.setEnabled(v != null);
     loading = false; updateHint();
+  }
+  Catalog.Bottle current() { int i = bottle.getSelectedIndex(); return i >= 0 && i < shelf.size() ? shelf.get(i) : null; }
+  private static String bottleName(Catalog.Bottle b) {
+    return switch (b.kind()) { case "solid" -> "Solid · " + b.label(); case "conc" -> "Reagent · " + b.label(); case "prep" -> b.label(); default -> "Solution · " + b.label(); };
+  }
+  private static String bottleDetail(Catalog.Reagent a, Catalog.Bottle b) {
+    List<String> p = new ArrayList<>();
+    if (b.solid()) { p.add(Fmt.num(b.mw(a), 5) + " mg per mmol" + (b.waters() > 0 ? " (with " + Fmt.num(b.waters()) + " H₂O)" : b.assay() < 1 ? " (assay " + Fmt.num(b.assay() * 100) + " %)" : "")); }
+    else if (b.kind().equals("conc")) p.add(Fmt.num(b.M(), 4) + " M · " + Fmt.num(b.pct()) + " % w/w · " + Fmt.num(b.density(), 3) + " g/mL");
+    else if (b.custom()) p.add("Made up to order at any concentration up to " + Fmt.num(a.max()) + " M");
+    if (!b.look().isEmpty()) p.add(b.look());
+    if (!b.hazard().isEmpty()) p.add("<font color='#ffb38a'>" + b.hazard() + "</font>");
+    return String.join(" · ", p);
+  }
+  private void bottleChanged() {
+    Lab l = app.session.lab; Catalog.Bottle b = current(); if (b == null) return;
+    l.bottle = b.label();
+    if (b.solid() && !l.meter.equals("balance")) { l.meter = "balance"; l.amount = 100; }
+    if (!b.solid() && l.meter.equals("balance")) { l.meter = "dispenser"; l.amount = 10; }
+    if (!b.solid() && !b.custom() && b.M() > 0) l.M = b.M();
+    updateCard();
   }
   private void deviceChanged() {
     Lab l = app.session.lab; int i = device.getSelectedIndex(); if (i < 0) return;
@@ -201,17 +239,27 @@ public final class StockroomPanel extends JPanel {
     Lab l0 = app.session.lab; String meter = l0.meter, stock = l0.stock; double amt = l0.amount, M = l0.M, t = l0.temp;
     app.session.apply(() -> {
       Lab l = app.session.lab; Vessel b = l.vessel(vid); Catalog.Reagent a = Sim.cat.reagentOf(stock);
-      String rx0 = b.rx.isEmpty() ? null : b.rx.get(0);
-      String msg;
-      if (meter.equals("balance")) { Ops.weigh(l, b, stock, amt); msg = Fmt.num(amt) + " mg " + a.name() + " → " + b.id; }
-      else {
+      String msg; Ops.Addition job;
+      Catalog.Bottle bt = current();
+      String form = bt == null ? "" : " (" + bt.label().toLowerCase(Locale.ROOT) + ")";
+      if (meter.equals("balance")) {
+        if (!(amt > 0)) throw new VitraException("Enter a mass.");
+        /* weighed on the balance, then tipped in from the weighing boat: about half a gram a second */
+        job = new Ops.Addition(vid, stock, amt, 0, 25, 500, true, Fmt.num(amt) + " mg " + a.name()).bottle(bt);
+        msg = Fmt.num(amt) + " mg " + a.name() + form + " → " + b.id + (bt != null ? " · " + Fmt.num(amt / bt.mw(a), 5) + " mmol" : "");
+      } else {
         Ops.delivered(meter, amt);
         double v = Ops.metered(l, meter, amt, t), m = stock.equals("Tol") ? 9.3584 : M;
-        Ops.dose(l, b, stock, v, m, t);
+        if (!stock.equals("water") && !stock.equals("Tol") && a.max() > 0 && !(m > 0)) throw new VitraException("Enter the stock concentration.");
+        double pending = 0; for (Lab.Job j : l.jobs) if (j instanceof Ops.Addition x && x.vessel() == vid && !x.powder()) pending += x.left();
+        if (v > b.space() - pending + 1e-9) throw new VitraException("Insufficient capacity. Free volume is " + Fmt.num(Math.max(0, b.space() - pending), 4) + " mL.");
+        double rate = Ops.deliveryRate(meter, v);
+        job = new Ops.Addition(vid, stock, v, m, t, rate, false, Fmt.num(v, 6) + " mL " + (m > 0 && !stock.equals("water") ? Fmt.num(m, 6) + " M " : "") + a.name()).bottle(bt);
         msg = (v == amt ? "" : Fmt.num(amt, 5) + " mL set · ") + Fmt.num(v, 6) + " mL " + (m > 0 && !stock.equals("water") ? Fmt.num(m, 6) + " M " : "") + a.name() + " → " + b.id
-            + (b.q() > .01 ? " · " + Fmt.num(b.q(), 2) + " J released" : "");
+            + " · " + Fmt.num(v / rate, 2) + " s with the " + Sim.cat.meters.get(Math.max(0, Sim.cat.meter(meter))).name().toLowerCase();
       }
-      if (!b.rx.isEmpty() && !b.rx.get(0).equals(rx0)) msg += " · " + b.rx.get(0);
+      l.jobs.add(job);
+      if (!app.session.playing) msg += " · starts when the clock runs";
       return msg;
     });
   }

@@ -148,8 +148,29 @@ static double trueDispense(int m, double v, double t) {
 }
 
 /* ---------- operations ---------- */
-OP(opDose) { UNUSED_OP; dose(vs[0], (int)p[0], p[1], p[2], p[3], sl[0]); return 0; }
-OP(opWeigh) { UNUSED_OP; weigh(vs[0], (int)p[0], p[1], sl[0]); return 0; }
+/* p: reagent, mL, M, °C [, heat of dilution kJ/mol of solute: a concentrated stock warms the sample]. */
+OP(opDose) {
+  UNUSED_OP; Vessel *b = vs[0]; double M = p[2];
+  dose(b, (int)p[0], p[1], M, p[3], sl[0]);
+  if (np > 4 && p[4] < 0 && b->v > 0) {
+    double J = -p[4] * p[1] * M, cap = cupCapacity(b); if (cap > 0) b->t += J / cap;
+    if (b->t > 100) { double g = (b->t - 100) * cap / 2257; b->v = fmax(0, b->v - g); b->t = 100; b->boiling += g; H->note(sl[0], "The heat of dilution made it boil and spatter."); }
+    b->kin = 1;
+  }
+  return 0;
+}
+/* p: reagent, mg [, waters of hydration per formula unit, assay (mass fraction of the reagent; the rest water)]. */
+OP(opWeigh) {
+  UNUSED_OP; Vessel *b = vs[0]; int id = (int)p[0]; double mg = p[1], w = np > 2 ? p[2] : 0, assay = np > 3 && p[3] > 0 ? p[3] : 1;
+  NEED(w >= 0 && w <= 24 && assay > 0 && assay <= 1, "Bad hydrate or assay.");
+  if (w == 0 && assay == 1) { weigh(b, id, mg, sl[0]); return 0; }
+  NEED(id >= 0 && id < NR, "Choose a reagent.");
+  const Reagent *a = &H->rg[id];
+  double mmol = mg * assay / (a->mw + 18.015 * w), waterMg = mg - mmol * a->mw;   /* crystal water and moisture */
+  weigh(b, id, mmol * a->mw, sl[0]);
+  if (waterMg > 0 && b->v > 0) { b->v += waterMg / 1000; b->kin = 1; }
+  return 0;
+}
 OP(opTransfer) { UNUSED_OP; transfer(vs[0], vs[1], p[0], (int)p[1], p[2], sl[0], sl[1]); return 0; }
 OP(opMoveCake) {
   UNUSED_OP; Vessel *b = vs[0], *d = vs[1]; double f = p[0];

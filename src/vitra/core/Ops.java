@@ -20,6 +20,10 @@ public final class Ops {
   /** [total Bq, decay heat W, n, then (Z, Bq, mmol) per radioelement]. */
   public static double[] radiation(Vessel b) { return Sim.op("radiation", null, v(b)); }
   public static void weigh(Lab l, Vessel b, String id, double mg) { Sim.op("weigh", l, v(b), reagent(id), mg); }
+  /** A hydrate or a reagent of less than 100 % assay: the crystal water and moisture go into the sample too. */
+  public static void weigh(Lab l, Vessel b, String id, double mg, double waters, double assay) { Sim.op("weigh", l, v(b), reagent(id), mg, waters, assay); }
+  /** A concentrated stock: dilH (kJ/mol, negative) is released as it mixes. */
+  public static void dose(Lab l, Vessel b, String id, double vol, double M, double t, double dilH) { Sim.op("dose", l, v(b), reagent(id), vol, M, t, dilH); }
   public static void transfer(Lab l, Vessel b, Vessel d, double vol, int mode, double retention) { Sim.op("transfer", l, v(b, d), vol, mode, retention); }
   public static void moveCake(Lab l, Vessel b, Vessel d, double fraction) { Sim.op("moveCake", l, v(b, d), fraction); }
   public static void evaporate(Lab l, Vessel b, Vessel d, double vol) { if (d == null) Sim.op("evaporate", l, v(b), vol, 0); else Sim.op("evaporate", l, v(b, d), vol, 1); }
@@ -59,7 +63,76 @@ public final class Ops {
     double[] o = Sim.op("timedRun", l, args, l.b.size(), l.pumps.size(), sec, l.ppm, watch == null ? 0 : l.b.indexOf(watch), watch == null ? 0 : 1, path);
     if (!l.beams.isEmpty()) runBeams(l, sec);
     if (!l.lines.isEmpty() || !l.feeds.isEmpty()) runGas(l, sec);
+    if (!l.jobs.isEmpty()) runJobs(l, sec);
     return watch == null ? null : o;
+  }
+  /** Clock-driven processes. A job that fails stops, and says why in its vessel's notes. */
+  static void runJobs(Lab l, double sec) {
+    for (Lab.Job j : new ArrayList<>(l.jobs)) {
+      Vessel b = l.vessel(j.vessel());
+      if (b == null) { l.jobs.remove(j); continue; }
+      try { if (j.step(l, sec)) { l.jobs.remove(j); String d = j.done(); if (d != null) l.note(b, d); } }
+      catch (VitraException e) { l.jobs.remove(j); l.note(b, j.label() + " stopped: " + e.getMessage()); }
+    }
+  }
+  /** Delivery rates of the measuring devices (mL/s): ISO 648 pipette drain times, ISO 385 burettes, bench practice otherwise. */
+  public static double deliveryRate(String meter, double vol) {
+    return switch (meter) {
+      case "dispenser" -> 4; case "cylinder" -> 8; case "burette" -> .6; case "drop" -> .1;
+      case "bulb" -> vol <= 2 ? .25 : vol <= 10 ? .5 : vol <= 25 ? .8 : 1.2;
+      case "p20", "p200", "p1000" -> vol / 1.5;   /* a plunger stroke takes about a second and a half */
+      default -> 2;
+    };
+  }
+  /** An addition from a stock bottle that flows in as the clock runs. powder: mass in mg; else volume in mL. */
+  public static final class Addition implements Lab.Job {
+    final char to; final String stock, what; final double total, M, T, rate; final boolean powder; double done;
+    double waters, assay = 1, dilH;   /* bottle details: hydrate water and assay for solids, heat of dilution for concentrates */
+    public Addition(char to, String stock, double total, double M, double T, double rate, boolean powder, String what) {
+      this.to = to; this.stock = stock; this.total = total; this.M = M; this.T = T; this.rate = rate; this.powder = powder; this.what = what; }
+    public Addition bottle(Catalog.Bottle b) { if (b != null) { waters = b.waters(); assay = b.assay() > 0 ? b.assay() : 1; dilH = b.dilH(); } return this; }
+    public char vessel() { return to; }
+    public String label() { return "Adding " + what; }
+    public double fraction() { return total > 0 ? done / total : 1; }
+    public boolean powder() { return powder; }
+    public double left() { return total - done; }
+    public boolean step(Lab l, double sec) {
+      Vessel b = l.vessel(to); double part = Math.min(total - done, rate * sec);
+      if (part > 0) {
+        if (powder) { if (waters > 0 || assay < 1) weigh(l, b, stock, part, waters, assay); else weigh(l, b, stock, part); }
+        else if (dilH < 0) dose(l, b, stock, part, M, T, dilH); else dose(l, b, stock, part, M, T);
+        done += part; }
+      return done >= total - 1e-12;
+    }
+  }
+  /** An element (or its stocked compound) tipped in at about half a gram a second. */
+  public static final class ElementAddition implements Lab.Job {
+    final char to; final int z, form; final double total, perSec; final String what; double done;
+    public ElementAddition(char to, int z, int form, double mmol, double gramsPerMmol, String what) {
+      this.to = to; this.z = z; this.form = form; this.total = mmol; this.what = what;
+      this.perSec = Math.max(mmol, 1e-30) / Math.max(1, mmol * gramsPerMmol / .5); }
+    public char vessel() { return to; }
+    public String label() { return "Adding " + what; }
+    public double fraction() { return total > 0 ? done / total : 1; }
+    public boolean step(Lab l, double sec) {
+      double part = Math.min(total - done, perSec * sec);
+      if (part > 0) { element(l, l.vessel(to), z, form, part); done += part; }
+      return done >= total * (1 - 1e-9);
+    }
+  }
+  /** A pour that runs as the clock runs (about 10 mL/s from a beaker). */
+  public static final class Pour implements Lab.Job {
+    final char from, to; final int mode; final double total; double done; final String what;
+    public Pour(char from, char to, double total, int mode, String what) { this.from = from; this.to = to; this.total = total; this.mode = mode; this.what = what; }
+    public char vessel() { return to; }
+    public String label() { return what; }
+    public double fraction() { return total > 0 ? done / total : 1; }
+    public boolean step(Lab l, double sec) {
+      Vessel a = l.vessel(from), b = l.vessel(to); if (a == null) return true;
+      double part = Math.min(Math.min(total - done, 10 * sec), a.v());
+      if (part > 1e-9) { transfer(l, a, b, part, mode, 1); done += part; }
+      return done >= total - 1e-9 || a.v() <= 1e-9;
+    }
   }
   /** Gas lines carry what each source vented through its tube during the step; cylinders feed their vessels. */
   static void runGas(Lab l, double sec) {

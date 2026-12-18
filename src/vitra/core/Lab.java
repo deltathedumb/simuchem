@@ -31,6 +31,20 @@ public final class Lab {
   /** 0.1.5.0: a gas cylinder feeding a vessel through a regulator. */
   public static final class GasFeed { public final char to; public final String gas; public double mlPerMin; public boolean intoLiquid; public double delivered;
     public GasFeed(char to, String gas, double mlPerMin, boolean intoLiquid) { this.to = to; this.gas = gas; this.mlPerMin = mlPerMin; this.intoLiquid = intoLiquid; } }
+  /** 0.2.0.0: a process that runs on the bench clock (an addition, a pour, a spin, a distillation…).
+   *  step() advances it by sec of bench time and returns true when it has finished. Jobs are not saved. */
+  public interface Job {
+    char vessel(); String label();
+    boolean step(Lab l, double sec);
+    default double fraction() { return 0; }
+    default String done() { return null; }
+  }
+  public final List<Job> jobs = new ArrayList<>();
+  /** The bottle chosen on the stockroom shelf for the current stock (its label). */
+  public String bottle = "";
+  /** A line in a vessel's reaction notes (newest first). */
+  public void note(Vessel b, String msg) { b.rx.add(0, msg); while (b.rx.size() > 10) b.rx.remove(b.rx.size() - 1); }
+  public Job job(char v) { for (Job j : jobs) if (j.vessel() == v) return j; return null; }
   public final List<GasLine> lines = new ArrayList<>();
   public final List<GasFeed> feeds = new ArrayList<>();
   public GasLine lineFrom(char v) { for (GasLine g : lines) if (g.from() == v) return g; return null; }

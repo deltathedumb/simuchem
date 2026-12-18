@@ -17,7 +17,8 @@ public final class Workbench extends JFrame {
   final StockroomPanel stockroom; final BenchPanel bench; final InspectorPanel inspector; final DockPanel dock;
   private final JLabel goal = Theme.label(" ", Theme.UI, Theme.DIM), clockTime = Theme.label("00:00:00", Theme.MONO.deriveFont(15f), Theme.INK);
   private final JButton playBtn = Theme.button("❚❚", 0), undoBtn = Theme.button("Undo", 2), redoBtn = Theme.button("Redo", 2);
-  private final JComboBox<String> speed = new JComboBox<>(new String[]{"1×", "5×", "30×", "120×"});
+  private static final double[] SPEEDS = {.1, .25, .5, 1, 5, 30, 120};
+  private final JComboBox<String> speed = new JComboBox<>(new String[]{"0.1×", "0.25×", "0.5×", "1×", "5×", "30×", "120×"});
   private final JLabel status = Theme.label(" ", Theme.SMALL, Theme.DIM);
   private final JLabel toast = new JLabel();
   private javax.swing.Timer toastTimer;
@@ -61,7 +62,7 @@ public final class Workbench extends JFrame {
     JPanel clock = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 6)); clock.setBackground(new Color(0x141a21));
     clock.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, Theme.LINE));
     playBtn.setToolTipText("Run or pause the bench clock (F5)"); playBtn.addActionListener(e -> togglePlay());
-    speed.setToolTipText("Clock rate"); speed.addActionListener(e -> session.speed = new double[]{1, 5, 30, 120}[speed.getSelectedIndex()]);
+    speed.setToolTipText("Clock rate: slow motion below 1×"); speed.setSelectedIndex(3); speed.addActionListener(e -> session.speed = SPEEDS[speed.getSelectedIndex()]);
     JButton adv = Theme.button("Advance…", 0); adv.addActionListener(e -> openInstrument("time"));
     clock.add(Theme.label("Bench clock", Theme.SMALL, Theme.DIM)); clock.add(clockTime); clock.add(playBtn); clock.add(speed); clock.add(adv);
     clock.add(Box.createHorizontalStrut(18));
@@ -239,7 +240,7 @@ public final class Workbench extends JFrame {
     m.add(hp);
     return m;
   }
-  private void gasFeedDialog(char id, String gas, String name) {
+  void gasFeedDialog(char id, String gas, String name) {
     JTextField flow = new JTextField("50", 6); JCheckBox into = new JCheckBox("Bubble through the liquid (else fill the gas space)", true);
     JPanel p = new JPanel(new GridLayout(0, 1, 4, 4)); p.add(new JLabel(name + " flow · mL/min (at 25 °C, 1 atm)")); p.add(flow); p.add(into);
     if (JOptionPane.showConfirmDialog(this, p, name + " cylinder → " + id, JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE) != JOptionPane.OK_OPTION) return;
@@ -346,8 +347,12 @@ public final class Workbench extends JFrame {
     char a = src.id, b = dst.id;
     askApply("Pour " + src.id + " → " + dst.id, f, "Pour", () -> {
       Lab l = session.lab; String mode = f.key("mode"); double v = f.num("v");
-      Ops.transfer(l, l.vessel(a), l.vessel(b), v, mode.equals("mix") ? Ops.MIX : mode.equals("clear") ? Ops.CLEAR : Ops.DECANT, 1);
-      return (mode.equals("mix") ? "Poured" : mode.equals("clear") ? "Clear liquid" : "Decanted") + " · " + Fmt.num(v, 5) + " mL " + a + " → " + b;
+      Vessel from = l.vessel(a), to = l.vessel(b);
+      if (!(v > 0 && v <= from.v() + 1e-9)) throw new VitraException("Volume must be between 0 and " + Fmt.num(from.v(), 5) + " mL.");
+      if (v > to.space() + 1e-9) throw new VitraException("Insufficient capacity. Free volume is " + Fmt.num(to.space(), 4) + " mL.");
+      String what = (mode.equals("mix") ? "Pouring" : mode.equals("clear") ? "Pouring clear liquid" : "Decanting") + " " + Fmt.num(v, 5) + " mL " + a + " → " + b;
+      l.jobs.add(new Ops.Pour(a, b, v, mode.equals("mix") ? Ops.MIX : mode.equals("clear") ? Ops.CLEAR : Ops.DECANT, what));
+      return what + " · about " + Fmt.num(Math.max(1, v / 10), 2) + " s" + (session.playing ? "" : " · starts when the clock runs");
     });
   }
   public void doseDialog(Vessel v, String reagent) {

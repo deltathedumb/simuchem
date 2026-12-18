@@ -149,13 +149,21 @@ final class Instruments {
           "Transfer", (f, l) -> { f.vessel("to", "Receiver", l, l.selected().id, null, true); f.num("v", "Volume · mL", Math.min(l.selected().v(), 25));
             f.choice("mode", "Sampling", "mix", false, "mix", "Mix and pour", "decant", "Decant supernatant", "clear", "Clear liquid only"); },
           (f, w) -> { Lab l = w.lab(); Vessel b = w.b(), d = recv(f, l); double v = f.num("v"); String m = f.key("mode");
-            Ops.transfer(l, b, d, v, mode(m), 1); return m + " · " + Fmt.num(v, 5) + " mL " + b.id + " → " + d.id; });
+            if (!(v > 0 && v <= b.v() + 1e-9)) throw new VitraException("Volume must be between 0 and " + Fmt.num(b.v(), 5) + " mL.");
+            if (v > d.space() + 1e-9) throw new VitraException("Insufficient capacity. Free volume is " + Fmt.num(d.space(), 4) + " mL.");
+            l.jobs.add(new Ops.Pour(b.id, d.id, v, mode(m), "Transferring " + Fmt.num(v, 5) + " mL " + b.id + " → " + d.id));
+            return m + " · " + Fmt.num(v, 5) + " mL " + b.id + " → " + d.id + " · about " + Fmt.num(Math.max(1, v / 10), 2) + " s"; });
       case "pipette": return new FormWindow(app, id,
           "Draws a clear aliquot from the selected sample. Deliveries are nominal unless measurement errors are enabled on the calibration bench.",
           "Deliver aliquot", (f, l) -> { f.vessel("to", "Receiver", l, l.selected().id, null, true); f.num("v", "Volume · mL", 1);
             f.choice("pip", "Pipette", "p1000", false, "p20", "P20 micropipette", "p200", "P200 micropipette", "p1000", "P1000 micropipette", "bulb", "Class A pipette"); },
           (f, w) -> { Lab l = w.lab(); Vessel b = w.b(), d = recv(f, l); String p = f.key("pip"); double v = f.num("v"), tol = Ops.delivered(p, v);
-            v = Ops.metered(l, p, v, b.t()); Ops.transfer(l, b, d, v, Ops.CLEAR, 1);
+            v = Ops.metered(l, p, v, b.t());
+            if (v > b.v() + 1e-9) throw new VitraException("Only " + Fmt.num(b.v(), 5) + " mL to draw from.");
+            if (v > d.space() + 1e-9) throw new VitraException("Insufficient capacity. Free volume is " + Fmt.num(d.space(), 4) + " mL.");
+            double rate = Ops.deliveryRate(p, v); char a = b.id, c = d.id; double vv = v;
+            l.jobs.add(new Sliced(c, "Pipetting " + Fmt.num(v, 5) + " mL " + a + " → " + c, Math.max(.5, v / rate), .2, (lab, dt, t0) -> {
+                double part = Math.min(vv * dt / Math.max(.5, vv / rate), lab.vessel(a).v()); if (part > 1e-9) Ops.transfer(lab, lab.vessel(a), lab.vessel(c), part, Ops.CLEAR, 1); }, null));
             return Sim.cat.meters.get(Sim.cat.meter(p)).name() + " · " + Fmt.num(v, 5) + " ± " + Fmt.num(tol, 6) + " mL " + b.id + " → " + d.id; });
       case "weigh": {
         List<String[]> pow = new ArrayList<>(); for (var r : Sim.cat.reagents) if (r.powder()) pow.add(new String[]{r.id(), r.name() + " · " + r.formula()});
@@ -166,7 +174,9 @@ final class Instruments {
             f.choice("res", "Readability", "0.1", false, "0.01", "0.01 mg", "0.1", "0.1 mg", "1", "1 mg", "10", "10 mg"); f.note(" "); },
           (f, fw) -> { Lab l = fw.lab(); Vessel b = fw.b(); double res = Double.parseDouble(f.key("res"));
             double mg = Math.round((f.num("gross") - f.num("tare")) * 1000 / res) * res; String r = f.key("powder");
-            Ops.weigh(l, b, r, mg); var a = Sim.cat.reagentOf(r);
+            var a = Sim.cat.reagentOf(r); if (!(mg > 0)) throw new VitraException("The net mass must be positive.");
+            Lab trial = Lab.fromJson(l.toJson()); Ops.weigh(trial, trial.vessel(b.id), r, mg);   /* checked now; tipped in from the boat as the clock runs */
+            l.jobs.add(new Ops.Addition(b.id, r, mg, 0, 25, 500, true, Fmt.num(mg) + " mg " + a.name()));
             return "Weighed " + Fmt.num(mg) + " mg " + a.name() + " (" + Fmt.num(mg / a.mw(), 5) + " mmol) → " + b.id; });
         return w;
       }
@@ -175,18 +185,35 @@ final class Instruments {
           "Make to mark", (f, l) -> { f.num("t", "Water temperature · °C", 25); f.note("Free capacity: " + Fmt.num(l.selected().space(), 5) + " mL"); },
           (f, w) -> { Lab l = w.lab(); Vessel b = w.b();
             if (!b.glass().id().equals("volumetric")) throw new VitraException("Select a volumetric flask. Add one with Bench › Add glassware.");
-            double v = b.cap() - b.v(); Ops.dose(l, b, "water", v, 0, f.num("t")); return "Diluted " + b.id + " to " + Fmt.num(b.cap()) + " mL with " + Fmt.num(v) + " mL of water"; });
+            double v = b.cap() - b.v(); if (!(v > 0)) throw new VitraException("The flask is already at the mark.");
+            /* the wash bottle fills fast to the neck, then it is made to the mark dropwise */
+            l.jobs.add(new Ops.Addition(b.id, "water", v, 0, f.num("t"), Math.max(.15, v / Math.max(4, v / 3 + 6)), false, Fmt.num(v) + " mL water to the mark"));
+            return "Making " + b.id + " up to " + Fmt.num(b.cap()) + " mL with " + Fmt.num(v) + " mL of water"; });
       case "titrate": {
         List<String[]> t = new ArrayList<>(); for (var r : Sim.cat.reagents) if (r.max() > 0 && !r.indicator() && !r.id().equals("Tol")) t.add(new String[]{r.id(), r.name()});
         return new FormWindow(app, id,
-          "Dispenses a stock in successive increments, waiting after each one before reading pH, conductivity, temperature and solids. Slow reactions (permanganate with cold oxalate, slow precipitates) lag behind the burette, as at the bench; warm or wait longer. Preview runs on a copy; applying it also advances the clock. The steepest pH slope estimates the end point. One burette fill holds 50 mL.",
+          "Dispenses a stock in successive increments, waiting after each one before reading pH and temperature. Slow reactions (permanganate with cold oxalate, slow precipitates) lag behind the burette, as at the bench; warm or wait longer. Preview runs on a copy of the sample; applying it runs on the bench clock. The steepest pH slope estimates the end point. One burette fill holds 50 mL.",
           "Run titration", (f, l) -> { var cur = Sim.cat.reagentOf(l.stock); f.choice("tit", "Burette solution", cur != null && cur.max() > 0 && !cur.indicator() ? l.stock : "NaOH", true, t);
             f.num("M", "Stock · mol/L", l.M > 0 ? l.M : .1); f.num("total", "Total delivered · mL", Math.min(50, l.selected().space()));
             f.num("step", "Increment · mL", .25); f.num("wait", "Wait after each · s", 10); f.choice("apply", "Delivery", "0", false, "0", "Preview only", "1", "Apply to sample"); },
           (f, w) -> { Lab l = w.lab(); Vessel b = w.b(); boolean apply = f.key("apply").equals("1"); String tit = f.key("tit");
             double m = f.num("M"), v = f.num("total");
             double wait = f.num("wait"); if (!(wait >= 0 && wait <= 600)) throw new VitraException("Wait must be between 0 and 600 s.");
-            double[] o = Ops.titrate(l, b, tit, m, v, f.num("step"), l.temp, apply, wait); int n = (int) o[0];
+            if (apply) {   /* the burette delivers on the bench clock: one increment, then the wait, then a reading */
+              double step = f.num("step"); if (!(step > 0 && step <= v)) throw new VitraException("Increment must be between 0 and the total volume.");
+              if (v > b.space() + 1e-9) throw new VitraException("Insufficient capacity. Free volume is " + Fmt.num(b.space(), 4) + " mL.");
+              Ops.titrate(Lab.fromJson(l.toJson()), Lab.fromJson(l.toJson()).vessel(b.id), tit, m, Math.min(v, step), step, l.temp, false, 0);   /* inputs checked now */
+              char vid = b.id; int nInc = (int) Math.ceil(v / step - 1e-9); double per = Math.max(1, wait + step / .6);
+              Scan s = new Scan("Titration · " + b.id, "Titrant · mL", "").axis("p", "pH").axis("t", "Temperature · °C");
+              double[] given = {0}; double T0 = l.temp;
+              l.jobs.add(new Sliced(vid, "Titrating " + vid, nInc * per, per, (lab, dt, el) -> {
+                  int due = (int) Math.min(nInc, Math.floor((el + dt) / per + 1e-9)), had = (int) Math.round(given[0] / step);
+                  for (int k = had; k < due; k++) { double inc = Math.min(step, v - given[0]); if (inc <= 0) break; Ops.dose(lab, lab.vessel(vid), tit, inc, m, T0); given[0] += inc;
+                    Vessel x = lab.vessel(vid); s.add(given[0], "p", x.read().pH(), "t", x.t()); } },
+                () -> { s.info = "Delivered " + Fmt.num(given[0]) + " mL " + Fmt.num(m) + " M " + Sim.cat.reagentOf(tit).name(); w.scan(s); w.result.setText(s.info); }));
+              return "Automatic titration started · " + Fmt.num(v) + " mL in " + nInc + " increments · about " + Fmt.num(nInc * per / 60, 2) + " min of bench time";
+            }
+            double[] o = Ops.titrate(l, b, tit, m, v, f.num("step"), l.temp, false, wait); int n = (int) o[0];
             Scan s = new Scan("Titration · " + b.id, "Titrant · mL", "").sampleAxes("p"); s.axis("der", "dpH/dV · mL⁻¹");
             s.addSamples(Arrays.copyOfRange(o, 3, o.length), 0, 13, n);
             String msg = (apply ? "Delivered " : "Preview · ") + Fmt.num(v) + " mL " + Fmt.num(m) + " M " + Sim.cat.reagentOf(tit).name() + " · " + (o[2] > .01 ? "max |ΔpH/ΔV| near " + Fmt.num(o[1]) + " mL" : "no clear pH break");
@@ -196,16 +223,26 @@ final class Instruments {
           "The retained cake stays in the selected vessel; the filtrate goes to the receiver. Vacuum filtration needs a filter flask. Retention and flow time are estimated from a single particle size.",
           "Filter", (f, l) -> { f.vessel("to", "Receiver", l, l.selected().id, null, true); f.choice("kind", "Funnel", "gravity", false, "gravity", "Gravity · folded paper", "vacuum", "Vacuum · Büchner");
             f.num("v", "Slurry volume · mL", l.selected().v()); f.num("pore", "Pore rating · µm", .45); f.num("part", "Particle size · µm", 8); f.num("area", "Filter area · cm²", 20); f.num("dp", "Vacuum ΔP · kPa", 35); },
-          (f, w) -> { Lab l = w.lab(); Vessel b = w.b(), d = recv(f, l);
-            double[] o = Ops.filtration(l, b, d, f.key("kind").equals("vacuum"), f.num("pore"), f.num("part"), f.num("dp"), f.num("area"), f.num("v"));
-            return "Filtered " + b.id + " → " + d.id + " · " + Fmt.num(o[2]) + " mg caught · " + Fmt.fixed(o[0] * 100, 2) + "% capture · about " + Fmt.num(o[1], 1) + " s"; });
+          (f, w) -> { Lab l = w.lab(); Vessel b = w.b(), d = recv(f, l); boolean vac = f.key("kind").equals("vacuum"); double pore = f.num("pore"), part = f.num("part"), dp = f.num("dp"), area = f.num("area"), v = f.num("v");
+            Lab trial = Lab.fromJson(l.toJson()); double[] est = Ops.filtration(trial, trial.vessel(b.id), trial.vessel(d.id), vac, pore, part, dp, area, v);   /* capture and flow time */
+            char a = b.id, c = d.id; double flowTime = Math.max(2, est[1]); double[] got = {0};
+            l.jobs.add(new Sliced(a, "Filtering " + a + " → " + c, flowTime, 1, (lab, dt, t0) -> {
+                Vessel x = lab.vessel(a); double portion = Math.min(x.v(), v * dt / flowTime); if (portion <= 1e-9) return;
+                double[] o = Ops.filtration(lab, x, lab.vessel(c), vac, pore, part, dp, area, portion); got[0] += o[2]; },
+              () -> w.result.setText("Filtered " + a + " → " + c + " · " + Fmt.num(got[0]) + " mg caught")));
+            return "Filtering " + b.id + " → " + d.id + " · " + Fmt.fixed(est[0] * 100, 2) + "% capture expected · about " + Fmt.num(flowTime, 2) + " s"; });
       case "spin": {
         FormWindow w = new FormWindow(app, id,
           "Use a centrifuge tube. The ideal Stokes estimate assumes a dilute suspension of spheres and a balanced rotor.",
           "Spin sample", (f, l) -> { f.num("rpm", "Rotor speed · rpm", 3000); f.num("radius", "Radius · cm", 9); f.num("sec", "Spin time · s", 60);
             f.num("diam", "Particle diameter · µm", 2); f.num("rho", "Particle − fluid · g/cm³", 1.7); },
-          (f, fw) -> { double[] o = Ops.centrifuge(fw.lab(), fw.b(), f.num("rpm"), f.num("radius"), f.num("sec"), f.num("diam"), f.num("rho"));
-            return "Rotor " + Fmt.fixed(o[0], 1) + " × g · settling " + Fmt.num(o[1] * 1000) + " mm/s · " + Fmt.fixed(o[2] * 100, 2) + "% in pellet"; });
+          (f, fw) -> { Lab l = fw.lab(); Vessel b = fw.b(); double rpm = f.num("rpm"), rad = f.num("radius"), sec = f.num("sec"), d = f.num("diam"), rho = f.num("rho");
+            if (!(sec >= 1 && sec <= 7200)) throw new VitraException("Spin time must be between 1 and 7200 s.");
+            Ops.centrifuge(Lab.fromJson(l.toJson()), Lab.fromJson(l.toJson()).vessel(b.id), rpm, rad, 1, d, rho);   /* settings checked now */
+            double[][] last = new double[1][]; char id2 = b.id;
+            l.jobs.add(new Sliced(id2, "Centrifuging " + id2, sec, 1, (lab, dt, el) -> last[0] = Ops.centrifuge(lab, lab.vessel(id2), rpm, rad, dt, d, rho),
+              () -> { if (last[0] != null) fw.result.setText("Spun " + Fmt.num(sec) + " s · " + Fmt.fixed(last[0][0], 1) + " × g · " + Fmt.fixed(last[0][2] * 100, 2) + "% in pellet"); }));
+            return "Centrifuge started · " + b.id + " · " + Fmt.num(sec) + " s at " + Fmt.num(rpm) + " rpm"; });
         return w;
       }
       case "stir": case "bath": case "air": case "time": return timed(app, id);
@@ -213,17 +250,24 @@ final class Instruments {
         boolean still = id.equals("distill");
         return new FormWindow(app, id, still
             ? "Select a round-bottom flask. A 1 atm batch still with ethanol–water equilibrium, heat input and a finite condenser. Other solutes stay in the pot."
-            : "Water and ethanol evaporate with sensible and latent heat and ambient losses. Other solutes are retained. Runs stop before the vessel dries out.",
-          still ? "Collect fraction" : "Run hot plate", (f, l) -> {
+            : "A hot plate under the selected vessel. The liquid heats as the bench clock runs, boils at its boiling point and boils away; the plate switches off before the vessel runs dry. Zero turns it off.",
+          still ? "Start distillation" : "Set hot plate", (f, l) -> {
             if (still) { f.vessel("to", "Receiver", l, l.selected().id, null, true); f.num("cool", "Coolant · L/min", 1); f.num("inlet", "Coolant inlet · °C", 15); }
-            f.num("power", "Input · W", 220); f.num("sec", "Duration · s", still ? 400 : 180); f.num("eff", "Heater efficiency · %", 70); f.num("loss", "Heat loss · W/K", .45); f.num("cp", "Vessel heat capacity · J/K", 65); },
-          (f, w) -> { Lab l = w.lab(); Vessel b = w.b(), d = still ? recv(f, l) : null;
-            double[] o = Ops.heatRun(l, b, d, f.num("sec"), f.num("power"), f.num("eff") / 100, f.num("loss"), still ? f.num("cool") : 0, still ? f.num("inlet") : 25, f.num("cp"));
-            String msg = Fmt.num(o[0], 1) + " s · " + Fmt.num(o[3]) + " mL removed · " + Fmt.num(o[4] / 1000) + " kJ latent heat";
-            if (d != null) msg += " · " + Fmt.num(o[2]) + " mL in " + d.id + " · " + Fmt.num(o[1]) + " mL uncondensed · " + (o[2] > 0 ? Fmt.fixed(o[5] * .05837 / o[2] * 100, 2) + " vol% ethanol" : "no collection");
-            Scan s = new Scan(title(id), "Process time · s", msg).axis("t", "Pot temperature · °C").axis("ml", "Distillate · mL").axis("frac", "Liquid ethanol · mol%").axis("vap", "Vapor ethanol · mol%");
-            int n = (int) o[6]; for (int i = 0; i < n; i++) { int k = 7 + i * 5; s.add(o[k], "t", o[k + 1], "ml", o[k + 2], "frac", o[k + 3], "vap", o[k + 4]); }
-            w.scan(s); return msg; });
+            f.num("power", "Input · W", still ? 220 : l.selected().heater() > 0 ? l.selected().heater() : 300);
+            if (still) { f.num("sec", "Run for · s", 400); f.num("eff", "Heater efficiency · %", 70); f.num("loss", "Heat loss · W/K", .45); f.num("cp", "Vessel heat capacity · J/K", 65); } },
+          (f, w) -> { Lab l = w.lab(); Vessel b = w.b();
+            if (!still) { double p = f.num("power"); if (!(p >= 0 && p <= 1500)) throw new VitraException("Power must be between 0 and 1500 W.");
+              if (p > 0) b.set("target", Double.NaN); b.set("heater", p); b.set("kin", 1);
+              return p > 0 ? "Hot plate " + Fmt.num(p) + " W under " + b.id + " · it heats as the clock runs, then boils" : "Hot plate off under " + b.id; }
+            Vessel d = recv(f, l); char a = b.id, c = d.id; double sec = f.num("sec"), pw = f.num("power"), eff = f.num("eff") / 100, loss = f.num("loss"), cool = f.num("cool"), inlet = f.num("inlet"), cp = f.num("cp");
+            if (!(sec >= 1 && sec <= 21600)) throw new VitraException("Run time must be between 1 and 21600 s.");
+            double[] tot = new double[2];
+            Scan s = new Scan(title(id), "Process time · s", "").axis("t", "Pot temperature · °C").axis("ml", "Distillate · mL").axis("frac", "Liquid ethanol · mol%").axis("vap", "Vapor ethanol · mol%");
+            l.jobs.add(new Sliced(a, "Distilling " + a + " → " + c, sec, 1, (lab, dt, el) -> {
+                double[] o = Ops.heatRun(lab, lab.vessel(a), lab.vessel(c), dt, pw, eff, loss, cool, inlet, cp); tot[0] += o[2]; tot[1] += o[5];
+                int n = (int) o[6]; if (n > 0) { int k = 7 + (n - 1) * 5; s.add(el + dt, "t", o[k + 1], "ml", tot[0], "frac", o[k + 3], "vap", o[k + 4]); } },
+              () -> { s.info = Fmt.num(tot[0]) + " mL in " + c + (tot[0] > 0 ? " · " + Fmt.fixed(tot[1] * .05837 / tot[0] * 100, 2) + " vol% ethanol" : ""); w.scan(s); w.result.setText(s.info); }));
+            return "Distillation started · " + a + " → " + c + " · " + Fmt.num(sec) + " s on the bench clock"; });
       }
       case "cake": return new FormWindow(app, id,
           "Moves dry, isolated solids by mass. The portion has the composition of the whole cake; a wet receiver re-equilibrates at once.",
@@ -269,25 +313,32 @@ final class Instruments {
           "The selected sample is the left half-cell. An ideal KNO₃ salt bridge keeps both sides neutral, and a resistive load draws current that changes both samples. Use zero seconds for open circuit.",
           "Connect cell", (f, l) -> { f.vessel("to", "Right half-cell", l, l.selected().id, null, true); f.choice("L", "Left electrode", "Zn", false, el); f.choice("R", "Right electrode", "Cu", false, el);
             f.num("load", "Load · Ω", 20); f.num("int", "Internal resistance · Ω", 5); f.num("sec", "Discharge · s", 600); },
-          (f, w) -> { Lab l = w.lab(); Vessel b = w.b(), d = recv(f, l);
-            double[] o = Ops.cellRun(l, b, d, f.key("L"), f.key("R"), f.num("load"), f.num("int"), f.num("sec"));
-            String msg = Fmt.fixed(o[0], 4) + " V open circuit · " + Fmt.num(o[1]) + " C · " + Fmt.num(o[2]) + " J to load · " + Fmt.num(o[5]) + " mg " + Sim.cat.electrodes.get((int) o[4]).id() + " plated";
-            Scan s = new Scan("Galvanic cell", "Discharge · s", msg).axis("emf", "EMF · V").axis("amp", "Current · mA").axis("work", "Energy · J");
-            int n = (int) o[6]; for (int i = 0; i < n; i++) { int k = 7 + i * 4; s.add(o[k], "emf", o[k + 1], "amp", o[k + 2], "work", o[k + 3]); }
-            w.scan(s); return msg; });
+          (f, w) -> { Lab l = w.lab(); Vessel b = w.b(), d = recv(f, l); String L = f.key("L"), R = f.key("R"); double load = f.num("load"), rin = f.num("int"), sec = f.num("sec");
+            double[] o0 = Ops.cellRun(l, b, d, L, R, load, rin, 0);   /* open circuit now */
+            if (sec <= 0) return Fmt.fixed(o0[0], 4) + " V open circuit";
+            if (!(sec <= 86400)) throw new VitraException("Discharge must be at most 86400 s.");
+            char a = b.id, c = d.id; double[] tot = new double[3];
+            Scan s = new Scan("Galvanic cell", "Discharge · s", "").axis("emf", "EMF · V").axis("amp", "Current · mA").axis("work", "Energy · J");
+            l.jobs.add(new Sliced(a, "Galvanic cell " + a + " | " + c, sec, 1, (lab, dt, t0) -> {
+                double[] o = Ops.cellRun(lab, lab.vessel(a), lab.vessel(c), L, R, load, rin, dt); tot[0] += o[1]; tot[1] += o[2];
+                int n = (int) o[6]; if (n > 0) { int k = 7 + (n - 1) * 4; s.add(t0 + dt, "emf", o[k + 1], "amp", o[k + 2], "work", tot[1]); } },
+              () -> { s.info = Fmt.num(tot[0]) + " C · " + Fmt.num(tot[1]) + " J to load"; w.scan(s); w.result.setText("Discharged " + Fmt.num(sec) + " s · " + s.info); }));
+            return "Cell connected · " + Fmt.fixed(o0[0], 4) + " V open circuit · discharging " + Fmt.num(sec) + " s on the bench clock"; });
       }
       case "polar": {
         FormWindow w = new FormWindow(app, id,
           "Optical rotation of sucrose, glucose and fructose. In acid, sucrose hydrolyzes to equal amounts of glucose and fructose as the clock advances. Sodium D-line values; no mutarotation.",
-          "Run kinetic scan", (f, l) -> { f.num("path", "Tube length · dm", 1); f.num("offset", "Zero offset · °", 0); f.num("sec", "Monitor duration · s", 600); f.num("angle", "Analyzer angle · °", 0); f.note(" "); },
+          "Record while the clock runs", (f, l) -> { f.num("path", "Tube length · dm", 1); f.num("offset", "Zero offset · °", 0); f.num("sec", "Record for · s", 600); f.num("angle", "Analyzer angle · °", 0); f.note(" "); },
           (f, fw) -> { Lab l = fw.lab(); Vessel b = fw.b(); if (b.v() <= 0) throw new VitraException("Load the polarimeter sample first.");
             double path = f.num("path"), off = f.num("offset"), sec = f.num("sec");
             if (!(path >= .05 && path <= 10)) throw new VitraException("Tube length must be between 0.05 and 10 dm.");
-            double[] o = Ops.timedRun(l, sec, b, path); l.seconds += sec;
-            Scan s = new Scan("Polarimetry · " + b.id, "Time · s", "").axis("rotation", "Optical rotation · °").axis("suc", "Sucrose · mM").axis("glc", "Glucose · mM").axis("fru", "Fructose · mM").axis("t", "Temperature · °C");
-            for (int i = 0; i < o.length / 12; i++) { int k = i * 12; s.add(o[k], "rotation", o[k + 1] + off, "suc", o[k + 9], "glc", o[k + 10], "fru", o[k + 11], "t", o[k + 3]); }
-            String msg = "Rotation " + Fmt.fixed(s.points.get(0).get("rotation"), 3) + "° → " + Fmt.fixed(s.points.get(s.points.size() - 1).get("rotation"), 3) + "° · " + Fmt.num(path) + " dm";
-            s.info = msg; fw.scan(s); return msg; });
+            if (!(sec >= 1 && sec <= 86400)) throw new VitraException("Recording time must be between 1 and 86400 s.");
+            char id2 = b.id; Scan s = new Scan("Polarimetry · " + b.id, "Time · s", "").axis("rotation", "Optical rotation · °").axis("t", "Temperature · °C");
+            l.jobs.add(new Sliced(id2, "Polarimeter recording " + id2, sec, Math.max(1, sec / 200), (lab, dt, el) -> {
+                Vessel v = lab.vessel(id2); s.add(el + dt, "rotation", Ops.rotation(v, path) + off, "t", v.t()); },
+              () -> { s.info = s.points.isEmpty() ? "" : "Rotation " + Fmt.fixed(s.points.get(0).get("rotation"), 3) + "° → " + Fmt.fixed(s.points.get(s.points.size() - 1).get("rotation"), 3) + "° · " + Fmt.num(path) + " dm";
+                      fw.scan(s); fw.result.setText(s.info); }));
+            return "Recording " + b.id + " for " + Fmt.num(sec) + " s of bench time"; });
         w.liveHook = fw -> { Vessel b = fw.b(); if (b == null || fw.form == null) return;
           try { double a = Ops.rotation(b, fw.form.num("path")) + fw.form.num("offset");
             fw.result.setText("Rotation " + Fmt.fixed(a, 4) + "° · analyzer transmission " + Fmt.fixed(100 * Math.pow(Math.cos((a - fw.form.num("angle")) * Math.PI / 180), 2), 2) + "%");
@@ -309,30 +360,49 @@ final class Instruments {
   }
   /** Stirrer, bath, gas exchange and the time controller: set a condition, then advance the bench. */
   private static FormWindow timed(Workbench app, String id) {
+    boolean clock = id.equals("time");
     String help = switch (id) {
-      case "bath" -> "The sample approaches the bath temperature over time; stirring speeds heat transfer. Other vessels keep their own conditions.";
+      case "bath" -> "The sample approaches the bath temperature as the bench clock runs; stirring speeds heat transfer. Other vessels keep their own conditions.";
       case "stir" -> "Speed sets suspension, heat transfer and gas exchange, and thins the layer that dissolving solids and growing crystals must diffuse through: stirred samples dissolve and precipitate faster. Zero stops stirring.";
-      case "air" -> "CO₂ exchanges through the surface toward Henry equilibrium. All open vessels share the room CO₂ setting.";
-      default -> "Advances every vessel on the bench and records the selected sample.";
-    } + " Use zero seconds to change the setting without advancing the clock (the live clock keeps running).";
-    return new FormWindow(app, id, help, "Apply and record", (f, l) -> {
+      case "air" -> "Open vessels exchange gases with the room through the surface (CO₂, O₂, and anything volatile in the sample). A watch glass slows that a lot; a stopper seals the vessel. All open vessels share the room CO₂ setting.";
+      default -> "Advances every vessel on the bench and records the selected sample. This is the only way to skip time; everything else runs on the bench clock.";
+    };
+    return new FormWindow(app, id, help, clock ? "Advance and record" : "Apply", (f, l) -> {
         Vessel b = l.selected();
-        if (id.equals("bath")) { f.choice("on", "Bath mode", Double.isNaN(b.target()) ? "1" : "1", false, "1", "Thermostatic", "0", "Remove from bath"); f.num("target", "Set point · °C", Double.isNaN(b.target()) ? 50 : b.target()); }
+        if (id.equals("bath")) { f.choice("on", "Bath mode", "1", false, "1", "Thermostatic", "0", "Remove from bath"); f.num("target", "Set point · °C", Double.isNaN(b.target()) ? 50 : b.target()); }
         if (id.equals("stir")) f.num("rpm", "Stirrer · rpm", b.rpm() > 0 ? b.rpm() : 600);
-        if (id.equals("air")) { f.choice("air", "Atmosphere", b.air() ? "1" : "1", false, "1", "Open to room CO₂", "0", "Covered"); f.num("ppm", "Room CO₂ · ppm", l.ppm); }
-        f.num("sec", "Advance bench · s", id.equals("time") ? 60 : id.equals("bath") ? 600 : id.equals("stir") ? 15 : 120);
+        if (id.equals("air")) { f.choice("air", "Mouth of the vessel", b.closure() == 1 ? "0" : "1", false, "1", "Open to the room", "0", "Covered with a watch glass"); f.num("ppm", "Room CO₂ · ppm", l.ppm); }
+        if (clock) f.num("sec", "Advance bench · s", 60);
       }, (f, w) -> {
         Lab l = w.lab(); Vessel b = w.b();
-        if (id.equals("bath")) { if (f.key("on").equals("1")) { double t = f.num("target"); if (!(t >= 1 && t <= 95)) throw new VitraException("Target must be between 1 and 95."); b.set("target", t); } else b.set("target", Double.NaN); }
-        if (id.equals("stir")) { double r = f.num("rpm"); if (!(r >= 0 && r <= 1800)) throw new VitraException("Speed must be between 0 and 1800."); b.set("rpm", r); }
-        if (id.equals("air")) { b.set("air", f.key("air").equals("1") ? 1 : 0); double p = f.num("ppm"); if (!(p >= 0 && p <= 1e5)) throw new VitraException("CO₂ must be between 0 and 100000."); l.ppm = p; }
-        double sec = f.num("sec"); if (!(sec >= 0 && sec <= 86400)) throw new VitraException("Time must be between 0 and 86400.");
-        if (sec > 0) {
-          double[] o = Ops.timedRun(l, sec, b, 1); l.seconds += sec;
-          String first = id.equals("bath") ? "t" : id.equals("stir") ? "sed" : id.equals("air") ? "gas" : "p";
-          w.scan(samples(title(id) + " · " + b.id, "Time · s", o, Fmt.num(b.t()) + " °C · " + Fmt.num(b.gas()) + " mmol CO₂ out · " + Fmt.num(b.rpm()) + " rpm", first));
-        }
-        return title(id) + " · " + b.id + " · " + Fmt.num(sec) + " s · " + Fmt.fixed(b.t(), 2) + " °C";
+        if (id.equals("bath")) { if (f.key("on").equals("1")) { double t = f.num("target"); if (!(t >= 1 && t <= 95)) throw new VitraException("Target must be between 1 and 95."); b.set("target", t); b.set("heater", 0); } else b.set("target", Double.NaN); b.set("kin", 1); }
+        if (id.equals("stir")) { double r = f.num("rpm"); if (!(r >= 0 && r <= 1800)) throw new VitraException("Speed must be between 0 and 1800."); b.set("rpm", r); b.set("kin", 1); }
+        if (id.equals("air")) { double p = f.num("ppm"); if (!(p >= 0 && p <= 1e5)) throw new VitraException("CO₂ must be between 0 and 100000."); l.ppm = p;
+          if (b.closure() <= 1) Ops.close(l, b, f.key("air").equals("1") ? 0 : 1, false); b.set("kin", 1); }
+        if (!clock) return title(id) + " · " + b.id + " · " + Fmt.fixed(b.t(), 2) + " °C";
+        double sec = f.num("sec"); if (!(sec > 0 && sec <= 86400)) throw new VitraException("Time must be between 0 and 86400 s.");
+        double[] o = Ops.timedRun(l, sec, b, 1); l.seconds += sec;
+        w.scan(samples(title(id) + " · " + b.id, "Time · s", o, Fmt.num(b.t()) + " °C · " + Fmt.num(b.rpm()) + " rpm", "p"));
+        return "Advanced " + Fmt.num(sec) + " s · " + b.id + " " + Fmt.fixed(b.t(), 2) + " °C";
       });
+  }
+  /** A process that runs in slices as the bench clock runs (at least minStep seconds per slice, because
+   *  the underlying operation integrates over whole seconds). */
+  static final class Sliced implements Lab.Job {
+    interface Slice { void run(Lab l, double sec, double elapsed); }
+    final char vessel; final String label; final double total, minStep; final Slice slice; final Runnable finish; double done, owed;
+    Sliced(char vessel, String label, double total, double minStep, Slice slice, Runnable finish) {
+      this.vessel = vessel; this.label = label; this.total = total; this.minStep = minStep; this.slice = slice; this.finish = finish; }
+    public char vessel() { return vessel; }
+    public String label() { return label; }
+    public double fraction() { return total > 0 ? done / total : 1; }
+    public boolean step(Lab l, double sec) {
+      owed += sec; double left = total - done;
+      if (owed < minStep && owed < left - 1e-9) return false;
+      double run = Math.min(owed, left); owed = 0;
+      if (run > 0) slice.run(l, run, done); done += run;
+      if (done >= total - 1e-9) { if (finish != null) finish.run(); return true; }
+      return false;
+    }
   }
 }

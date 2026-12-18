@@ -300,16 +300,11 @@ final class Specials {
         body.add(text("Feed lines run on the bench clock. Inlets draw clear liquid; tubing keeps its contents while paused and must fill before liquid reaches the receiver. Threshold control is sampled, so a fast pump can overshoot.", 620), BorderLayout.NORTH);
         body.add(sized(list, 700, 330), BorderLayout.CENTER);
         JButton add = Theme.button("Add pump", 0); add.addActionListener(e -> configure(-1));
-        run = new Form(); run.num("sec", "Run time · s", 60); run.vessel("watch", "Monitor", lab(), null, null, false);
-        JButton go = Theme.button("Run and plot", 1), liveBtn = Theme.button("Run live on bench", 0);
-        go.addActionListener(e -> app.session.apply(() -> { Lab l = lab(); Vessel w = run.vessel("watch", l); double sec = run.num("sec");
-          double[] o = Ops.timedRun(l, sec, w, 1); l.seconds += sec;
-          Scan s = new Scan("Flow monitor · " + w.id, "Time · s", "").sampleAxes("ml"); s.addSamples(o, 0, 12, o.length / 12);
-          String msg = "Manifold · " + Fmt.num(sec) + " s · " + w.id + " · " + Fmt.num(w.v()) + " mL · pH " + Fmt.num(w.read().pH()); s.info = msg; l.scan = s;
-          if (chart == null) { chart = new Chart(s); body.add(chart, BorderLayout.EAST); } else chart.setScan(s); return msg; }));
+        run = new Form(); run.vessel("watch", "Monitor", lab(), null, null, false);
+        JButton liveBtn = Theme.button("Run the bench clock", 0);
         liveBtn.addActionListener(e -> { app.session.playing = true; app.refresh(false); });
         JPanel south = new JPanel(new BorderLayout(0, 8)); south.setOpaque(false); south.add(row(add, Theme.label(lab().pumps.size() + " / 4 channels", Theme.SMALL, Theme.DIM)), BorderLayout.NORTH);
-        south.add(run); south.add(row(go, liveBtn), BorderLayout.SOUTH); body.add(south, BorderLayout.SOUTH);
+        south.add(row(liveBtn), BorderLayout.SOUTH); body.add(south, BorderLayout.SOUTH);
         live(false);
       }
       @Override String structureKey() { return super.structureKey() + lab().pumps.size(); }
@@ -411,10 +406,11 @@ final class Specials {
           if (ml < 0 || ml > v.space() + 1e-9) throw new VitraException("Fresh solvent must be between 0 and " + Fmt.num(v.space(), 5) + ".");
           if (ml > 0) { boolean useTol = contact.field("solvent") != null ? contact.key("solvent").equals("Tol") : v.toluene() || v.n("Tol") > 0;
             if (useTol) Ops.addTol(l, v, ml, 25); else Ops.addSolvent(l, v, ml); }
-          double[] o = Ops.extract(l, v, contact.num("sec"), contact.num("rate"));
-          List<String> parts = new ArrayList<>();
-          for (var m : Sim.cat.markers) if (o[m.index() * 4] > 0) parts.add(m.name() + " " + Fmt.fixed(o[m.index() * 4 + 2] * 100, 2) + "% upper");
-          return "Extraction " + v.id + " · " + String.join(" · ", parts); }));
+          double sec = contact.num("sec"), rate = contact.num("rate"); char vid = v.id;
+          if (!(sec >= .01 && sec <= 3600)) throw new VitraException("Contact time must be between 0.01 and 3600 s.");
+          Ops.extract(Lab.fromJson(l.toJson()), Lab.fromJson(l.toJson()).vessel(vid), Math.min(sec, 1), rate);   /* inputs checked now */
+          l.jobs.add(new Instruments.Sliced(vid, "Shaking " + vid, sec, Math.min(1, sec), (lab, dt, t0) -> Ops.extract(lab, lab.vessel(vid), dt, rate), null));
+          return "Shaking " + v.id + " for " + Fmt.num(sec) + " s on the bench clock"; }));
         sep = new Form(1); sep.vessel("to", "Receiver", lab(), b.id, null, false);
         sep.choice("layer", "Layer", b.v() > 0 ? "bottom" : "top", false, "bottom", "Aqueous (lower)", "top", (tol ? "Toluene" : "Octanol") + " (upper)");
         sep.num("amt", "Draw · mL", b.v() > 0 ? b.v() : b.orgV());

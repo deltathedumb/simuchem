@@ -100,6 +100,28 @@ public final class Catalog {
     public double madePerHour() { double s = 0; for (Channel c : channels) s += c.perHour(); return s; }
   }
   public final Map<Integer, Production> production = new HashMap<>();
+  /** 0.2.0.0: a container on the stockroom shelf. kind: solid | conc | bench | prep | gas. M for liquids; waters of
+   *  hydration and assay for solids; heat of dilution (kJ/mol, negative releases heat) for concentrated liquids. */
+  public record Bottle(String reagent, String kind, String label, double M, double density, double pct, double waters, double assay, double dilH, String look, String hazard) {
+    public boolean solid() { return kind.equals("solid"); }
+    public boolean custom() { return kind.equals("prep"); }
+    public double mw(Reagent r) { return (r.mw() + 18.015 * waters) / assay; }   /* mass taken per mmol of reagent */
+  }
+  public final Map<String, List<Bottle>> bottleRows = new HashMap<>();
+  /** The shelf for a stock: explicit bottles first, then the forms every lab has (powder, bench solutions, a prep-room order). */
+  public List<Bottle> bottles(Reagent r) {
+    List<Bottle> out = new ArrayList<>(bottleRows.getOrDefault(r.id(), List.of()));
+    boolean hasSolid = out.stream().anyMatch(Bottle::solid);
+    if (r.powder() && !hasSolid) out.add(0, new Bottle(r.id(), "solid", r.metal() >= 0 ? "Granules / turnings" : "Powder / crystals", 0, 0, 0, 0, 1, 0, "", ""));
+    if (r.id().equals("water")) { out.add(new Bottle(r.id(), "bench", "Deionized water", 0, 1, 0, 0, 1, 0, "", "")); return out; }
+    if (r.max() > 0 && r.dye() < 0 && !r.indicator() && !r.id().equals("Tol")) {
+      for (double M : new double[]{6, 2, 1, .5, .1, .01}) if (M <= r.max() + 1e-9 && out.stream().noneMatch(b -> Math.abs(b.M() - M) < 1e-9))
+        out.add(new Bottle(r.id(), "bench", (M >= 1 ? Fmt.num(M) : Fmt.num(M, 2)) + " M solution", M, 1, 0, 0, 1, 0, "", ""));
+      out.add(new Bottle(r.id(), "prep", "Custom concentration (prep room)", 0, 1, 0, 0, 1, 0, "", ""));
+      out.sort(Comparator.comparingInt(b -> List.of("solid", "conc", "bench", "prep").indexOf(b.kind())));
+    } else if (r.max() > 0 && out.stream().noneMatch(b -> !b.solid())) out.add(new Bottle(r.id(), "bench", r.dye() >= 0 ? "Dropper bottle" : "Stock bottle", r.dye() >= 0 ? .001 : r.max(), 1, 0, 0, 1, 0, "", ""));
+    return out;
+  }
   /** ABI 4 tags: amounts carried along with a group of components/metals (nuclides of an element). */
   public record TagGroup(String id, int[] basis, int[] els, int[] mins) {}
   public record Tag(String id, String label, int group, int index) {}
@@ -135,6 +157,7 @@ public final class Catalog {
         case "INFO" -> { if (f[1].equals("nuclide") && f.length >= 7) {
             List<String[]> ms = new ArrayList<>(); for (int j = 7; j + 5 <= f.length; j += 5) ms.add(Arrays.copyOfRange(f, j, j + 5));
             nuclides.put(f[2], new Nuclide(f[2], Integer.parseInt(f[3]), Integer.parseInt(f[4]), dnum(f[5]), f[6].equals("1"), ms)); }
+          if (f[1].equals("bottle") && f.length >= 11) bottleRows.computeIfAbsent(f[2], k -> new ArrayList<>()).add(new Bottle(f[2], f[3], f[4], dnum(f[5]), dnum(f[6]), dnum(f[7]), dnum(f[8]), dnum(f[9]), dnum(f[10]), f.length > 11 ? f[11] : "", f.length > 12 ? f[12] : ""));
           if (f[1].equals("production") && f.length >= 11) {
             List<Channel> ch = new ArrayList<>(); for (int j = 11; j + 3 <= f.length; j += 3) ch.add(new Channel(f[j], dnum(f[j + 1]), dnum(f[j + 2])));
             int z = Integer.parseInt(f[2]);

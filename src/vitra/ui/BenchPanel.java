@@ -72,7 +72,7 @@ public final class BenchPanel extends JComponent {
   private boolean animating() {
     for (Vessel v : app.session.lab.b) { if (v.fizz() > 0 || v.rpm() > 0 || v.bubble() > 1e-3 || v.steam() > 1.5 || v.smoke() > 0) return true;
       for (var gas : Sim.cat.gases) if (v.fume(gas.index()) > 1e-6) return true; }
-    return dragging != null || !app.session.lab.feeds.isEmpty();
+    return dragging != null || !app.session.lab.feeds.isEmpty() || !app.session.lab.jobs.isEmpty();
   }
   private void popup(MouseEvent e, Vessel v) { if (v != null) app.vesselMenu(v).show(this, e.getX(), e.getY()); else app.benchMenu().show(this, e.getX(), e.getY()); }
   private String tooltip(Vessel v) {
@@ -162,6 +162,13 @@ public final class BenchPanel extends JComponent {
     if (target) { g.setColor(new Color(117, 233, 202, 40)); g.fillRoundRect(r.x - 4, r.y - 4, r.width + 8, r.height + 8, 18, 18);
       g.setColor(Theme.MINT); g.setStroke(new BasicStroke(1.6f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND, 1, new float[]{6, 5}, 0)); g.drawRoundRect(r.x - 4, r.y - 4, r.width + 8, r.height + 8, 18, 18); }
     VesselArt.paint(g, v, r.x + 6, r.y + 4, r.width - 12, ART_H, selected, phase, true);
+    Lab.Job job = app.session.lab.job(v.id);
+    if (job != null) {   /* a process running on the clock: label and progress bar over the vessel */
+      int bw = r.width - 24, bx = r.x + 12, by = r.y + 8; double f = Math.max(0, Math.min(1, job.fraction()));
+      g.setColor(new Color(12, 18, 24, 200)); g.fillRoundRect(bx, by, bw, 20, 8, 8);
+      g.setColor(new Color(117, 233, 202, 90)); g.fillRoundRect(bx, by, (int) (bw * f), 20, 8, 8);
+      g.setColor(Theme.INK); g.setFont(Theme.SMALL); g.drawString(ellipsize(g, job.label(), bw - 10), bx + 6, by + 14);
+    }
     int py = r.y + ART_H + 10, ph = r.height - ART_H - 12;
     RoundRectangle2D plate = new RoundRectangle2D.Double(r.x + 4, py, r.width - 8, ph, 12, 12);
     g.setColor(selected ? new Color(0x143934) : new Color(24, 33, 43, 235)); g.fill(plate);
