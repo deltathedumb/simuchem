@@ -27,6 +27,12 @@ typedef struct { int kind; double br, q; int dNuc, dZ, dZ2; } NucMode;
 typedef struct { const char *id; int Z, A; double half; int ref, nm; NucMode m[2]; } Nuclide;
 typedef struct { int nuc; double pb; } ProdCh;
 typedef struct { int Z; const char *reaction; int targetA, nch; ProdCh ch[3]; const char *src; } Prod;
+typedef struct { const char *sp; double eps, nm, w; const char *src; } BandRow;
+typedef struct { const char *ox, *red; double k, ea, nH; const char *src, *text; } RateRow;
+typedef struct { const char *sym, *nuc; double f[4]; int nc; const char *labels[4]; } IsoRow;
+typedef struct { const char *sym, *id, *label, *nu; double lk, mw; const char *color, *src; double gamma, kSurf; } SolRow;
+typedef struct { const char *sym, *id, *name, *formula, *nu; double mw; const char *color, *solid, *hazard; } RgRow;
+typedef struct { const char *sym, *id, *name, *formula, *color; double mw, rho, size; const char *ox; int n; double E0; const char *src, *hazard; } OxRow;
 #include "elements_data.h"
 /* tag index of each non-reference nuclide; tag group of each element; reference nuclide of each element */
 static int nucTag[NNUC], zGroup[119], zRef[119];
@@ -72,6 +78,10 @@ static const char *srcOf(const char *code) {
   if (!strcmp(code, "DS")) return "davison1983";
   if (!strcmp(code, "MG")) return "morgan1967";
   if (!strcmp(code, "BR")) return "br3-1984";
+  if (!strcmp(code, "NG")) return "nea-u-2003";
+  if (!strcmp(code, "HU")) return "nea-org-2005";
+  if (!strcmp(code, "HS")) return "halpern-1956";
+  if (!strcmp(code, "IA")) return "nubase-recall";
   return "vitra-model";
 }
 /* The original compilation behind a code, for the citation note. */
@@ -537,6 +547,11 @@ OP(opElement) {
     }
     break; }
   }
+  /* isotopic composition of the stock: p[3] picks one (0 is the stockroom default) */
+  { int comp = np > 3 ? (int)p[3] : 0;
+    for (int i = 0; i < NISOROW; i++) { const IsoRow *x = &ISOROWS[i]; if (zOf(x->sym) != Z) continue;
+      NEED(comp >= 0 && comp < x->nc, "Unknown isotopic composition.");
+      for (int j = 0; j < NNUC; j++) if (!strcmp(NUCS[j].id, x->nuc) && nucTag[j] >= 0) b->tag[nucTag[j]] += mmol * x->f[comp]; } }
   b->q = 0;
   H->runHooks("phase", b, slot);
   SettleFn settle = (SettleFn)needService("handling.settle"); settle(b, m0, slot);
@@ -690,6 +705,12 @@ VITRA_EXPORT void vitra_module_init(VitraHost *host) {
                "https://en.wikipedia.org/wiki/Isotopes_of_flerovium", "Half-lives, decay branches and production cross sections of the superheavy nuclides");
   H->addSource("nagame2002", "Nagame et al., Production cross sections of ²⁶¹Rf and ²⁶²Db in bombardments of ²⁴⁸Cm with ¹⁸O and ¹⁹F ions, J. Nucl. Radiochem. Sci. 3 (2002) 85",
                "https://www.jstage.jst.go.jp/article/jnrs2000/3/1/3_1_85/_article", "σ(²⁴⁸Cm(¹⁸O,5n)²⁶¹Rf) = 13 ± 3 nb at 94 MeV; 11 nb for the 2.1 s state (Haba et al., Phys. Rev. C 2011)");
+  H->addSource("nea-u-2003", "Guillaumont et al., Update on the Chemical Thermodynamics of Uranium, Neptunium, Plutonium, Americium and Technetium (NEA-TDB vol. 5, 2003)", "https://www.oecd-nea.org/jcms/pl_13950",
+               "Uranyl and U(IV) complex and solid constants at I = 0, 25 °C. Recalled values, not checked against a fetched copy in this build");
+  H->addSource("nea-org-2005", "Hummel et al., Chemical Thermodynamics of Compounds and Complexes of U, Np, Pu, Am, Tc, Se, Ni and Zr with Selected Organic Ligands (NEA-TDB vol. 9, 2005)", "https://www.oecd-nea.org/jcms/pl_14272",
+               "Oxalate, citrate and acetate complexes. Recalled values");
+  H->addSource("halpern-1956", "Halpern & Smith, Kinetics of the oxidation of uranium(IV) by molecular oxygen in aqueous perchloric acid solution, Can. J. Chem. 34 (1956) 1419", "https://doi.org/10.1139/v56-182",
+               "−d[U(IV)]/dt = k[U(IV)][O₂]/[H⁺], k ≈ 2×10¹⁴ exp(−22 000/RT) s⁻¹");
   H->addSource("vitra-model", "Vitra model estimate", "", "No literature value was found; chosen to reproduce common laboratory behaviour");
   static const struct { const char *id, *label, *sym; } GASES[] = {{"He", "He", "He"}, {"Ne", "Ne", "Ne"}, {"Ar", "Ar", "Ar"}, {"Kr", "Kr", "Kr"},
     {"Xe", "Xe", "Xe"}, {"N2", "N₂", "N"}, {"Rn", "Rn", "Rn"}, {"Cl2", "Cl₂", "Cl"}};
@@ -712,12 +733,40 @@ VITRA_EXPORT void vitra_module_init(VitraHost *host) {
       H->addMineral(id, x->solid, H->nu(x->solidNu), x->ks, x->solidMw, solidColor(x->sym), 0, 0);
       C(x->sym, x->kSrc, "%s solubility: log *K = %.2f", x->solid, x->ks);
     }
-    Couple c = {0}; static char cids[16][16]; snprintf(cids[i], sizeof cids[i], "x:%s", x->id); c.id = cids[i];
+    Couple c = {0}; static char cids[64][16]; snprintf(cids[i], sizeof cids[i], "x:%s", x->id); c.id = cids[i];
     c.n = x->n; c.E = x->E0; c.ox = H->nu(x->ox); c.red = H->nu(x->red); c.h = -x->n * 96.485 * x->E0;
     c.minPH = c.maxPH = c.revMinPH = NAN;
     H->addCouple(&c);
     C(x->sym, x->eSrc, "E° = %+.3f V for %s ⇌ %s (%d e⁻)", x->E0, x->ox, x->red, x->n);
   }
+  /* 0.2.0.0 depth data: further solids, stock compounds, absorption bands and slow redox pairs */
+  for (int i = 0; i < NSOLROW; i++) { const SolRow *x = &SOLROWS[i];
+    Mineral *m = H->addMineral(x->id, x->label, H->nu(x->nu), x->lk, x->mw, x->color, 0, 0);
+    if (x->gamma > 0) m->gamma = x->gamma; if (x->kSurf > 0) m->kSurf = x->kSurf;
+    C(x->sym, x->src, "%s: log K = %.2f for %s", x->label, x->lk, x->nu); }
+  for (int i = 0; i < NRGROW; i++) { const RgRow *x = &RGROWS[i];
+    Nu full = H->nu(x->nu), n = {{0}, {0}, 0}; int bh = H->basisIndex("H");   /* protons follow from charge balance */
+    for (int j = 0; j < full.len; j++) if (full.k[j] != bh) { n.k[n.len] = full.k[j]; n.v[n.len] = full.v[j]; n.len++; }
+    Reagent *r = H->addReagent(x->id, x->name, x->formula, "Compounds", n, x->mw, 1, x->color, 0);
+    if (x->solid && *x->solid) { int m = H->mineralIndex(x->solid); if (m >= 0) r->phase = m; }
+    if (x->hazard && *x->hazard) C(x->sym, "M", "%s: %s", x->name, x->hazard); }
+  for (int i = 0; i < NOXROW; i++) { const OxRow *x = &OXROWS[i];   /* redox-active solids (oxides that dissolve by oxidation) */
+    ElSolid e = {0}; e.id = x->id; e.name = x->name; e.label = x->formula; e.color = x->color; e.mw = x->mw; e.passLo = e.passHi = NAN;
+    e.particulate = 1; e.rho = x->rho; e.size = x->size;
+    int k = H->addElSolid(&e); static char rid[16][32], cid[16][24]; snprintf(rid[i], sizeof rid[i], "cpd:%s", x->id); snprintf(cid[i], sizeof cid[i], "s:%s", x->id);
+    Nu none = {{0}, {0}, 0}; Reagent *r = H->addReagent(rid[i], x->name, x->formula, "Compounds", none, x->mw, 1, x->color, 0); r->metal = k;
+    char red[40]; snprintf(red, sizeof red, "m:%s:1", x->id);
+    Couple c = {0}; c.id = cid[i]; c.n = x->n; c.E = x->E0; c.ox = H->nu(x->ox); c.red = H->nu(red); c.h = -x->n * 96.485 * x->E0;
+    c.minPH = c.maxPH = c.revMinPH = NAN; c.redOnly = 1;   /* only dissolves: the crystal never forms from solution here */
+    H->addCouple(&c);
+    C(x->sym, x->src, "%s: E° = %+.3f V for %s + %de⁻ ⇌ %s", x->name, x->E0, x->ox, x->n, x->formula);
+    if (x->hazard && *x->hazard) C(x->sym, "M", "%s: %s", x->name, x->hazard); }
+  { void (*band)(const char *, double, double, double) = (void (*)(const char *, double, double, double))H->service("optics.band");
+    if (band) for (int i = 0; i < NBANDROW; i++) band(BANDROWS[i].sp, BANDROWS[i].eps, BANDROWS[i].nm, BANDROWS[i].w); }
+  for (int i = 0; i < NRATEROW; i++) { const RateRow *x = &RATEROWS[i]; char id[80]; double pr[3] = {x->k, x->ea, x->nH};
+    snprintf(id, sizeof id, "pair:%s+%s", x->ox, x->red); H->addRate(id, pr, 3);
+    const char *sym = strchr(x->red, ':') ? x->red + 2 : x->red; char el[4] = {0}; el[0] = sym[0]; if (sym[1] >= 'a' && sym[1] <= 'z') el[1] = sym[1];
+    C(el, x->src, "%s", x->text); }
   /* Dissolved oxygen: water in contact with air holds O₂ at its Henry's-law saturation. */
   bO2 = H->addBasis("O2aq", "O₂(aq)", 0, 0);
   { Nu self = {{bO2}, {1}, 1}; H->addSpecies("O2aq", "O₂(aq)", self, 0, 0, 0); }
@@ -771,6 +820,13 @@ VITRA_EXPORT void vitra_module_init(VitraHost *host) {
       for (int q = 0; q < np2; q++) { int z = zOf(parts[q]); if (z && zBasis[z] >= 0) H->basis[zBasis[z]].trace = 1; }
     }
     info(e);
+  }
+  for (int i = 0; i < NISOROW; i++) {   /* isotopic compositions on offer: Z, labels (one row per element) */
+    const IsoRow *x = &ISOROWS[i]; int seen = 0; for (int j = 0; j < i; j++) if (!strcmp(ISOROWS[j].sym, x->sym)) seen = 1;
+    if (seen) continue;
+    char line[512]; int n = snprintf(line, sizeof line, "%d", zOf(x->sym));
+    for (int j = 0; j < x->nc; j++) n += snprintf(line + n, sizeof line - n, "\t%s", x->labels[j]);
+    H->addInfo("isotopes", line);
   }
   for (int i = 0; i < NNUC; i++) {   /* nuclide table for the element card: id, Z, A, half-life, reference, modes */
     const Nuclide *u = &NUCS[i]; char line[512]; int n = snprintf(line, sizeof line, "%s\t%d\t%d\t%.10g\t%d", u->id, u->Z, u->A, u->half, u->ref);

@@ -5,9 +5,15 @@
 MODULE("optics", "Absorption spectra, sample color, spectrometer and polarimeter", 70)
 
 static int S_Suc, S_Glc, S_Fru, D_Starch;
-typedef struct { int n; double amp[96], at[96], w[96], scatter; } Bands;
+typedef struct { int n; double amp[256], at[256], w[256], scatter; } Bands;
 static double C_(const Result *r, const char *id) { return cval(r, H->speciesIndex(id)); }
-static void peak(Bands *B, double m, double amp, double at, double w) { if (m && !isnan(m) && at && B->n < 96) { B->amp[B->n] = m * amp; B->at[B->n] = at; B->w[B->n] = w; B->n++; } }
+static void peak(Bands *B, double m, double amp, double at, double w) { if (m && !isnan(m) && at && B->n < 256) { B->amp[B->n] = m * amp; B->at[B->n] = at; B->w[B->n] = w; B->n++; } }
+/* 0.2.0.0: bands registered by other modules (service "optics.band": species id, ε M⁻¹cm⁻¹, centre nm, width nm). */
+static struct { int sp; double eps, nm, w; } XB[1024]; static int NXB;
+static void addBand(const char *speciesId, double eps, double nm, double w) {
+  int s = H->speciesIndex(speciesId); if (s < 0 || NXB >= 1024 || !(eps > 0 && nm > 0 && w > 0)) return;
+  XB[NXB].sp = s; XB[NXB].eps = eps; XB[NXB].nm = nm; XB[NXB].w = w; NXB++;
+}
 static void bandsFor(const Vessel *b, Bands *B) {
   B->n = 0; B->scatter = 0;
   if (!b->v) return;
@@ -27,11 +33,9 @@ static void bandsFor(const Vessel *b, Bands *B) {
   peak(B, C_(r, "PdCl4"), 160, 474, 50); peak(B, C_(r, "PdCl4"), 9500, 279, 25); peak(B, C_(r, "Pd"), 100, 380, 50);
   peak(B, C_(r, "IrCl6"), 4000, 488, 30); peak(B, C_(r, "IrCl6"), 3800, 434, 25);
   peak(B, C_(r, "PtCl4"), 60, 390, 40); peak(B, C_(r, "PtCl4"), 18, 475, 40);
-  peak(B, C_(r, "UO2") + C_(r, "UO2OH") + C_(r, "U2O4OH2"), 8, 414, 30);
   peak(B, C_(r, "Nd"), 7, 575, 8); peak(B, C_(r, "Nd"), 4, 520, 10); peak(B, C_(r, "Nd"), 6, 740, 10);
   peak(B, C_(r, "Pr"), 10, 444, 6); peak(B, C_(r, "Pr"), 4, 469, 6); peak(B, C_(r, "Pr"), 4.5, 482, 6); peak(B, C_(r, "Pr"), 2, 589, 6);
   peak(B, C_(r, "Er"), 3, 523, 6); peak(B, C_(r, "Er"), 2, 488, 6); peak(B, C_(r, "Ho"), 4, 450, 6); peak(B, C_(r, "Ho"), 3, 537, 8);
-  peak(B, C_(r, "U4"), 58, 648, 30); peak(B, C_(r, "U4"), 20, 548, 20);
   peak(B, C_(r, "Pu"), 55, 470, 30); peak(B, C_(r, "Pu"), 30, 655, 30); peak(B, C_(r, "Pu3"), 35, 600, 30); peak(B, C_(r, "Pu3"), 38, 560, 25);
   peak(B, C_(r, "PuO22"), 550, 830, 4); peak(B, C_(r, "PuO22"), 15, 505, 60);
   peak(B, C_(r, "Np4"), 127, 723, 8); peak(B, C_(r, "Np3"), 45, 552, 40); peak(B, C_(r, "NpO22"), 20, 476, 50);
@@ -41,6 +45,7 @@ static void bandsFor(const Vessel *b, Bands *B) {
   for (int n = 3; n <= 6; n++) { char id[8]; snprintf(id, sizeof id, "NiN%d", n); peak(B, C_(r, id), 6, 580, 60); }
   peak(B, C_(r, "Co"), 4.8, 510, 50); peak(B, C_(r, "CuEDTA"), 90, 735, 110);
   peak(B, C_(r, "H2EBT"), 15000, 530, 60); peak(B, C_(r, "MgEBT") + C_(r, "CaEBT"), 15000, 530, 60); peak(B, C_(r, "HEBT"), 15000, 615, 65); peak(B, C_(r, "EBT"), 12000, 470, 60);
+  for (int i = 0; i < NXB; i++) peak(B, cval(r, XB[i].sp), XB[i].eps, XB[i].nm, XB[i].w);
   if (D_Starch >= 0 && b->dye[D_Starch] > 0) peak(B, C_(r, "I3") + C_(r, "I2") * .3, 40000, 600, 85);
   for (int k = 0; k < ND; k++) {
     const Dye *dy = &H->dyes[k];
@@ -108,6 +113,7 @@ OP(opRotation) { UNUSED_OP; out[0] = rotation(vs[0], p[0]); return 1; }
 VITRA_EXPORT void vitra_module_init(VitraHost *host) {
   H = host;
   H->provide("optics.rotation", (void *)rotation);
+  H->provide("optics.band", (void *)addBand);
   H->addOp("shade", opShade); H->addOp("optics", opOptics); H->addOp("spectrum", opSpectrum); H->addOp("rotation", opRotation);
 }
 VITRA_EXPORT void vitra_module_ready(VitraHost *host) {

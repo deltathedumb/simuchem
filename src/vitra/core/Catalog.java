@@ -83,6 +83,8 @@ public final class Catalog {
   /** A nuclide the decay model follows; modes as (kind, branch, daughter nuclide id or "", daughter Z, decay energy MeV). */
   public record Nuclide(String id, int z, int a, double half, boolean ref, List<String[]> modes) {}
   public final Map<String, Nuclide> nuclides = new LinkedHashMap<>();
+  /** 0.2.0.0: isotopic compositions an element can be ordered in (index 0 is the stockroom default). */
+  public final Map<Integer, List<String>> isotopes = new HashMap<>();
   /** One production channel of an accelerator run: the nuclide made, its cross section (pb) and atoms made per hour in the target. */
   public record Channel(String nuclide, double pb, double perHour) {}
   /** 0.1.4.0: how a superheavy element is made (heavy-ion fusion at a standard facility). */
@@ -157,6 +159,7 @@ public final class Catalog {
         case "INFO" -> { if (f[1].equals("nuclide") && f.length >= 7) {
             List<String[]> ms = new ArrayList<>(); for (int j = 7; j + 5 <= f.length; j += 5) ms.add(Arrays.copyOfRange(f, j, j + 5));
             nuclides.put(f[2], new Nuclide(f[2], Integer.parseInt(f[3]), Integer.parseInt(f[4]), dnum(f[5]), f[6].equals("1"), ms)); }
+          if (f[1].equals("isotopes") && f.length >= 4) isotopes.put(Integer.parseInt(f[2]), List.of(Arrays.copyOfRange(f, 3, f.length)));
           if (f[1].equals("bottle") && f.length >= 11) bottleRows.computeIfAbsent(f[2], k -> new ArrayList<>()).add(new Bottle(f[2], f[3], f[4], dnum(f[5]), dnum(f[6]), dnum(f[7]), dnum(f[8]), dnum(f[9]), dnum(f[10]), f.length > 11 ? f[11] : "", f.length > 12 ? f[12] : ""));
           if (f[1].equals("production") && f.length >= 11) {
             List<Channel> ch = new ArrayList<>(); for (int j = 11; j + 3 <= f.length; j += 3) ch.add(new Channel(f[j], dnum(f[j + 1]), dnum(f[j + 2])));

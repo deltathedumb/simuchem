@@ -17,7 +17,7 @@ final class PeriodicTable extends Instruments.Window {
   private Catalog.Element sel;
   private final Grid grid = new Grid();
   private final JEditorPane details = new JEditorPane("text/html", "");
-  private final JComboBox<String> form = new JComboBox<>();
+  private final JComboBox<String> form = new JComboBox<>(), iso = new JComboBox<>();
   private final JTextField amount = new JTextField("100", 8);
   private final JComboBox<String> unit = new JComboBox<>(new String[]{"g", "mg", "µg", "ng", "atoms"});
   private final JLabel limit = Theme.label(" ", Theme.SMALL, Theme.DIM), result = Theme.label(" ", Theme.SMALL, Theme.DIM);
@@ -59,6 +59,7 @@ final class PeriodicTable extends Instruments.Window {
     JPanel f = new JPanel(new GridLayout(0, 1, 0, 4)); f.setOpaque(false);
     f.add(heading);
     f.add(form);
+    f.add(iso);
     JPanel amt = new JPanel(new BorderLayout(6, 0)); amt.setOpaque(false); amt.add(amount, BorderLayout.CENTER); amt.add(unit, BorderLayout.EAST); f.add(amt);
     f.add(limit);
     card.add(f, BorderLayout.NORTH);
@@ -86,6 +87,7 @@ final class PeriodicTable extends Instruments.Window {
     Catalog.Production pr = Sim.cat.production.get(e.z());
     heading.setText(pr != null ? "Order from the accelerator" : "Take from the stockroom");
     if (pr != null) {
+      iso.removeAllItems(); iso.addItem("Isotopes: as made in the target"); iso.setEnabled(false);
       form.addItem("Collect, then deliver: " + pr.reaction());
       form.addItem("Online beam: atoms flow in as the clock runs");
       unit.setModel(new DefaultComboBoxModel<>(new String[]{"h of beam"}));
@@ -93,6 +95,9 @@ final class PeriodicTable extends Instruments.Window {
       amount.setText(Fmt.num(h < 1 ? Math.round(h * 20) / 20.0 : h < 20 ? Math.round(h) : Math.round(h / 10) * 10.0, 3));
       details.setText(html(e)); details.setCaretPosition(0); result.setText(" "); hint(); return;
     }
+    iso.removeAllItems(); List<String> isos = Sim.cat.isotopes.get(e.z());
+    if (isos != null) { for (String s : isos) iso.addItem("Isotopes: " + s); iso.setEnabled(isos.size() > 1); }
+    else { iso.addItem(e.radioactive() ? "Isotope: " + e.sym() + "-" + e.isotope() : "Isotopes: natural abundance"); iso.setEnabled(false); }
     if (unit.getItemCount() != 5) unit.setModel(new DefaultComboBoxModel<>(new String[]{"g", "mg", "µg", "ng", "atoms"}));
     form.addItem("As stocked: " + e.form());
     if (!e.compound().isEmpty() && !e.compound().equals(e.reagent())) form.addItem("Compound: " + e.cpdName() + " · " + e.cpdFormula());
@@ -174,15 +179,15 @@ final class PeriodicTable extends Instruments.Window {
       return;
     }
     double n; try { n = mmol(); } catch (NumberFormatException ex) { result.setText("Enter an amount."); result.setForeground(Theme.WARN); return; }
-    Catalog.Element e = sel; int f = form.getSelectedIndex() == 1 ? 1 : 0; char vid = v.id;
+    Catalog.Element e = sel; int f = form.getSelectedIndex() == 1 ? 1 : 0; char vid = v.id; int isoIdx = Sim.cat.isotopes.containsKey(e.z()) ? Math.max(0, iso.getSelectedIndex()) : 0;
     String what = f == 1 ? e.cpdName() : e.form();
     String amt = amount.getText().trim() + " " + unit.getSelectedItem();
     double gpmNow = gramsPerMmol() / 1000;
     boolean ok = app.session.apply(() -> {
       Lab l = app.session.lab;
-      Lab check = Lab.fromJson(l.toJson()); Ops.element(check, check.vessel(vid), e.z(), f, n);   /* limits and chemistry, checked once on a copy */
+      Lab check = Lab.fromJson(l.toJson()); Ops.element(check, check.vessel(vid), e.z(), f, n, isoIdx);   /* limits and chemistry, checked once on a copy */
       double gpm = gpmNow;   /* mg per mmol → g per mmol */
-      l.jobs.add(new Ops.ElementAddition(vid, e.z(), f, n, gpm, amt + " " + e.name()));
+      l.jobs.add(new Ops.ElementAddition(vid, e.z(), f, n, gpm, amt + " " + e.name(), isoIdx));
       return amt + " " + e.name() + " (" + what + ") → " + vid + (app.session.playing ? "" : " · starts when the clock runs");
     });
     result.setText("<html>" + (ok ? "Adding " + amt + " to " + vid + "." : app.session.lastError) + "</html>");

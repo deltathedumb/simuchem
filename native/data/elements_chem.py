@@ -500,6 +500,94 @@ xion('Pu', 'PuO2', 'PuO₂⁺', 1, 50, ('PuO2:1 H:4', 'Pu:1', 1, 1.035, 'KI'), [
 xion('Pu', 'PuO22', 'PuO₂²⁺', 2, 64, ('PuO22:1', 'PuO2:1', 1, 0.940, 'KI'), [('PuO22OH', 'PuO₂OH⁺', 'PuO22:1 H:-1', -5.5, 'CN')],
      ('PuO₂(OH)₂ (amorphous, hydrous)', 28 - 22.8, 'CN', 'PuO22:1 H:-2', 305.0))
 
+# ---------------------------------------------------------------------------------------------
+# 0.2.0.0 DEPTH DATA. Absorption bands, slow redox pairs, isotopic compositions and further stock
+# reagents. Source codes as above, plus:
+#   NG  NEA-TDB uranium update (Guillaumont et al. 2003), recalled           -> "nea-u-2003"
+#   HU  NEA-TDB organic ligands (Hummel et al. 2005), recalled                -> "nea-org-2005"
+#   HS  Halpern & Smith, Can. J. Chem. 34, 1419 (1956)                       -> "halpern-1956"
+#   IA  IAEA / NUBASE isotopic abundances                                    -> "nubase-recall"
+# ---------------------------------------------------------------------------------------------
+def xsp(bid, sid, label, nu, lk, src):
+    """A complex of an extra oxidation state (registered after that ion exists)."""
+    for x in EXTRA:
+        if x['id'] == bid: x['sp'].append((sid, label, nu, lk, src)); return
+    raise SystemExit('no extra ion ' + bid)
+BANDS = []   # (species id, molar absorptivity M⁻¹cm⁻¹, centre nm, width nm, src)
+def band(sid, eps, nm, w, src='M'): BANDS.append((sid, eps, nm, w, src))
+RATES = []   # (oxidant couple, reductant couple, k, Ea kJ/mol, order in H⁺, src, text): −d[red]/dt = k[ox][red][H⁺]^n
+def slow(ox, red, k, ea, nH, src, text): RATES.append((ox, red, k, ea, nH, src, text))
+ISO = {}     # sym: (labels, {nuclide: [atom fraction per composition]}), reference isotope takes the rest
+def iso(sym, labels, fr): ISO[sym] = (labels, fr)
+XRG = []     # further stock compounds: (sym, id, name, formula, nu, mw, color, solid id or '', hazard)
+def reag(sym, rid, name, formula, nu, mw, color, solid='', hazard=''): XRG.append((sym, rid, name, formula, nu, mw, color, solid, hazard))
+XSOL = []    # further solids: (sym, id, label, nu, log K (dissolution, as written in nu), mw, color, src, γ J/m², k_surf cm/s)
+def solid(sym, sid, label, nu, lk, mw, color, src, gamma=0, ksurf=0): XSOL.append((sym, sid, label, nu, lk, mw, color, src, gamma, ksurf))
+
+# ---- uranium --------------------------------------------------------------------------------
+# Uranyl complexes (NEA-TDB 2003, I = 0, 25 °C; basis UO₂²⁺ + ligand)
+for sid, lab, nu, lk in [
+    ('UO2CO3', 'UO₂CO₃(aq)', 'UO2:1 C:1', 9.94), ('UO2CO32', 'UO₂(CO₃)₂²⁻', 'UO2:1 C:2', 16.61), ('UO2CO33', 'UO₂(CO₃)₃⁴⁻', 'UO2:1 C:3', 21.84),
+    ('U3CO36', '(UO₂)₃(CO₃)₆⁶⁻', 'UO2:3 C:6', 54.0), ('U2CO3OH3', '(UO₂)₂CO₃(OH)₃⁻', 'UO2:2 C:1 H:-3', -0.855),
+    ('CaUO2CO33', 'CaUO₂(CO₃)₃²⁻', 'Ca:1 UO2:1 C:3', 27.18), ('Ca2UO2CO33', 'Ca₂UO₂(CO₃)₃(aq)', 'Ca:2 UO2:1 C:3', 30.70),
+    ('UO2SO4', 'UO₂SO₄(aq)', 'UO2:1 SO4:1', 3.15), ('UO2SO42', 'UO₂(SO₄)₂²⁻', 'UO2:1 SO4:2', 4.14), ('UO2SO43', 'UO₂(SO₄)₃⁴⁻', 'UO2:1 SO4:3', 3.02),
+    ('UO2F', 'UO₂F⁺', 'UO2:1 F:1', 5.16), ('UO2F2', 'UO₂F₂(aq)', 'UO2:1 F:2', 8.83), ('UO2F3', 'UO₂F₃⁻', 'UO2:1 F:3', 10.90), ('UO2F4', 'UO₂F₄²⁻', 'UO2:1 F:4', 11.84),
+    ('UO2Cl', 'UO₂Cl⁺', 'UO2:1 Cl:1', 0.17), ('UO2Cl2', 'UO₂Cl₂(aq)', 'UO2:1 Cl:2', -1.10), ('UO2NO3', 'UO₂NO₃⁺', 'UO2:1 NO3:1', 0.30),
+    # phosphate: UO₂²⁺ + HPO₄²⁻ 7.24, + H₃PO₄ − H⁺ 1.12, + H₃PO₄ 0.76, + PO₄³⁻ 13.23 (rewritten on PO₄³⁻ with log K(HPO₄) 12.346, H₂PO₄ 19.553, H₃PO₄ 21.701)
+    ('UO2HPO4', 'UO₂HPO₄(aq)', 'UO2:1 P:1 H:1', 7.24 + 12.346), ('UO2H2PO4', 'UO₂H₂PO₄⁺', 'UO2:1 P:1 H:2', 1.12 + 21.701),
+    ('UO2H3PO4', 'UO₂H₃PO₄²⁺', 'UO2:1 P:1 H:3', 0.76 + 21.701), ('UO2PO4', 'UO₂PO₄⁻', 'UO2:1 P:1', 13.23)]:
+    sp('U', sid, lab, nu, lk, 'NG')
+# organic ligands (NEA 2005)
+for sid, lab, nu, lk in [('UO2Ox', 'UO₂C₂O₄(aq)', 'UO2:1 Ox:1', 7.13), ('UO2Ox2', 'UO₂(C₂O₄)₂²⁻', 'UO2:1 Ox:2', 11.65), ('UO2Ox3', 'UO₂(C₂O₄)₃⁴⁻', 'UO2:1 Ox:3', 13.8),
+                         ('UO2Cit', 'UO₂Cit⁻', 'UO2:1 Cit:1', 8.96), ('U2Cit2', '(UO₂)₂Cit₂²⁻', 'UO2:2 Cit:2', 21.3),
+                         ('UO2Ac', 'UO₂(CH₃COO)⁺', 'UO2:1 Ac:1', 2.86), ('UO2Ac2', 'UO₂(CH₃COO)₂(aq)', 'UO2:1 Ac:2', 4.79), ('UO2Ac3', 'UO₂(CH₃COO)₃⁻', 'UO2:1 Ac:3', 6.36)]:
+    sp('U', sid, lab, nu, lk, 'HU')
+# uranyl solids
+solid('U', 'Rutherfordine', 'UO₂CO₃ (rutherfordine)', 'UO2:1 C:1', -14.76, 330.04, '#f2e27a', 'NG')
+solid('U', 'NaDiuranate', 'Na₂U₂O₇ (sodium diuranate)', 'Na:2 UO2:2 H:-6', 22.6, 634.03, '#f0c419', 'NG')
+# ammonium diuranate ("yellowcake" from ammonia): no critical value; taken as the sodium salt's
+# log K, with NH₄⁺ written as NH₃ + H⁺ (pKa 9.252)
+solid('U', 'ADU', '(NH₄)₂U₂O₇ (ammonium diuranate)', 'N:2 UO2:2 H:-4', 22.6 - 2 * 9.252, 624.13, '#f3cf2a', 'A')
+solid('U', 'UPhos', '(UO₂)₃(PO₄)₂·4H₂O (uranyl phosphate)', 'UO2:3 P:2', -53.32, 1082.1, '#f1ea8c', 'NG')
+# studtite, the uranyl peroxide that H₂O₂ precipitates from acid uranyl solutions (Kubatko et al. 2003)
+solid('U', 'Studtite', 'UO₂(O₂)·4H₂O (studtite)', 'UO2:1 H2O2:1 H:-2', -2.88, 374.1, '#f6f0c4', 'R')
+# Crystalline UO₂ (the weighed powder) is a redox-active solid like MnO₂: it dissolves by oxidation
+# at its surface (UO₂ → UO₂²⁺ + 2e⁻). E° = E°(UO₂²⁺/U⁴⁺) + (0.05916/2)·4.85 with log K 4.85 for
+# U⁴⁺ + 2H₂O → UO₂(cr) + 4H⁺ (NEA 2003). From solution only amorphous UO₂·xH₂O forms.
+OXS = []     # redox-active solids: (sym, id, name, formula, color, mw, ρ, grain cm, couple ox, n, E°, src, hazard)
+def oxsolid(sym, sid, name, formula, color, mw, rho, size, ox, n, E0, src, hazard=''): OXS.append((sym, sid, name, formula, color, mw, rho, size, ox, n, E0, src, hazard))
+oxsolid('U', 'UO2s', 'Uranium dioxide (brown-black powder)', 'UO₂', '#2c2a26', 270.03, 10.97, 1e-3, 'UO2:1', 2, 0.273 + 0.029579 * 4.85, 'NG',
+        'Weakly radioactive (α) and toxic; dissolves only in oxidizing acids (nitric).')
+solid('U', 'UF4', 'UF₄·2.5H₂O', 'U4:1 F:4', -33.5, 359.06, '#4f8a52', 'NG')
+solid('U', 'UOx2', 'U(C₂O₄)₂·6H₂O (uranium(IV) oxalate)', 'U4:1 Ox:2', -20.6, 522.1, '#6fa86a', 'A')
+# U(IV) complexes (NEA 2003)
+for sid, lab, nu, lk in [('UF3p', 'UF³⁺', 'U4:1 F:1', 9.42), ('UF2p', 'UF₂²⁺', 'U4:1 F:2', 16.56), ('UF3m', 'UF₃⁺', 'U4:1 F:3', 21.89), ('UF4aq', 'UF₄(aq)', 'U4:1 F:4', 26.34),
+                         ('UCl3p', 'UCl³⁺', 'U4:1 Cl:1', 1.72), ('USO4', 'USO₄²⁺', 'U4:1 SO4:1', 6.58), ('USO42', 'U(SO₄)₂(aq)', 'U4:1 SO4:2', 10.51)]:
+    xsp('U4', sid, lab, nu, lk, 'NG')
+# colours: uranyl yellow (weak 414 nm band, stronger in carbonate), U(IV) green, U(III) red-brown
+for s2 in ['UO2', 'UO2OH', 'U2O4OH2', 'UO2SO4', 'UO2Cl', 'UO2NO3', 'UO2Ac', 'UO2Ac2']: band(s2, 8, 414, 30)
+band('U3O6OH5', 60, 425, 35); band('UO2CO33', 24, 449, 30); band('UO2CO32', 18, 440, 30); band('UO2Ox', 30, 420, 35); band('UO2Cit', 40, 420, 40)
+for s2 in ['U4', 'UOH3', 'USO4', 'UCl3p', 'UF3p', 'UF2p']: band(s2, 58, 648, 30); band(s2, 20, 548, 20); band(s2, 20, 430, 25); band(s2, 14, 495, 20); band(s2, 40, 380, 50)
+band('U3', 1500, 520, 60); band('U3', 1200, 880, 40); band('U3', 600, 360, 50)
+# slow pairs: U(IV) + air (Halpern & Smith 1956), U(III) + water and air (estimates: U³⁺ solutions
+# turn green over tens of minutes, at once on shaking in air)
+slow('O2aq', 'x:U4', 0.015, 92.0, -1, 'HS', 'U(IV) oxidation by dissolved O₂: −d[U(IV)]/dt = k[U(IV)][O₂]/[H⁺], k = 2×10¹⁴·exp(−22 kcal/RT) s⁻¹ = 0.015 s⁻¹ at 25 °C')
+slow('H2', 'x:U3', 4e-4, 50.0, 0, 'A', 'U³⁺ reduces water to H₂: −d[U(III)]/dt = k[U(III)], k ≈ 4×10⁻⁴ s⁻¹ (half-life about 30 min, estimate)')
+slow('NO3', 'x:U4', 2.4e-5, 70.0, 1, 'A', 'U(IV) oxidation by nitric acid: −d[U(IV)]/dt = k[U(IV)][NO₃⁻][H⁺], k ≈ 2.4×10⁻⁵ M⁻²s⁻¹, Ea 70 kJ/mol (estimate: half an hour in cold 4 M HNO₃, minutes hot; the real reaction is autocatalysed by HNO₂)')
+# oxidative dissolution of the UO₂ powder (rates per cm² of surface): nitric acid (estimate giving
+# about 20 min for 0.5 g of fine powder in 4 M HNO₃ near 85 °C and a day cold) and dissolved O₂
+# (≈10⁻⁹ mol m⁻² s⁻¹ in air-saturated acid, order of the literature on UO₂ corrosion)
+slow('NO3', 's:UO2s', 5.9e-9, 60.0, 1, 'A', 'UO₂ + HNO₃ at the surface: rate = k·area·[NO₃⁻][H⁺], k ≈ 6×10⁻⁹ mmol cm⁻² s⁻¹ M⁻², Ea 60 kJ/mol (estimate)')
+slow('x:U4', 's:UO2s', 0, 0, 0, 'A', 'Crystalline UO₂ does not dissolve as U⁴⁺ in non-oxidizing acid at a useful rate (rate set to zero)')
+slow('O2aq', 's:UO2s', 4e-7, 40.0, 0, 'A', 'UO₂ + dissolved O₂ at the surface: about 10⁻⁹ mol m⁻² s⁻¹ in air-saturated water (estimate)')
+slow('O2aq', 'x:U3', 1e3, 20.0, 0, 'A', 'U³⁺ + O₂: k ≈ 10³ M⁻¹s⁻¹ (estimate: seconds in air-saturated water)')
+# isotopes: depleted (0.20 % ²³⁵U) as stocked, or natural (0.7204 % ²³⁵U, 0.0054 % ²³⁴U)
+iso('U', ['depleted (0.20 % ²³⁵U)', 'natural (0.720 % ²³⁵U)'], {'U-235': [0.0020, 0.007204], 'U-234': [0.000010, 0.000054]})
+reag('U', 'cpd:UAc', 'Uranyl acetate dihydrate (depleted uranium)', 'UO₂(CH₃COO)₂·2H₂O', 'UO2:1 Ac:2', 424.15, '#f3e48a', '',
+     'Weakly radioactive (α) and toxic; the electron-microscopy stain.')
+reag('U', 'cpd:UO3', 'Uranium trioxide (orange powder)', 'UO₃', 'UO2:1 H:-2', 286.03, '#e8902a', 'xU', 'Weakly radioactive (α) and toxic; dissolves in acids as uranyl.')
+xion('U', 'U3', 'U³⁺', 3, 200, ('U4:1', 'U3:1', 1, -0.553, 'NG'), [('UOH2p', 'UOH²⁺', 'U3:1 H:-1', -6.5, 'A')])
+
 # ---- radioactive decay of the stocked isotope ---------------------------------------------------
 # sym: (mass number, mode, daughter, branch of first mode, second mode, second daughter, MeV deposited per decay)
 # Daughters of short-lived progeny are collapsed into the parent decay when the progeny live < 1 h.
@@ -545,6 +633,8 @@ Md-258 | a | 51.6 d | 7.27 | Es-254
 No-259 | a 75; EC 25 | 58 min | 7.9; 0.5 | Fm-255; Md
 Lr-266 | SF | 11 h | 200 | SF
 Cm-248 | a 91.61; SF 8.39 | 3.48e5 y | 5.162; 200 | Pu-244; SF
+U-235 | a | 7.04e8 y | 4.679 | Th-231
+Th-231 | b- | 25.52 h | 0.391 | Pa-231
 """
 UNITS_S = {'y': 3.15576e7, 'd': 86400, 'h': 3600, 'min': 60, 's': 1, 'ms': 1e-3, 'us': 1e-6, 'ns': 1e-9}
 def parse_nuclides():
@@ -705,6 +795,20 @@ def main():
                 cstr(sp or None), cstr(so[0]), cnum(so[1]), cstr(so[2]), cstr(so[3]), cnum(so[4]), cstr(ox), cstr(red), ne, cnum(E0), cstr(src)))
         fh.write('/* Extra oxidation states: element, id, label, charge, λ, species, solid (label, log*Ks, src, nu, mw), couple (ox, red, n, E°, src) */\n')
         fh.write('static const XIon XIONS[] = {\n' + ',\n'.join(xr) + '\n};\n#define NXION %d\n' % len(xr))
+        q2 = lambda v: cstr(v) if isinstance(v, str) or v is None else cnum(v)
+        fh.write('/* 0.2.0.0 depth data: bands, slow pairs, isotopic compositions, further solids and stock compounds */\n')
+        fh.write('static const BandRow BANDROWS[] = {\n' + ',\n'.join('  {%s, %r, %r, %r, %s}' % (cstr(a), float(b), float(c), float(d), cstr(e)) for a, b, c, d, e in BANDS) + '\n};\n#define NBANDROW %d\n' % len(BANDS))
+        fh.write('static const RateRow RATEROWS[] = {\n' + ',\n'.join('  {%s, %s, %r, %r, %r, %s, %s}' % (cstr(a), cstr(b), float(c), float(d), float(e), cstr(f), cstr(g)) for a, b, c, d, e, f, g in RATES) + '\n};\n#define NRATEROW %d\n' % len(RATES))
+        isr = []
+        for sym2, (labels, fr) in ISO.items():
+            for nid, fs in fr.items():
+                if nid not in idx: raise SystemExit('isotope nuclide missing: ' + nid)
+                fs = list(fs) + [0.0] * (4 - len(fs))
+                isr.append('  {%s, %s, {%s}, %d, {%s}}' % (cstr(sym2), cstr(nid), ', '.join(repr(float(x)) for x in fs), len(labels), ', '.join(cstr(l) for l in labels + [''] * (4 - len(labels)))))
+        fh.write('static const IsoRow ISOROWS[] = {\n' + ',\n'.join(isr) + '\n};\n#define NISOROW %d\n' % len(isr))
+        fh.write('static const SolRow SOLROWS[] = {\n' + ',\n'.join('  {%s, %s, %s, %s, %r, %r, %s, %s, %r, %r}' % (cstr(a), cstr(b), cstr(c), cstr(d), float(e), float(f), cstr(g), cstr(h), float(i), float(j)) for a, b, c, d, e, f, g, h, i, j in XSOL) + '\n};\n#define NSOLROW %d\n' % len(XSOL))
+        fh.write('static const OxRow OXROWS[] = {\n' + ',\n'.join('  {%s, %s, %s, %s, %s, %r, %r, %r, %s, %d, %r, %s, %s}' % (cstr(a), cstr(b), cstr(c), cstr(d), cstr(e), float(f), float(g), float(h), cstr(i), j, float(k), cstr(l), cstr(m)) for a, b, c, d, e, f, g, h, i, j, k, l, m in OXS) + '\n};\n#define NOXROW %d\n' % len(OXS))
+        fh.write('static const RgRow RGROWS[] = {\n' + ',\n'.join('  {%s, %s, %s, %s, %s, %r, %s, %s, %s}' % (cstr(a), cstr(b), cstr(c), cstr(d), cstr(e), float(f), cstr(g), cstr(h), cstr(i)) for a, b, c, d, e, f, g, h, i in XRG) + '\n};\n#define NRGROW %d\n' % len(XRG))
     print('wrote', len(rows), 'elements to', out)
 
 if __name__ == '__main__':

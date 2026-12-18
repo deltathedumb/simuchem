@@ -15,6 +15,7 @@ public final class Ops {
   public static void dose(Lab l, Vessel b, String id, double vol, double M, double t) { Sim.op("dose", l, v(b), reagent(id), vol, M, t); }
   /** Dispenses an element from the stockroom: form 0 as stocked, 1 as its compound; amount in mmol of the element. */
   public static void element(Lab l, Vessel b, int z, int form, double mmol) { Sim.op("element", l, v(b), z, form, mmol); }
+  public static void element(Lab l, Vessel b, int z, int form, double mmol, int isotopes) { Sim.op("element", l, v(b), z, form, mmol, isotopes); }
   /** A superheavy element from an accelerator run of the given beam time. Returns {mmol delivered, atoms made, atoms transferred, atoms of the element present, mmol}. */
   public static double[] beam(Lab l, Vessel b, int z, double hours) { return Sim.op("element", l, v(b), z, 2, hours); }
   /** [total Bq, decay heat W, n, then (Z, Bq, mmol) per radioelement]. */
@@ -107,16 +108,17 @@ public final class Ops {
   }
   /** An element (or its stocked compound) tipped in at about half a gram a second. */
   public static final class ElementAddition implements Lab.Job {
-    final char to; final int z, form; final double total, perSec; final String what; double done;
-    public ElementAddition(char to, int z, int form, double mmol, double gramsPerMmol, String what) {
-      this.to = to; this.z = z; this.form = form; this.total = mmol; this.what = what;
+    final char to; final int z, form, isotopes; final double total, perSec; final String what; double done;
+    public ElementAddition(char to, int z, int form, double mmol, double gramsPerMmol, String what) { this(to, z, form, mmol, gramsPerMmol, what, 0); }
+    public ElementAddition(char to, int z, int form, double mmol, double gramsPerMmol, String what, int isotopes) {
+      this.to = to; this.z = z; this.form = form; this.total = mmol; this.what = what; this.isotopes = isotopes;
       this.perSec = Math.max(mmol, 1e-30) / Math.max(1, mmol * gramsPerMmol / .5); }
     public char vessel() { return to; }
     public String label() { return "Adding " + what; }
     public double fraction() { return total > 0 ? done / total : 1; }
     public boolean step(Lab l, double sec) {
       double part = Math.min(total - done, perSec * sec);
-      if (part > 0) { element(l, l.vessel(to), z, form, part); done += part; }
+      if (part > 0) { element(l, l.vessel(to), z, form, part, isotopes); done += part; }
       return done >= total * (1 - 1e-9);
     }
   }

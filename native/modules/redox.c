@@ -50,9 +50,14 @@ static double couplePotential(int ci, const Result *r, double t) {
   for (int i = 0; i < cp->ox.len; i++) { int k = cp->ox.k[i]; if (k < TERM_EL) { double a = r->a[selfSp[k]]; lg -= cp->ox.v[i] * log10(fmax(1e-300, isnan(a) ? 0 : a)); } }
   return cp->E - 1.98428e-4 * (t + 273.15) / cp->n * lg;
 }
-enum { K_FAST, K_METAL_H, K_METAL_OX, K_PER_I, K_PER_MN, K_DUSHMAN, K_PERM_OX, K_CR_OX, K_FENTON, K_O2_FE, K_O2_MN, K_NONE };
+enum { K_FAST, K_METAL_H, K_METAL_OX, K_PER_I, K_PER_MN, K_DUSHMAN, K_PERM_OX, K_CR_OX, K_FENTON, K_O2_FE, K_O2_MN, K_GEN, K_NONE };
+/* 0.2.0.0: any module may give a pair a rate law (for a solid reductant k is per cm² of surface:
+   −dn/dt = k·[ox]·[H⁺]^n·area) "pair:<oxidant couple>+<reductant couple>" {k, Ea kJ/mol, order in H⁺}:
+   −d[red]/dt = k·[ox]·[red]·[H⁺]^n with total dissolved concentrations ([ox] = 1 when the oxidant is H⁺ or water). */
+static const RateLaw *pairLaw(const Couple *A, const Couple *Bc) { char id[80]; snprintf(id, sizeof id, "pair:%s+%s", A->id, Bc->id); return H->rate(id); }
 typedef struct { int A, B; double gate; int kind, metal; } Pair;
 static int kindOf(const Couple *A, const Couple *Bc, int metal) {
+  if (pairLaw(A, Bc)) return K_GEN;
   if (metal >= 0) return strcmp(A->id, "H2") ? K_METAL_OX : K_METAL_H;
   /* Dissolved O₂ oxidizes almost everything on paper but very little quickly: only pairs with a
      measured rate law react; all others are kinetically inert. */
@@ -81,7 +86,7 @@ static int redoxPairs(const Vessel *b, const Result *r, Pair *out) {
     if (ox[i] == red[j]) continue;
     int metal = -1;
     for (int q = 0; q < Bc->red.len; q++) if (isMetalTerm(Bc->red.k[q])) metal = Bc->red.k[q] - TERM_EL;
-    if (A->metalsOnly && metal < 0) continue;
+    if (A->metalsOnly && metal < 0 && !pairLaw(A, Bc)) continue;
     /* Oxalate is oxidized at a useful rate only by permanganate and dichromate. */
     if (!strcmp(Bc->id, "Ox") && strcmp(A->id, "MnO4") && strcmp(A->id, "MnO4b") && strcmp(A->id, "Cr6")) continue;
     if (!isnan(A->minPH) && !(r->p >= A->minPH)) continue;
@@ -91,7 +96,7 @@ static int redoxPairs(const Vessel *b, const Result *r, Pair *out) {
     if (!strcmp(A->id, "H2O2") && !strcmp(Bc->id, "O2") && !(b->el[E_MnO2] > 0)) continue;
     if (metal >= 0 && H->els[metal].oxPassive && strcmp(A->id, "H2")) continue;
     double gate = .003;
-    if (!strcmp(A->id, "H2")) {
+    if (!strcmp(A->id, "H2") && metal >= 0) {
       const ElSolid *e = &H->els[metal];
       if (!isnan(e->passLo) && r->p >= e->passLo && r->p <= e->passHi) continue;
       gate = e->eta;
@@ -269,6 +274,16 @@ static double pairRate(const Vessel *b, const Result *R, const Pair *pr) {
     if (B_O2 < 0) B_O2 = H->basisIndex("O2aq");
     double cOH = pow(10, -H->waterPK(t)) / fmax(cH, 1e-15), mnT = fmax(0, b->n[B_Mn]) / fmax(v, 1e-9);
     return 2 * rl("redox.O2+Mn", 0, 4e12 / 86400) * arrh(rl("redox.O2+Mn", 1, 60), t) * mnT * cs(R, B_O2) * cOH * cOH * v;
+  }
+  case K_GEN: {
+    const RateLaw *L = pairLaw(A, &H->cps[pr->B]); const Couple *Bc = &H->cps[pr->B]; if (!L) return 0;
+    double cOx = 1, cRed = 0, coef = 1;
+    for (int i = 0; i < A->ox.len; i++) if (A->ox.k[i] != B_H && A->ox.k[i] < TERM_EL) { cOx = tot(R, A->ox.k[i], v); break; }
+    for (int i = 0; i < Bc->red.len; i++) if (Bc->red.k[i] != B_H && Bc->red.k[i] < TERM_EL) { cRed = tot(R, Bc->red.k[i], v); coef = Bc->red.v[i]; break; }
+    double nH = L->np > 2 ? L->p[2] : 0, kT = L->p[0] * arrh(L->np > 1 ? L->p[1] : 50, t) * cOx * pow(fmax(cH, 1e-14), nH);
+    /* a solid reductant (oxide, metal): k is per cm² of its surface, mmol/(cm²·s) per M of oxidant */
+    if (pr->metal >= 0) return kT * metalArea(b, pr->metal) * Bc->n;
+    return kT * cRed * v * Bc->n / fmax(coef, 1e-9);
   }
   case K_FENTON: return 2 * rl("redox.Fenton", 0, 76) * arrh(rl("redox.Fenton", 1, 39), t) * cs(R, B_H2O2) * cs(R, B_Fe) * v;
   }
