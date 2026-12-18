@@ -166,7 +166,7 @@ VITRA_EXPORT void vitra_module_init(VitraHost *host) {
     {"beaker", "borosilicate glass 3.3", "500", "160", "0", "#bcd5e4", "5", "hf,alkali", "Graduations ±5 %: for rough measures only"},
     {"flask", "borosilicate glass 3.3", "500", "160", "0", "#bcd5e4", "5", "hf,alkali", "Graduations ±5 %"},
     {"funnel", "borosilicate glass 3.3", "500", "160", "0", "#bcd5e4", "2", "hf,alkali", ""},
-    {"tube", "soda-lime glass", "300", "60", "0", "#c4dbe2", "5", "hf,alkali", "Soft glass: heat gently and evenly"},
+    {"tube", "borosilicate glass", "450", "120", "0", "#c4dbe2", "5", "hf,alkali", "Heat at an angle, gently and evenly"},
     {"cylinder", "borosilicate glass 3.3 (class A)", "250", "100", "0", "#bcd5e4", "0.5", "hf,alkali", "Class A: ±0.5 % of capacity; do not heat"},
     {"volumetric", "borosilicate glass 3.3 (class A)", "150", "60", "0", "#bcd5e4", "0.08", "hf,alkali", "Class A: about ±0.08 % at the mark (20 °C); never heat a volumetric flask"},
     {"vial", "borosilicate glass", "300", "100", "0", "#bcd5e4", "10", "hf,alkali", ""},

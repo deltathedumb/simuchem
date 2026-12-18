@@ -92,7 +92,7 @@ public final class Workbench extends JFrame {
     toastBox.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(0xbc746c)), Theme.pad(10, 14, 10, 14))); toastBox.setVisible(false);
     getLayeredPane().add(toastBox, JLayeredPane.POPUP_LAYER);
 
-    session.listen(tick -> refresh(tick));
+    session.listen(tick -> { refresh(tick); var br = session.lab.broken; if (!br.isEmpty()) { toast(br.get(br.size() - 1) + ".", true); br.clear(); } });
     KeyboardFocusManager.getCurrentKeyboardFocusManager().addKeyEventDispatcher(e -> {
       if (e.getID() != KeyEvent.KEY_PRESSED || !isActive()) return false;
       if (e.getKeyCode() == KeyEvent.VK_F5) { togglePlay(); return true; }

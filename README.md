@@ -7,6 +7,11 @@ split into modules that are loaded from the `include/` folder when Simuchem star
 
 - **New name:** Simuchem (formerly Vitra). Internal package and library names keep `vitra` so addons keep working.
 - **Addons:** libraries now live in `include/base/` (the built-in pack) and `include/<addon>/` (one folder per addon). Mods are now called addons.
+- **Stockroom shelves:** Solids, Liquids and Gases, with a cylinder rack; bromine and mercury are measured by volume.
+- **Stock forms:** powders, crystals, granules, pellets, flakes, beads, cubes; metals as powder, mossy, foil, ribbon, wire, turnings, shot, wool. Particle size and metal surface area set dissolution and reaction rates, and each form is drawn as itself.
+- **Faster weighed delivery:** precision balance, top-loader straight into the vessel, bench and platform scales.
+- **Recipe book:** plans a preparation of any substance the simulation knows from stock reagents, simulates every route, and runs the best on the bench.
+- **Vessel materials:** polypropylene, PTFE, quartz, steel, porcelain, alumina, nickel and platinum ware, each with temperature, thermal-shock and chemical tolerances and a volume tolerance; a muffle furnace to 1200 °C.
 - **Gases are gases.** Headspaces, closures (watch glass, cork, rubber or glass stopper, septum, screw cap)
   with burst pressures, delivery tubes between vessels, gas cylinders, bubbling, fumes and smoke
   (`phases` module).

@@ -40,6 +40,13 @@ public final class Lab {
     default String done() { return null; }
   }
   public final List<Job> jobs = new ArrayList<>();
+  /** 0.2.0.0: vessels standing in the muffle furnace (their target is the furnace set point). */
+  public final Set<Character> furnace = new HashSet<>();
+  /** Temperatures at the last tolerance check, and warnings already given (vessel id + kind). */
+  public final Map<Character, Double> lastT = new HashMap<>();
+  public final Set<String> warned = new HashSet<>();
+  /** Vessels lost since the interface last looked (it shows them and clears this). */
+  public final List<String> broken = new ArrayList<>();
   /** The bottle chosen on the stockroom shelf for the current stock (its label). */
   public String bottle = "";
   /** A line in a vessel's reaction notes (newest first). */

@@ -30,6 +30,14 @@ public final class VesselArt {
     SHAPE.put("florence", new double[][]{{0, 46}, {5, 60}, {28, 74}, {58, 78}, {88, 71}, {116, 48}, {136, 24}, {212, 24}});
     SHAPE.put("crucible", new double[][]{{0, 34}, {4, 40}, {60, 58}, {92, 64}});
     SHAPE.put("crystal", new double[][]{{0, 92}, {4, 100}, {64, 100}});
+    /* 0.2.0.0: other materials share the classic shapes */
+    for (String t : new String[]{"beaker_pp", "beaker_ptfe", "beaker_quartz", "beaker_steel"}) SHAPE.put(t, SHAPE.get("beaker"));
+    for (String t : new String[]{"crucible_pt", "crucible_ni", "crucible_al"}) SHAPE.put(t, SHAPE.get("crucible"));
+    SHAPE.put("bottle", new double[][]{{0, 58}, {4, 68}, {122, 68}, {146, 34}, {168, 24}, {204, 24}});
+    SHAPE.put("bottle_hdpe", new double[][]{{0, 62}, {6, 70}, {128, 70}, {150, 30}, {168, 26}, {200, 26}});
+    SHAPE.put("boat", new double[][]{{0, 52}, {8, 78}, {26, 96}});
+    SHAPE.put("watch", new double[][]{{0, 10}, {6, 56}, {14, 98}});
+    SHAPE.put("petri", new double[][]{{0, 90}, {3, 94}, {22, 94}});
   }
   private record Profile(double[][] pts, double height, double[] map, int calibrated) {
     double r(double h) {
@@ -155,10 +163,21 @@ public final class VesselArt {
     g.setPaint(new LinearGradientPaint(0, 0, 220, 0, new float[]{0, .01f, .04f, .06f, .12f, .16f, .18f, .35f, .62f, .79f, .88f, .92f, .96f, .98f, 1},
         new Color[]{wa(.7), wa(.18), wa(.36), wa(.04), wa(.12), wa(.32), wa(.09), wa(.02), wa(.01), wa(.08), wa(.21), wa(.06), wa(.35), wa(.1), wa(.6)}));
     g.fill(outline);
+    /* 0.2.0.0: the vessel's material: opaque walls hide the contents, plastics frost them */
+    Catalog.Material mat = Sim.cat.material(type);
+    Color wall = mat == null ? new Color(0xbcd5e4) : Theme.hex(mat.color(), new Color(0xbcd5e4));
+    if (mat != null && mat.opaque()) {
+      g.setPaint(new LinearGradientPaint(0, 0, 220, 0, new float[]{0, .18f, .45f, .8f, 1}, new Color[]{tone(wall, -.35), tone(wall, .25), tone(wall, .05), tone(wall, -.15), tone(wall, -.45)}));
+      g.fill(outline);
+      double lvl = P.level(Math.min(1, v.v() / v.cap()));   /* a fill line on the inside of the rim when liquid reaches the top */
+      if (v.v() > 0 && lvl > P.height * .8) { g.setColor(new Color(col.getRed(), col.getGreen(), col.getBlue(), 200)); g.fill(new Ellipse2D.Double(110 - P.r(lvl), 230 - lvl - 3, 2 * P.r(lvl), 6)); }
+    } else if (mat != null && mat.name().contains("poly")) {
+      g.setColor(new Color(wall.getRed(), wall.getGreen(), wall.getBlue(), 95)); g.fill(outline);
+    }
     g.setClip(oldClip);
-    g.setColor(new Color(0xbcd5e4)); g.setStroke(new BasicStroke(1.8f)); g.draw(outline);
+    g.setColor(mat != null && mat.opaque() ? tone(wall, -.3) : wall); g.setStroke(new BasicStroke(1.8f)); g.draw(outline);
     if (ticks) {
-      int div = switch (type) { case "cylinder" -> 50; case "volumetric" -> 1; case "flask", "sidearm", "cone", "tube" -> 5; case "beaker" -> 10; default -> 0; };
+      int div = switch (type) { case "cylinder" -> 50; case "volumetric" -> 1; case "flask", "sidearm", "cone", "tube" -> 5; case "beaker", "beaker_pp", "beaker_quartz" -> 10; default -> 0; };
       g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 10));
       for (int i = 1; i <= div; i++) {
         double f = (double) i / div, z = P.level(f), a = P.r(z), Y = 230 - z;
@@ -191,6 +210,10 @@ public final class VesselArt {
       g.setColor(new Color(0x92a3b7)); g.setStroke(new BasicStroke(7)); Path2D st = new Path2D.Double(); st.moveTo(20, 220); st.lineTo(20, 90); st.lineTo(52, 90); g.draw(st); g.draw(new Line2D.Double(14, 220, 69, 220));
     }
     g.dispose();
+  }
+  private static Color tone(Color c, double f) {
+    if (f >= 0) return new Color((int) (c.getRed() + (255 - c.getRed()) * f), (int) (c.getGreen() + (255 - c.getGreen()) * f), (int) (c.getBlue() + (255 - c.getBlue()) * f));
+    return new Color((int) (c.getRed() * (1 + f)), (int) (c.getGreen() * (1 + f)), (int) (c.getBlue() * (1 + f)));
   }
   /** Cork, stopper, septum or cap in the mouth; a delivery tube when gas is piped away. */
   private static void closure(Graphics2D g, Vessel v, double topY, double rw) {

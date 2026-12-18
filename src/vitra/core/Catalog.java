@@ -127,6 +127,12 @@ public final class Catalog {
     State s = states.get(r.id()); if (s != null) return s;
     return r.powder() || r.metal() >= 0 ? State.SOLID : State.LIQUID;
   }
+  /** 0.2.0.0: what a vessel type is made of and what it stands: highest service temperature, the largest sudden
+   *  temperature change (thermal shock), whether the walls hide the contents, graduation tolerance (% of
+   *  capacity) and what attacks it (hf, alkali, molten-alkali, oxidizer, chloride-acid, aqua-regia, acid, solvent, reducing). */
+  public record Material(String type, String name, double maxT, double shock, boolean opaque, String color, double tolerance, Set<String> attackedBy, String note) {}
+  public final Map<String, Material> materials = new HashMap<>();
+  public Material material(String type) { return materials.get(type); }
   /** A gas cylinder on the rack. */
   public record Cylinder(String gas, String name, String grade, String look, String hazard) {}
   public final List<Cylinder> cylinders = new ArrayList<>();
@@ -194,6 +200,8 @@ public final class Catalog {
           if (f[1].equals("bottle") && f.length >= 11) bottleRows.computeIfAbsent(f[2], k -> new ArrayList<>()).add(new Bottle(f[2], f[3], f[4], dnum(f[5]), dnum(f[6]), dnum(f[7]), dnum(f[8]), dnum(f[9]), dnum(f[10]), f.length > 11 ? f[11] : "", f.length > 12 ? f[12] : "",
               f.length > 13 ? dnum(f[13]) : 0, f.length > 14 ? Integer.parseInt(f[14].trim()) : 0));
           if (f[1].equals("state") && f.length >= 4) states.put(f[2], switch (f[3]) { case "gas" -> State.GAS; case "liquid" -> State.LIQUID; default -> State.SOLID; });
+          if (f[1].equals("material") && f.length >= 10) materials.put(f[2], new Material(f[2], f[3], dnum(f[4]), dnum(f[5]), f[6].equals("1"), f[7], dnum(f[8]),
+              f[9].isEmpty() ? Set.of() : Set.of(f[9].split(",")), f.length > 10 ? f[10] : ""));
           if (f[1].equals("cylinder") && f.length >= 7) cylinders.add(new Cylinder(f[2], f[3], f[4], f[5], f[6]));
           if (f[1].equals("pyro") && f.length >= 8) pyro.add(new Pyro(f[2], f[3], dnum(f[4]), dnum(f[5]), f[6].equals("1"), f[7].equals("1"), f.length > 8 ? f[8] : ""));
           if (f[1].equals("production") && f.length >= 11) {

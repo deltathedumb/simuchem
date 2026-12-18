@@ -93,6 +93,7 @@ public final class Ops {
     if (!l.beams.isEmpty()) runBeams(l, sec);
     if (!l.lines.isEmpty() || !l.feeds.isEmpty()) runGas(l, sec);
     if (!l.jobs.isEmpty()) runJobs(l, sec);
+    Tolerance.check(l, sec);
     return watch == null ? null : o;
   }
   /** Clock-driven processes. A job that fails stops, and says why in its vessel's notes. */

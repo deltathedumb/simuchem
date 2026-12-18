@@ -89,6 +89,11 @@ public final class InspectorPanel extends JPanel {
     if (v == null) { title.setText("No sample"); sub.setText("Add glassware from the Bench menu"); return; }
     Result r; try { r = v.read(); } catch (RuntimeException e) { sub.setText(e.getMessage()); return; }
     title.setText(v.label()); sub.setText(v.glass().name() + " · " + Units.fmt(v.cap(), Units.Q.VOLUME) + " · " + Units.fmt(v.space(), Units.Q.VOLUME) + " free");
+    Catalog.Material mat = Sim.cat.material(v.glass().id());
+    sub.setToolTipText(mat == null ? null : "<html><b>" + mat.name() + "</b><br>Service limit " + Units.fmt(mat.maxT(), Units.Q.TEMP) + " · thermal shock ΔT ≈ " + Fmt.num(mat.shock()) + " K"
+      + "<br>Volume tolerance ±" + Fmt.num(mat.tolerance()) + " % (±" + Units.fmt(v.cap() * mat.tolerance() / 100, Units.Q.VOLUME, 2) + ")"
+      + (mat.attackedBy().isEmpty() ? "" : "<br>Attacked by: " + String.join(", ", mat.attackedBy()).replace("hf", "HF").replace("-", " ")) + (mat.note().isEmpty() ? "" : "<br>" + mat.note()) + "</html>");
+    if (mat != null) sub.setText(sub.getText() + " · " + mat.name() + " ±" + Fmt.num(mat.tolerance()) + " %");
     meter.set(v.v() > 0 ? r.pH() : Double.NaN);
     double ice = v.get("ice");
     values[0].setText((v.hasOrg() ? Units.fmt(v.v(), Units.Q.VOLUME) + " + " + Units.fmt(v.orgV(), Units.Q.VOLUME) : Units.fmt(v.v(), Units.Q.VOLUME)) + (ice > 1e-3 ? " + " + Units.fmt(ice * 1000, Units.Q.MASS, 3) + " ice" : ""));
@@ -152,8 +157,8 @@ public final class InspectorPanel extends JPanel {
   private record Attachment(String label, String detail, Supplier<String> remove) {}
   private List<Attachment> attachments(Lab lab, Vessel v) {
     List<Attachment> a = new ArrayList<>(); char id = v.id;
-    if (!Double.isNaN(v.target())) a.add(new Attachment("Circulating bath", Units.fmt(v.target(), Units.Q.TEMP),
-        () -> { lab.vessel(id).set("target", Double.NaN); return "Took " + lab.vessel(id).label() + " out of the bath. It drifts back to room temperature."; }));
+    if (!Double.isNaN(v.target())) a.add(new Attachment(app.session.lab.furnace.contains(v.id) ? "Muffle furnace" : "Circulating bath", Units.fmt(v.target(), Units.Q.TEMP),
+        () -> { lab.vessel(id).set("target", Double.NaN); boolean f = lab.furnace.remove(id); return "Took " + lab.vessel(id).label() + " out of the " + (f ? "furnace" : "bath") + ". It drifts back to room temperature."; }));
     if (v.rpm() > 0) a.add(new Attachment("Magnetic stirrer", Fmt.num(v.rpm()) + " rpm",
         () -> { lab.vessel(id).set("rpm", 0); return "Stopped stirring " + lab.vessel(id).label() + ". Solids settle; dissolving and mixing slow down."; }));
     if (v.air()) a.add(new Attachment("Open to air", "CO₂ exchange",

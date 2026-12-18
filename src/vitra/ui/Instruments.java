@@ -18,7 +18,7 @@ final class Instruments {
     {"elements", "Periodic table", "ctrl shift E"}, {"transfer", "Transfer", "ctrl shift T"}, {"pipette", "Pipettes"}, {"weigh", "Analytical balance"}, {"flask", "Volumetric flask"},
     {"titrate", "Automatic titrator"}, {"manual", "Manual burette"}, {"cal", "Calibration bench"}, {"glass", "Add glassware"},
     {"Preparation & separation"},
-    {"rig", "Pump manifold"}, {"filter", "Filtration"}, {"spin", "Centrifuge"}, {"stir", "Magnetic stirrer"}, {"bath", "Circulating bath"},
+    {"rig", "Pump manifold"}, {"filter", "Filtration"}, {"spin", "Centrifuge"}, {"stir", "Magnetic stirrer"}, {"bath", "Circulating bath"}, {"furnace", "Muffle furnace"},
     {"lamp", "Hot plate"}, {"distill", "Distillation train"}, {"air", "Gas exchange"}, {"cake", "Solid transfer"}, {"extract", "Liquid extraction"}, {"time", "Time controller"},
     {"Analysis & electrical"},
     {"analysis", "Full analysis", "ctrl shift A"}, {"optics", "Spectrophotometer"}, {"probe", "pH electrode"}, {"conduct", "Conductivity bridge"}, {"cell", "Galvanic cell"},
@@ -245,7 +245,7 @@ final class Instruments {
             return "Centrifuge started · " + b.id + " · " + Fmt.num(sec) + " s at " + Fmt.num(rpm) + " rpm"; });
         return w;
       }
-      case "stir": case "bath": case "air": case "time": return timed(app, id);
+      case "stir": case "bath": case "furnace": case "air": case "time": return timed(app, id);
       case "lamp": case "distill": {
         boolean still = id.equals("distill");
         return new FormWindow(app, id, still
@@ -363,6 +363,7 @@ final class Instruments {
     boolean clock = id.equals("time");
     String help = switch (id) {
       case "bath" -> "The sample approaches the bath temperature as the bench clock runs; stirring speeds heat transfer. Other vessels keep their own conditions.";
+      case "furnace" -> "An electric muffle furnace, 50–1200 °C. Use crucibles, boats, quartz or metal ware: glass softens past about 500 °C and plastics far sooner. Liquids boil away; solids dehydrate, decompose and oxidize in the air inside. Take a hot crucible out onto a ceramic mat and let it cool slowly; a sudden chill cracks most ceramics.";
       case "stir" -> "Speed sets suspension, heat transfer and gas exchange, and thins the layer that dissolving solids and growing crystals must diffuse through: stirred samples dissolve and precipitate faster. Zero stops stirring.";
       case "air" -> "Open vessels exchange gases with the room through the surface (CO₂, O₂, and anything volatile in the sample). A watch glass slows that a lot; a stopper seals the vessel. All open vessels share the room CO₂ setting.";
       default -> "Advances every vessel on the bench and records the selected sample. This is the only way to skip time; everything else runs on the bench clock.";
@@ -371,12 +372,20 @@ final class Instruments {
         Vessel b = l.selected();
         if (id.equals("bath")) { f.choice("on", "Bath mode", "1", false, "1", "Thermostatic", "0", "Remove from bath"); f.qty("target", "Set point", Units.Q.TEMP, Double.isNaN(b.target()) ? 50 : b.target());
           f.note("Water bath 5–95 °C; ice–water 0 °C; ice–salt to −20 °C; dry ice–acetone −78 °C; liquid nitrogen −196 °C; oil bath to 250 °C; sand bath to 600 °C."); }
+        if (id.equals("furnace")) { boolean in = l.furnace.contains(b.id);
+          f.choice("on", "Furnace", in ? "1" : "1", false, "1", "In the furnace", "0", "Take it out");
+          f.qty("target", "Set point", Units.Q.TEMP, in && !Double.isNaN(b.target()) ? b.target() : 600);
+          Catalog.Material m = Sim.cat.material(b.glass().id());
+          f.note(m == null ? "" : b.glass().name() + ": " + m.name() + ", good to " + Units.fmt(m.maxT(), Units.Q.TEMP) + (m.maxT() < 600 ? ". Not furnace ware." : ".")); }
         if (id.equals("stir")) f.num("rpm", "Stirrer · rpm", b.rpm() > 0 ? b.rpm() : 600);
         if (id.equals("air")) { f.choice("air", "Mouth of the vessel", b.closure() == 1 ? "0" : "1", false, "1", "Open to the room", "0", "Covered with a watch glass"); f.num("ppm", "Room CO₂ · ppm", l.ppm); }
         if (clock) f.num("sec", "Advance bench · s", 60);
       }, (f, w) -> {
         Lab l = w.lab(); Vessel b = w.b();
         if (id.equals("bath")) { if (f.key("on").equals("1")) { double t = f.qty("target"); if (!(t >= -196 && t <= 600)) throw new VitraException("A bath runs from −196 °C (liquid nitrogen) to 600 °C (sand bath)."); b.set("target", t); b.set("heater", 0); } else b.set("target", Double.NaN); b.set("kin", 1); }
+        if (id.equals("furnace")) { if (f.key("on").equals("1")) { double t = f.qty("target"); if (!(t >= 50 && t <= 1200)) throw new VitraException("The muffle furnace runs from 50 to 1200 °C.");
+            b.set("target", t); b.set("heater", 0); l.furnace.add(b.id); }
+          else { l.furnace.remove(b.id); b.set("target", Double.NaN); } b.set("kin", 1); }
         if (id.equals("stir")) { double r = f.num("rpm"); if (!(r >= 0 && r <= 3000)) throw new VitraException("A magnetic stirrer turns at 0–3000 rpm."); b.set("rpm", r); b.set("kin", 1); }
         if (id.equals("air")) { double p = f.num("ppm"); if (!(p >= 0 && p <= 1e5)) throw new VitraException("CO₂ must be between 0 and 100000."); l.ppm = p;
           if (b.closure() <= 1) Ops.close(l, b, f.key("air").equals("1") ? 0 : 1, false); b.set("kin", 1); }
