@@ -28,6 +28,15 @@ public final class Form extends JPanel {
   public JTextField num(String id, String label, double value) {
     JTextField f = new JTextField(Fmt.num(value, 6), 8); f.setFont(Theme.MONO.deriveFont(13f)); place(id, label, f, false); return f;
   }
+  /** 0.2.0.0: a number with its own unit picker; value and qty(id) are in the quantity's base unit. */
+  public UnitField qty(String id, String label, Units.Q q, double base) {
+    UnitField f = new UnitField(q); f.setBase(base); place(id, label, f, false); return f;
+  }
+  public double qty(String id) {
+    if (!(fields.get(id) instanceof UnitField f)) return num(id);
+    try { double v = f.base(); if (Double.isFinite(v)) return v; } catch (NumberFormatException ignored) {}
+    throw new VitraException("Enter a number for " + labels.get(id) + ".");
+  }
   public JTextField text(String id, String label, String value, boolean wide) { JTextField f = new JTextField(value, 14); place(id, label, f, wide); return f; }
   /** pairs: id, label, id, label… */
   public JComboBox<String> choice(String id, String label, String value, boolean wide, String... pairs) {

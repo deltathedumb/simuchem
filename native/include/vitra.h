@@ -17,7 +17,7 @@
 #include <math.h>
 #include <stddef.h>
 
-#define VITRA_VERSION "0.2.0.0-indev4"
+#define VITRA_VERSION "0.2.0.0-indev5"
 #define VITRA_ABI 5
 
 #if defined(_WIN32)
@@ -72,6 +72,7 @@ typedef struct {
   /* Heat of dilution still held by concentrated solute (strong acids and bases from concentrated
      stock): stored enthalpy κ·N²/V, released as the solution is diluted. N mmol, κ kJ/mol per M. */
   double hxN, hxK;
+  double ice;               /* water frozen out of the solution (g); melts back before the liquid warms */
 } Vessel;
 #define VSIZE ((int)(sizeof(Vessel) / sizeof(double)))
 enum { ORG_NONE, ORG_OCT, ORG_TOL };

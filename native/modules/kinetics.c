@@ -31,6 +31,7 @@ static void invert(Vessel *b, double cSuc, double cH, double sec, double T) {
 /* ---------- solids ---------- */
 #define KB 1.380649e-23
 #define NA 6.02214076e23
+static BoundsFn bounds; static ClampFn clampT;
 static double arrhenius(double ea, double t) { return exp(-ea * 1000 / 8.314462618 * (1 / (t + 273.15) - 1 / 298.15)); }
 static double ionCount(const Mineral *M) {
   if (M->ions) return M->ions;
@@ -77,7 +78,7 @@ static double waterSolubility(const Mineral *M) {
 static double solubility(const Mineral *M, const Result *R, double v, double t, double c) {
   (void)v;
   if (M->phantom) return 1;
-  if (M->hasPoints == 1) { int i = (int)fmin(9, floor(t / 10)); double u = t / 10 - i; return (M->points[i] * (1 - u) + M->points[i + 1] * u) * 10 / M->mw; }
+  if (M->hasPoints == 1) { double tt = fmin(100, fmax(0, t)); int i = (int)fmin(9, floor(tt / 10)); double u = tt / 10 - i; return (M->points[i] * (1 - u) + M->points[i + 1] * u) * 10 / M->mw; }
   double nuT = ionCount(M), sw = waterSolubility(M);
   int idx = (int)(M - H->mins);
   if (c > 1e-12 && isfinite(R->si[idx])) return fmin(c * pow(10, -R->si[idx] / nuT), fmax(sw, c));
@@ -95,7 +96,7 @@ static SolidRate solidRate(const Vessel *b, const Result *R, const Result *E, in
   if (gap > 0) {
     if (isfinite(si) && si < -.005) return o;
     if (have <= 0) {
-      if (!(si > 1e-4)) return o;
+      if (!(si > 1e-4) || M->gamma >= .5) return o;   /* γ ≥ 0.5 J/m²: made by heating, never nucleates from solution */
       double lnS = si * LN10 / nuT;
       double vm = M->mw / (rhoOf(M) * NA) * 1e-6;          /* m³ per formula unit */
       double dm = cbrt(vm), kT = KB * (t + 273.15);
@@ -175,12 +176,11 @@ static void solids(Vessel *b, int slot) {
     left -= h;
   }
   if (changed) {
-    /* A step that would chill (or heat) the sample past the 1–100 °C model, such as a large mass of
-       KNO₃ dissolving in a millilitre, is scaled back to stop near the edge: the real solution cools
-       until solubility falls and dissolution stalls. */
+    /* A step that would chill (or heat) the sample absurdly far in one go is scaled back; ordinary
+       cooling below the freezing point makes ice (thermal.clamp) and solubility falls as it cools. */
     double cap0 = cupCapacity(b), tEst = b->t + (h0 - bindingHeat(b)) / fmax(1e-9, cap0);
-    if (tEst < 2 || tEst > 99) {
-      double edge = tEst < 2 ? 2 : 99, f = fmax(0, fmin(1, (edge - b->t) / (tEst - b->t)));
+    if (tEst < -60 || tEst > 1500) {
+      double edge = tEst < -60 ? -60 : 1500, f = fmax(0, fmin(1, (edge - b->t) / (tEst - b->t)));
       for (int m = 0; m < NP; m++) if (b->cake[m] != cake0[m]) {
         b->cake[m] = cake0[m] + f * (b->cake[m] - cake0[m]);
         if (b->cake[m] < 1e-13) { b->cake[m] = 0; b->size[m] = 0; }
@@ -220,6 +220,27 @@ OP(opEquilibrate) {
 static void advance(Vessel *b, double seconds, double ppm, int slot) {
   /* Radioactive decay runs in every vessel, wet or dry, before anything else. */
   if (seconds > 0) { double k0 = b->kin; b->kin = 0; b->step = seconds; H->runHooks("decay", b, slot); b->kin = k0 || b->kin; }
+  if (!b->v && seconds > 0) {   /* 0.2.0.0: dry solids and ice still heat, cool and react */
+    int stuff = b->ice > 0 || b->heater > 0;
+    for (int m = 0; m < NP && !stuff; m++) if (b->cake[m] > 0) stuff = 1;
+    for (int e = 0; e < NE && !stuff; e++) if (b->el[e] > 0) stuff = 1;
+    if (stuff && b->orgKind != ORG_TOL) {
+      double C = cupCapacity(b) + 65;   /* the glass (≈65 J/K) heats with the solid */
+      if (b->heater > 0) { double P = b->heater * .7, L = .45, tInf = 25 + P / L; b->t = tInf + (b->t - tInf) * exp(-L * seconds / C); }
+      else { double goal = isnan(b->target) ? 25 : b->target, tau = C / (isnan(b->target) ? .45 : 4); b->t += (goal - b->t) * (-expm1(-seconds / tau)); }
+      b->step = seconds; H->runHooks("dry", b, slot);
+      clampT(b, slot);   /* ice melts into liquid */
+      /* gas given off by a dry solid rises out of the vessel into the room (seconds for an open vessel) */
+      int gNH3 = H->gasIndex("NH3"), gHCl = H->gasIndex("HCl"); b->smoke = 0;
+      for (int g = 0; g < NG; g++) {
+        b->head[g] += b->gasOut[g]; b->gasOut[g] = 0;
+        double x = b->head[g] > 0 ? b->head[g] * -expm1(-seconds / (b->closure >= 2 ? 1e9 : 20)) : 0;
+        b->head[g] -= x; b->fume[g] = x / seconds;
+      }
+      if (gNH3 >= 0 && gHCl >= 0) b->smoke = fmin(b->fume[gNH3], b->fume[gHCl]);   /* they meet as NH₄Cl smoke */
+      return;
+    }
+  }
   if (!b->v || seconds <= 0) {
     if (b->orgKind == ORG_TOL) {
       double goal = isnan(b->target) ? 25 : b->target;
@@ -245,19 +266,24 @@ static void advance(Vessel *b, double seconds, double ppm, int slot) {
   for (int m = 0; m < NP; m++) if (H->mins[m].hasBulkH && !isnan(r->si[m]) && r->si[m] > -.5) thermal = 1;
   double spin = sqrt(b->rpm / 600);
   double tau = (isnan(b->target) ? 1750 : 150) * pow(b->v / 100, .55) / (1 + .65 * spin);
+  if (!(b->v > 1e-6)) tau = (cupCapacity(b) + 65) / .45;   /* dry: the glass and solids exchange heat with the room */
   double h = thermal ? bindingHeat(b) : 0;
   if (b->heater > 0) {
     /* Hot plate: 70 % of the input reaches the liquid; losses 0.45 W/K to the room; glass 65 J/K. */
     double C = cupCapacity(b) + 65, P = b->heater * .7, L = .45, tInf = 25 + P / L;
     b->t = tInf + (b->t - tInf) * exp(-L * seconds / C);
-    double tb = 100;   /* 1 atm; solutes raise it by well under a degree at bench concentrations */
-    if (b->t > tb) {
-      double g = (b->t - tb) * C / (2501 - 2.37 * tb), keep = .05 * b->cap;
-      if (b->v - g < keep) { g = fmax(0, b->v - keep); b->heater = 0; H->note(slot, "Nearly boiled dry: the hot plate was switched off."); }
-      b->v -= g; b->t = tb; b->boiling = g / seconds;
+    /* the solution's own boiling point (solutes and a stoppered headspace raise it); a dry vessel just
+       keeps heating towards the plate temperature */
+    double lo, tb; bounds(b, &lo, &tb);
+    if (b->v > 1e-6 && b->t > tb) {
+      double g = (b->t - tb) * C / (2501 - 2.37 * tb);
+      if (g >= b->v) { double left = (b->t - tb) * C - b->v * (2501 - 2.37 * tb); b->boiling = b->v / seconds; b->v = 0; b->t = tb + fmax(0, left) / C;
+        H->note(slot, "It boiled dry; the solids now heat up on the plate."); }
+      else { b->v -= g; b->t = tb; b->boiling = g / seconds; }
     }
   } else b->t += (goal - b->t) * (-expm1(-seconds / tau));
-  if (thermal && fabs(b->t - oldT) > 1e-6) { double tt, qq; solveHeat(b, fmin(100, b->t), cupCapacity(b), h, &tt, &qq); b->t = tt; }
+  if (thermal && fabs(b->t - oldT) > 1e-6) { double tt, qq; solveHeat(b, b->t, cupCapacity(b), h, &tt, &qq); b->t = tt; }
+  clampT(b, slot);
   H->runHooks("phase", b, slot);
   invert(b, cSuc, cH, seconds, (oldT + b->t) / 2);
   /* Time-dependent chemistry: solids here, slow redox in its module, and any mod's "time" hook. */
@@ -286,5 +312,6 @@ VITRA_EXPORT void vitra_module_ready(VitraHost *host) {
   settle = (SettleFn)needService("handling.settle");
   bindingHeat = (BindingHeatFn)needService("thermal.bindingHeat");
   cupCapacity = (CupCapacityFn)needService("thermal.cupCapacity");
+  bounds = (BoundsFn)needService("thermal.bounds"); clampT = (ClampFn)needService("thermal.clamp");
   solveHeat = (SolveHeatFn)needService("thermal.solveHeat");
 }

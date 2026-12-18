@@ -136,18 +136,18 @@ final class PeriodicTable extends Instruments.Window {
         if (form.getSelectedIndex() == 1)
           limit.setText("<html>≈ " + Fmt.num(pr.madePerHour() * pr.efficiency(), 3) + " atoms/h delivered for " + Fmt.num(h, 3) + " h; " + steady + ". 0 h stops the beam.</html>");
         else limit.setText("<html>Expect ≈ " + Fmt.num(made, 3) + " atoms made, " + Fmt.num(moved, 3) + " delivered, "
-          + (left >= .1 ? Fmt.num(left, 2) : "&lt; 0.1") + " still " + sel.sym() + " at the end (" + steady + ") · limit " + Fmt.num(pr.maxHours()) + " h</html>");
-        limit.setForeground(h > pr.maxHours() || !(h > 0) ? Theme.WARN : Theme.DIM);
+          + (left >= .1 ? Fmt.num(left, 2) : "&lt; 0.1") + " still " + sel.sym() + " at the end (" + steady + ")</html>");
+        limit.setForeground(!(h > 0) ? Theme.WARN : Theme.DIM);
       } catch (NumberFormatException ex) { limit.setText("Enter the beam time in hours"); limit.setForeground(Theme.WARN); }
       return;
     }
-    String max = sel.atomScale() ? atoms(sel.availMmol() * NA / 1000) : sel.availText().replace("ug", "µg");
+    String typical = sel.atomScale() ? atoms(sel.availMmol() * NA / 1000) : sel.availText().replace("ug", "µg");
     try {
       double n = mmol(); double atoms = n * NA / 1000;
       String amt = atoms < 1e7 ? atoms(atoms) : (asCompound() ? "of " + (sel.cpdFormula().isEmpty() ? sel.cpdName() : sel.cpdFormula()) + ": " : "") + Fmt.num(n, 4) + " mmol of " + sel.sym();
-      limit.setText("<html>" + amt + " · limit " + max + " per dispense</html>");
-      limit.setForeground(n > sel.availMmol() * (1 + 1e-9) ? Theme.WARN : Theme.DIM);
-    } catch (NumberFormatException ex) { limit.setText("Enter an amount · limit " + max); limit.setForeground(Theme.WARN); }
+      limit.setText("<html>" + amt + (n > sel.availMmol() * (1 + 1e-9) ? " · more than a lab usually keeps (" + typical + ")" : "") + "</html>");
+      limit.setForeground(Theme.DIM);
+    } catch (NumberFormatException ex) { limit.setText("Enter an amount"); limit.setForeground(Theme.WARN); }
   }
   private void dispense() {
     Vessel v = b(); if (v == null || sel == null) return;
@@ -158,7 +158,7 @@ final class PeriodicTable extends Instruments.Window {
         boolean ok = app.session.apply(() -> {
           Lab l = app.session.lab; Vessel b = l.vessel(vid); Lab.Beam old = l.beam(vid);
           if (h <= 0) { if (old == null) throw new VitraException("No beam is running into " + vid + "."); l.beams.remove(old); return "Beam into " + vid + " stopped"; }
-          if (h > Sim.cat.production.get(e.z()).maxHours()) throw new VitraException("A beam allocation is at most " + Fmt.num(Sim.cat.production.get(e.z()).maxHours()) + " hours.");
+
           if (b.v() <= 0) throw new VitraException("The gas jet delivers the atoms into a solution: put solvent in the vessel first.");
           if (old != null) l.beams.remove(old);
           l.beams.add(new Lab.Beam(vid, e.z(), h * 3600));
@@ -259,7 +259,7 @@ final class PeriodicTable extends Instruments.Window {
     if (pr == null) {
       s.append("<p><b>In the stockroom</b></p><table cellpadding='1'>");
       s.append(row("Form", e.form()));
-      s.append(row("Largest dispense", e.atomScale() ? atoms(e.availMmol() * NA / 1000) : e.availText().replace("ug", "µg")));
+      s.append(row("Typical stock", e.atomScale() ? atoms(e.availMmol() * NA / 1000) : e.availText().replace("ug", "µg")));
       if (!e.cpdName().isEmpty() && !e.compound().equals(e.reagent())) s.append(row("Compound", e.cpdName() + " (" + e.cpdFormula() + ")"));
       s.append("</table>");
     }

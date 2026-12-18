@@ -77,8 +77,8 @@ public final class BenchPanel extends JComponent {
   private void popup(MouseEvent e, Vessel v) { if (v != null) app.vesselMenu(v).show(this, e.getX(), e.getY()); else app.benchMenu().show(this, e.getX(), e.getY()); }
   private String tooltip(Vessel v) {
     Result r = v.read();
-    return "<html><b>" + v.label() + "</b><br>" + v.glass().name() + " · " + Fmt.num(v.cap()) + " mL<br>" + Fmt.num(v.v()) + " mL · pH " + Fmt.fixed(r.pH(), 2) + " · " + Fmt.fixed(v.t(), 1)
-        + " °C" + (v.v() > 0 && v.get("kin") > 0 ? "<br><span style='color:#ffc37e'>● Still reacting: see In progress in the inspector</span>" : "")
+    return "<html><b>" + v.label() + "</b><br>" + v.glass().name() + " · " + Units.fmt(v.cap(), Units.Q.VOLUME) + "<br>" + Units.fmt(v.v(), Units.Q.VOLUME) + " · pH " + Fmt.fixed(r.pH(), 2) + " · " + Units.fmt(v.t(), Units.Q.TEMP, 1)
+        + (v.v() > 0 && v.get("kin") > 0 ? "<br><span style='color:#ffc37e'>● Still reacting: see In progress in the inspector</span>" : "")
         + "<br><span style='color:#9daebf'>Drag onto another vessel to pour · right-click for actions</span></html>";
   }
 
@@ -179,14 +179,16 @@ public final class BenchPanel extends JComponent {
     g.drawString(ellipsize(g, head, r.width - 26), r.x + 14, py + 20);
     Result res; try { res = v.read(); } catch (RuntimeException e) { return; }
     g.setFont(Theme.MONO.deriveFont(11.5f)); g.setColor(Theme.DIM);
-    String vol = v.hasOrg() ? Fmt.num(v.v(), 2) + " + " + Fmt.num(v.orgV(), 2) + " mL" : v.v() > 0 ? Fmt.num(v.v(), 2) + " / " + Fmt.num(v.cap()) + " mL" : v.totalMass() > 0 ? Fmt.num(v.totalMass(), 1) + " mg solid" : "Empty";
+    Units.U vu = Units.pick(v.cap(), Units.Q.VOLUME);
+    String vol = v.hasOrg() ? Units.fmt(v.v(), Units.Q.VOLUME, 2) + " + " + Units.fmt(v.orgV(), Units.Q.VOLUME, 2) : v.v() > 0 ? Fmt.num(vu.from(v.v()), 3) + " / " + Fmt.num(vu.from(v.cap())) + " " + vu.sym()
+      : v.totalMass() > 0 ? Units.fmt(v.totalMass(), Units.Q.MASS, 3) + " solid" : v.get("ice") > 1e-3 ? Units.fmt(v.get("ice") * 1000, Units.Q.MASS, 3) + " ice" : "Empty";
     g.drawString(vol, r.x + 14, py + 38);
     if (v.v() > 0) {
       double p = res.pH(); Color pc = phColor(p);
       String pt = "pH " + Fmt.fixed(p, 2); int w = g.getFontMetrics().stringWidth(pt) + 12;
       g.setColor(new Color(pc.getRed(), pc.getGreen(), pc.getBlue(), 50)); g.fillRoundRect(r.x + 12, py + 46, w, 18, 9, 9);
       g.setColor(pc); g.drawString(pt, r.x + 18, py + 59);
-      g.setColor(Theme.DIM); g.drawString(Fmt.fixed(v.t(), 1) + " °C", r.x + 20 + w, py + 59);
+      g.setColor(Theme.DIM); g.drawString(Units.fmt(v.t(), Units.Q.TEMP, 1), r.x + 20 + w, py + 59);
     }
     StringBuilder icons = new StringBuilder();
     if (v.rpm() > 0) icons.append("↻ ");

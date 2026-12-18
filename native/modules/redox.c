@@ -20,7 +20,7 @@
 #include "mod.h"
 MODULE("redox", "Metals, gases, redox couples and the redox equilibrium engine", 40)
 
-static int B_O2 = -1, B_H, B_Ox, B_Mn, B_I, B_IO3, B_MnO4, B_Cr6, B_H2O2, B_Fe, E_MnO2, selfSp[NB_MAX];
+static int B_O2 = -1, B_Cl = -1, B_H, B_Ox, B_Mn, B_I, B_IO3, B_MnO4, B_Cr6, B_H2O2, B_Fe, E_MnO2, selfSp[NB_MAX];
 static CupCapacityFn cupCapacity;
 typedef struct { const double *n; double v, t; Result *R; } EqCtx;
 static void eqRun(void *c) { EqCtx *e = c; H->speciate(e->n, e->v, e->t, 0, NULL, 0, e->R); }
@@ -64,6 +64,10 @@ static int kindOf(const Couple *A, const Couple *Bc, int metal) {
   if (!strcmp(Bc->id, "MnOx")) return !strcmp(A->id, "O2aq") ? K_O2_MN : K_NONE;   /* Mn(II) → MnO₂ only by air here */
   if (!strcmp(A->id, "O2aq")) return !strcmp(Bc->id, "Fe3") ? K_O2_FE : K_NONE;
   if (!strcmp(Bc->id, "Ox")) return !strcmp(A->id, "Cr6") ? K_CR_OX : K_PERM_OX;
+  /* Chloride is hard to oxidize quickly: chlorine comes fast only from permanganate, MnO₂ or dichromate
+     with concentrated HCl (the concentration and temperature gates are in redoxPairs); H₂O₂, nitrate,
+     Fe(III), vanadate... leave dilute chloride alone. */
+  if (!strcmp(Bc->id, "e:Cl")) return !strcmp(A->id, "MnO4") || !strcmp(A->id, "MnO4b") || !strcmp(A->id, "MnO2") || !strcmp(A->id, "Cr6") ? K_FAST : K_NONE;
   if (!strcmp(A->id, "H2O2")) {
     if (!strcmp(Bc->id, "I2")) return K_PER_I;
     if (!strcmp(Bc->id, "O2")) return K_PER_MN;
@@ -95,6 +99,10 @@ static int redoxPairs(const Vessel *b, const Result *r, Pair *out) {
     /* Peroxide disproportionation needs a catalyst surface. */
     if (!strcmp(A->id, "H2O2") && !strcmp(Bc->id, "O2") && !(b->el[E_MnO2] > 0)) continue;
     if (metal >= 0 && H->els[metal].oxPassive && strcmp(A->id, "H2")) continue;
+    if (!strcmp(Bc->id, "e:Cl")) {   /* chlorine evolution needs concentrated hydrochloric acid */
+      double cCl = B_Cl >= 0 && b->v > 0 ? b->n[B_Cl] / b->v : 0;
+      if (!strcmp(A->id, "MnO4") || !strcmp(A->id, "MnO4b") ? cCl < 1 : (cCl < 5 || b->t < 50)) continue;
+    }
     double gate = .003;
     if (!strcmp(A->id, "H2") && metal >= 0) {
       const ElSolid *e = &H->els[metal];
@@ -170,6 +178,7 @@ static void equationText(int A, int Bc, char *out, int *Lout) {
 }
 /* Instantaneous redox equilibrium: repeatedly run the most favourable pair until its cell
    potential falls to zero (or to the kinetic gate), solving the extent by bisection. */
+static ClampFn clampT;
 static int settleQuiet;   /* settling after a clock step: no log line per transfer */
 static void redox(Vessel *b, int slot) {
   static Pair pairs[NCP_MAX * NCP_MAX];
@@ -204,12 +213,7 @@ static void redox(Vessel *b, int slot) {
     for (int k = 0; k < NB; k++) if (b->n[k] < 1e-9) b->n[k] = 0;
     for (int k = 0; k < NE; k++) if (b->el[k] < 1e-9) b->el[k] = 0;
     double q = xi * (H->cps[Bc].h / H->cps[Bc].n - H->cps[A].h / H->cps[A].n), T = b->t + q / cupCapacity(b);
-    if (T > 100 && b->v > 0) {   /* at the boiling point the extra heat boils water off (2257 J/g) instead of raising T */
-      double boil = (T - 100) * cupCapacity(b) / 2257;
-      if (boil < .5 * b->v) { b->v -= boil; T = 100; }
-    }
-    NEED(T >= 1 && T <= 100, "Reaction heat would take the sample outside the 1–100 °C model. Use smaller amounts.");
-    b->t = T; b->q += q;
+    b->t = T; b->q += q; clampT(b, slot);   /* past the boiling point the heat boils water off */
     char text[256], num[32]; int L;
     if (settleQuiet) continue;
     equationText(A, Bc, text, &L);
@@ -341,7 +345,7 @@ static void redoxTime(Vessel *b, int slot) {
       for (int k = 0; k < NB; k++) if (b->n[k] < 1e-12) b->n[k] = 0;
       for (int k = 0; k < NE; k++) if (b->el[k] < 1e-12) b->el[k] = 0;
       double q = xi * (H->cps[Bc].h / H->cps[Bc].n - H->cps[A].h / H->cps[A].n);
-      b->t = vclamp(b->t + q / cupCapacity(b), 1, 100); b->q += q;
+      b->t += q / cupCapacity(b); b->q += q; clampT(b, slot);
       if (hasGas(A, Bc) && rate[i] > 1e-5) b->fizz = fmax(b->fizz, fmin(40, 2 + 2000 * rate[i] / fmax(b->v, 1)));
     }
     left -= h;
@@ -418,7 +422,8 @@ VITRA_EXPORT void vitra_module_ready(VitraHost *host) {
   H = host;
   B_H = H->basisIndex("H"); E_MnO2 = H->elIndex("MnO2");
   B_Ox = H->basisIndex("Ox"); B_Mn = H->basisIndex("Mn"); B_I = H->basisIndex("I"); B_IO3 = H->basisIndex("IO3");
-  B_MnO4 = H->basisIndex("MnO4"); B_Cr6 = H->basisIndex("Cr6"); B_H2O2 = H->basisIndex("H2O2"); B_Fe = H->basisIndex("Fe");
+  B_MnO4 = H->basisIndex("MnO4"); B_Cr6 = H->basisIndex("Cr6"); B_H2O2 = H->basisIndex("H2O2"); B_Fe = H->basisIndex("Fe"); B_Cl = H->basisIndex("Cl");
   for (int k = 0; k < NB; k++) selfSp[k] = H->speciesIndex(H->basis[k].id);
   cupCapacity = (CupCapacityFn)needService("thermal.cupCapacity");
+  clampT = (ClampFn)needService("thermal.clamp");
 }

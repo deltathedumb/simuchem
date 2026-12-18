@@ -18,6 +18,8 @@ public final class Session {
   private long lastTick = System.nanoTime(), lastSave; private double owed;
   private final Path saveFile;
   public java.util.function.Consumer<String> errorSink = m -> {};
+  /** 0.2.0.0: failures with their recovery actions (the window shows them as buttons). */
+  public java.util.function.Consumer<VitraException> failure = e -> errorSink.accept(e.getMessage());
   public java.util.function.IntSupplier modalOpen = () -> 0;
 
   public Session(Lab lab, Path saveFile) {
@@ -31,18 +33,29 @@ public final class Session {
   /** Runs action; its message goes to the activity log. Rejected actions restore the lab exactly. */
   /** Message of the last rejected action, for windows that show it next to their button. */
   public String lastError;
+  public VitraException lastFailure;
   public boolean apply(Supplier<String> action) {
-    String before = lab.toJson(); lastError = null;
+    String before = lab.toJson(); lastError = null; lastFailure = null;
     try {
       String msg = action.get();
       if (msg != null) lab.log(msg);
     } catch (VitraException e) {
-      lastError = e.getMessage(); restore(before); errorSink.accept(e.getMessage()); fire(false); return false;
+      lastError = e.getMessage(); restore(before);
+      if (VitraException.numerical(e.getMessage()) && e.recoveries.isEmpty())
+        e.with("Retry", () -> apply(action)).with("Undo the previous step, then retry", () -> { if (undo()) apply(action); });
+      lastFailure = e; failure.accept(e); fire(false); return false;
     } catch (RuntimeException e) {
-      lastError = "Unexpected error: " + e; restore(before); errorSink.accept(lastError); fire(false); return false;
+      lastError = "Unexpected error: " + e; restore(before);
+      failure.accept(new VitraException("Something went wrong inside the simulator (" + e.getClass().getSimpleName() + "). The bench was left as it was before.")
+        .with("Retry", () -> apply(action)).with("Copy details", () -> copy(e)));
+      fire(false); return false;
     }
     undo.push(before); while (undo.size() > 60) undo.removeLast(); redo.clear();
     fire(false); save(true); return true;
+  }
+  private static void copy(Throwable e) {
+    java.io.StringWriter w = new java.io.StringWriter(); e.printStackTrace(new java.io.PrintWriter(w));
+    try { java.awt.Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new java.awt.datatransfer.StringSelection(w.toString()), null); } catch (Exception ignored) {}
   }
   private void restore(String json) {
     try { lab = Lab.fromJson(json); } catch (RuntimeException e) { errorSink.accept("Could not restore the previous state: " + e.getMessage()); }
@@ -55,7 +68,7 @@ public final class Session {
   public void rollback(String before) { restore(before); fire(false); }
   public boolean canUndo() { return !undo.isEmpty(); }
   public boolean canRedo() { return !redo.isEmpty(); }
-  public void undo() { if (undo.isEmpty()) return; redo.push(lab.toJson()); restore(undo.pop()); fire(false); }
+  public boolean undo() { if (undo.isEmpty()) return false; redo.push(lab.toJson()); restore(undo.pop()); fire(false); return true; }
   public void redo() { if (redo.isEmpty()) return; undo.push(lab.toJson()); restore(redo.pop()); fire(false); }
   public void replace(Lab next, boolean keepUndo) {
     if (keepUndo) { undo.push(lab.toJson()); redo.clear(); } else { undo.clear(); redo.clear(); }
@@ -76,7 +89,11 @@ public final class Session {
     try { Ops.timedRun(lab, dt, null, 1); lab.seconds += dt; }
     catch (VitraException e) {
       int i = 0; for (Vessel v : lab.b) v.s = backup.get(i++); for (Pump p : lab.pumps) p.s = backup.get(i++);
-      playing = false; errorSink.accept("Live clock paused. " + e.getMessage()); fire(false); return;
+      playing = false;
+      VitraException p = new VitraException("Live clock paused. " + e.getMessage());
+      p.with("Resume", () -> { playing = true; fire(false); });
+      if (!undo.isEmpty()) p.with("Undo the last action and resume", () -> { if (undo()) { playing = true; fire(false); } });
+      failure.accept(p); fire(false); return;
     }
     fire(true);
     if (now - lastSave > 5e9) save(false);

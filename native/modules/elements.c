@@ -222,6 +222,14 @@ static void registerElement(const ElRow *e) {
     double mw = isnan(e->cpdMw) || e->cpdMw <= 0 ? e->mw : e->cpdMw;
     Reagent *r = H->addReagent(id, e->cpdName, e->cpdFormula, "Compounds", H->nu(e->cpdNu), mw, !restricted, solidColor(e->sym), 0);
     if (e->cpdPhase && zSolid[Z] >= 0) r->phase = zSolid[Z];
+    if (r->phase < 0) {   /* 0.2.0.0: the salt itself, so it can sit dry in glassware; very soluble (≈2 M) */
+      static char sid[NZ + 1][24], slab[NZ + 1][64]; snprintf(sid[Z], sizeof sid[Z], "salt:%s", e->sym);
+      snprintf(slab[Z], sizeof slab[Z], "%s (crystals)", e->cpdFormula ? e->cpdFormula : e->sym);
+      Nu n = H->nu(e->cpdNu); double lk = 0;
+      for (int i = 0; i < n.len; i++) if (n.v[i] > 0 && strcmp(H->basis[n.k[i]].id, "H")) lk += n.v[i] * log10(n.v[i] * 2);
+      Mineral *m = H->addMineral(sid[Z], slab[Z], n, lk, mw, solidColor(e->sym), 0, 0);
+      r->phase = (int)(m - H->mins);
+    }
     zCpd[Z] = (int)(r - H->rg);
     if (e->kind == 'S' || e->kind == 'J') zReagent[Z] = zCpd[Z];
   }
@@ -486,7 +494,7 @@ OP(opElement) {
   const Prod *P = prodOf(Z);
   if (P) {   /* superheavy: an accelerator run; mmol carries the hours of beam */
     NEED(form == 2 || form == 3, "%s cannot be stocked: order an accelerator run (beam time in hours).", e->name);
-    NEED(mmol <= BEAM_MAX_H, "A beam allocation is at most %.0f hours (about three months).", BEAM_MAX_H);
+    NEED(isfinite(mmol), "Enter the beam time in hours.");
     NEED(b->v > 0, "The gas jet delivers the atoms into a solution: put solvent in the vessel first.");
     if (form == 3) { beamRun(b, slot, P, mmol, 1, out); out[0] = out[4]; return 5; }   /* one step of an online beam */
     double m0 = massNow(b);
@@ -494,10 +502,6 @@ OP(opElement) {
     b->q = 0; H->runHooks("phase", b, slot);
     SettleFn settle = (SettleFn)needService("handling.settle"); settle(b, m0, slot);
     out[0] = out[4]; return 5;
-  }
-  if (mmol > e->availMmol * (1 + 1e-9)) {
-    char lim[32]; H->fmtnum(lim, e->availMmol, 4);
-    FAIL("The stockroom releases at most %s of %s at a time (%s mmol).", e->availText, e->name, lim);
   }
   double m0 = massNow(b);
   char kind = form == 1 && zCpd[Z] >= 0 ? 'S' : e->kind;
@@ -539,8 +543,8 @@ OP(opElement) {
     break;
   case 'B': case 'J': case 'S': default: {
     NEED(rid >= 0, "%s is not stocked in that form.", e->name);
-    NEED(b->v > 0, "%s comes as a salt or solution: put solvent in the vessel first.", H->rg[rid].name);
     const Reagent *r = &H->rg[rid];
+    NEED(b->v > 0 || r->phase >= 0, "%s comes only as a solution: put solvent in the vessel first.", r->name);
     for (int i = 0; i < r->n.len; i++) b->n[r->n.k[i]] += r->n.v[i] * mmol / (r->n.v[0] > 0 ? r->n.v[0] : 1);
     if (r->phase >= 0 && !H->mins[r->phase].phantom) {   /* lands as a solid that dissolves over time */
       double per = r->n.v[0] > 0 ? r->n.v[0] : 1, d = H->mins[r->phase].size0 > 0 ? H->mins[r->phase].size0 : .01;
@@ -745,7 +749,8 @@ VITRA_EXPORT void vitra_module_init(VitraHost *host) {
   /* 0.2.0.0 depth data: further solids, stock compounds, absorption bands and slow redox pairs */
   for (int i = 0; i < NSOLROW; i++) { const SolRow *x = &SOLROWS[i];
     Mineral *m = H->addMineral(x->id, x->label, H->nu(x->nu), x->lk, x->mw, x->color, 0, 0);
-    if (x->gamma > 0) m->gamma = x->gamma; if (x->kSurf > 0) m->kSurf = x->kSurf;
+    if (x->gamma > 0) m->gamma = x->gamma;
+    if (x->kSurf > 0) m->kSurf = x->kSurf;
     C(x->sym, x->src, "%s: log K = %.2f for %s", x->label, x->lk, x->nu); }
   for (int i = 0; i < NRGROW; i++) { const RgRow *x = &RGROWS[i];
     Nu full = H->nu(x->nu), n = {{0}, {0}, 0}; int bh = H->basisIndex("H");   /* protons follow from charge balance */

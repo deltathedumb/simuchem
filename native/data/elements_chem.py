@@ -556,6 +556,10 @@ solid('U', 'Studtite', 'UO₂(O₂)·4H₂O (studtite)', 'UO2:1 H2O2:1 H:-2', -2
 # U⁴⁺ + 2H₂O → UO₂(cr) + 4H⁺ (NEA 2003). From solution only amorphous UO₂·xH₂O forms.
 OXS = []     # redox-active solids: (sym, id, name, formula, color, mw, ρ, grain cm, couple ox, n, E°, src, hazard)
 def oxsolid(sym, sid, name, formula, color, mw, rho, size, ox, n, E0, src, hazard=''): OXS.append((sym, sid, name, formula, color, mw, rho, size, ox, n, E0, src, hazard))
+# U₃O₈, what UO₂ becomes when heated in air: 3UO₂²⁺ + 2H₂O + 2e⁻ ⇌ U₃O₈ + 4H⁺, E° = 0.194 V from NEA ΔfG°
+# (U₃O₈ −3369.5, UO₂²⁺ −952.6, H₂O −237.14 kJ/mol). Dissolves by oxidation, like UO₂.
+oxsolid('U', 'U3O8s', 'Triuranium octoxide (U₃O₈, olive-black)', 'U₃O₈', '#2f3328', 842.08, 8.3, 1e-3, 'UO2:3 H:-4', 2, 0.194, 'NG',
+        'What uranium oxides become on strong heating in air; dissolves in nitric acid.')
 oxsolid('U', 'UO2s', 'Uranium dioxide (brown-black powder)', 'UO₂', '#2c2a26', 270.03, 10.97, 1e-3, 'UO2:1', 2, 0.273 + 0.029579 * 4.85, 'NG',
         'Weakly radioactive (α) and toxic; dissolves only in oxidizing acids (nitric).')
 solid('U', 'UF4', 'UF₄·2.5H₂O', 'U4:1 F:4', -33.5, 359.06, '#4f8a52', 'NG')
@@ -578,6 +582,10 @@ slow('NO3', 'x:U4', 2.4e-5, 70.0, 1, 'A', 'U(IV) oxidation by nitric acid: −d[
 # about 20 min for 0.5 g of fine powder in 4 M HNO₃ near 85 °C and a day cold) and dissolved O₂
 # (≈10⁻⁹ mol m⁻² s⁻¹ in air-saturated acid, order of the literature on UO₂ corrosion)
 slow('NO3', 's:UO2s', 5.9e-9, 60.0, 1, 'A', 'UO₂ + HNO₃ at the surface: rate = k·area·[NO₃⁻][H⁺], k ≈ 6×10⁻⁹ mmol cm⁻² s⁻¹ M⁻², Ea 60 kJ/mol (estimate)')
+slow('NO3', 's:U3O8s', 5.9e-9, 60.0, 1, 'A', 'U₃O₈ + HNO₃ at the surface: as for UO₂ (estimate)')
+slow('O2aq', 's:U3O8s', 4e-7, 40.0, 0, 'A', 'U₃O₈ + dissolved O₂ at the surface (estimate)')
+slow('H2O2', 's:UO2s', 2e-6, 40.0, 0, 'A', 'UO₂ + H₂O₂ at the surface: rate = k·area·[H₂O₂], k ≈ 2×10⁻⁶ mmol cm⁻² s⁻¹ M⁻¹ (estimate: hours for 0.5 g of powder in 0.5 M peroxide)')
+slow('H2O2', 's:U3O8s', 2e-6, 40.0, 0, 'A', 'U₃O₈ + H₂O₂ at the surface (estimate)')
 slow('x:U4', 's:UO2s', 0, 0, 0, 'A', 'Crystalline UO₂ does not dissolve as U⁴⁺ in non-oxidizing acid at a useful rate (rate set to zero)')
 slow('O2aq', 's:UO2s', 4e-7, 40.0, 0, 'A', 'UO₂ + dissolved O₂ at the surface: about 10⁻⁹ mol m⁻² s⁻¹ in air-saturated water (estimate)')
 slow('O2aq', 'x:U3', 1e3, 20.0, 0, 'A', 'U³⁺ + O₂: k ≈ 10³ M⁻¹s⁻¹ (estimate: seconds in air-saturated water)')
@@ -592,17 +600,16 @@ xion('U', 'U3', 'U³⁺', 3, 200, ('U4:1', 'U3:1', 1, -0.553, 'NG'), [('UOH2p', 
 # Ksp from ksp_crc.txt (OpenStax appendix, CRC values) -> code 'KC'. Each row: formula ->
 # (element, mineral id, label, components, molar mass, colour)
 KSPMAP = {
-    'BaCO3': ('Ba', 'Witherite', 'BaCO₃', 'Ba:1 C:1', 197.34, '#f4f4f0'), 'BaF2': ('Ba', 'BaF2', 'BaF₂', 'Ba:1 F:2', 175.32, '#f4f4f0'),
+    'BaF2': ('Ba', 'BaF2', 'BaF₂', 'Ba:1 F:2', 175.32, '#f4f4f0'),
     'Ba(IO3)2': ('Ba', 'BaIO3', 'Ba(IO₃)₂', 'Ba:1 IO3:2', 487.13, '#f4f4f0'),
-    'SrCO3': ('Sr', 'Strontianite', 'SrCO₃', 'Sr:1 C:1', 147.63, '#f4f4f0'), 'SrF2': ('Sr', 'SrF2', 'SrF₂', 'Sr:1 F:2', 125.62, '#f4f4f0'),
+    'SrF2': ('Sr', 'SrF2', 'SrF₂', 'Sr:1 F:2', 125.62, '#f4f4f0'),
     'Sr(IO3)2': ('Sr', 'SrIO3', 'Sr(IO₃)₂', 'Sr:1 IO3:2', 437.43, '#f4f4f0'),
     'CaF2': ('Ca', 'Fluorite', 'CaF₂', 'Ca:1 F:2', 78.07, '#f4f4f0'), 'Ca3(PO4)2': ('Ca', 'CaPhos', 'Ca₃(PO₄)₂', 'Ca:3 P:2', 310.18, '#f4f4f0'),
     'Ca(IO3)2': ('Ca', 'CaIO3', 'Ca(IO₃)₂', 'Ca:1 IO3:2', 389.88, '#f4f4f0'),
     'MgF2': ('Mg', 'Sellaite', 'MgF₂', 'Mg:1 F:2', 62.30, '#f4f4f0'), 'Mg3(PO4)2': ('Mg', 'MgPhos', 'Mg₃(PO₄)₂', 'Mg:3 P:2', 262.86, '#f4f4f0'),
-    'MnCO3': ('Mn', 'Rhodochrosite', 'MnCO₃', 'Mn:1 C:1', 114.95, '#efd2cc'), 'FeCO3': ('Fe', 'Siderite', 'FeCO₃', 'Fe:1 C:1', 115.85, '#cfd2bd'),
+    
     'Co3(PO4)2': ('Co', 'CoPhos', 'Co₃(PO₄)₂', 'Co:3 P:2', 366.74, '#b86aa8'), 'Ni3(PO4)2': ('Ni', 'NiPhos', 'Ni₃(PO₄)₂', 'Ni:3 P:2', 366.02, '#a6d6a0'),
     'CuC2O4': ('Cu', 'CuOx', 'CuC₂O₄', 'Cu:1 Ox:1', 151.56, '#9cc9e6'), 'Cu3(PO4)2': ('Cu', 'CuPhos', 'Cu₃(PO₄)₂', 'Cu:3 P:2', 380.58, '#86bde3'),
-    'ZnCO3': ('Zn', 'Smithsonite', 'ZnCO₃', 'Zn:1 C:1', 125.39, '#f4f4f0'),
     'PbF2': ('Pb', 'PbF2', 'PbF₂', 'Pb:1 F:2', 245.20, '#f4f4f0'), 'Pb(IO3)2': ('Pb', 'PbIO3', 'Pb(IO₃)₂', 'Pb:1 IO3:2', 557.0, '#f4f4f0'),
     'AgIO3': ('Ag', 'AgIO3', 'AgIO₃', 'Ag:1 IO3:1', 282.77, '#f4f4f0'), 'Ag2C2O4': ('Ag', 'AgOx', 'Ag₂C₂O₄', 'Ag:2 Ox:1', 303.76, '#f4f4f0'),
     'CdCO3': ('Cd', 'Otavite', 'CdCO₃', 'Cd:1 C:1', 172.42, '#f4f4f0'), 'CdS': ('Cd', 'Greenockite', 'CdS', 'Cd:1 S:1', 144.48, '#f2c21b'),
@@ -620,6 +627,7 @@ KSPMAP = {
 for ln in open(os.path.join(HERE, 'ksp_crc.txt'), encoding='utf-8'):
     if ln.startswith('#') or not ln.strip(): continue
     name, formula, ksp = [x.strip() for x in ln.split('|')]
+    if formula in ('BaCO3', 'SrCO3', 'MnCO3', 'FeCO3', 'ZnCO3'): continue   # already in the chemistry module (BaC, SrC, MnC, FeC, ZnC)
     if formula not in KSPMAP: raise SystemExit('ksp row without a mapping: ' + formula)
     sym, sid, label, nu, mw, color = KSPMAP[formula]
     solid(sym, sid, label, nu, math.log10(float(ksp)), mw, color, 'KC')

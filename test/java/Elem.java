@@ -31,7 +31,7 @@ public class Elem {
     { Lab l = lab(); Vessel b = beaker(l); Ops.dose(l, b, "HCl", 50, 1, 25); put(l, b, "Ti", 0, 200); put(l, b, "Ta", 0, 200); run(l, 600);
       System.out.printf("Ti, Ta 200 mg in 1 M HCl 10 min: Ti %.3f Ta %.3f mmol (unchanged %.3f %.3f)%n", metal(b, "Ti"), metal(b, "Ta"), mmol("Ti", 200), mmol("Ta", 200)); }
     { Lab l = lab(); Vessel b = beaker(l); Ops.dose(l, b, "water", 50, 0, 25); put(l, b, "La", 1, 433); run(l, 60);
-      System.out.printf("La(NO3)3 1 mmol in 50 mL: pH %.2f", b.read().pH()); Ops.dose(l, b, "NaOH", 20, .5, 25); run(l, 60);
+      System.out.printf("La(NO3)3 433 mg (3.1 mmol La, as the test computes it) in 50 mL: pH %.2f", b.read().pH()); Ops.dose(l, b, "NaOH", 20, .5, 25); run(l, 60);
       System.out.printf("; + 10 mmol NaOH → La(OH)3 %.3f mmol, pH %.2f%n", cake(b, "xLa"), b.read().pH()); }
     { Lab l = lab(); Vessel b = beaker(l); Ops.dose(l, b, "water", 50, 0, 25); put(l, b, "Ti", 1, 190); run(l, 60);
       System.out.printf("TiCl4 1 mmol into 50 mL water: pH %.2f, hydrous TiO2 %.3f mmol%n", b.read().pH(), cake(b, "xTi")); }
@@ -53,7 +53,7 @@ public class Elem {
       Lab l2 = lab(); Vessel c = beaker(l2); Ops.dose(l2, c, "HCl", 10, .1, 25); o = Ops.beam(l2, c, 104, 2.0 / 60);
       System.out.printf("Rf, 2 min collection: %.0f made, %.0f transferred, %.0f Rf atoms", o[1], o[2], o[3]); run(l2, 300);
       System.out.printf("; after 5 min Rf %.2g, No %.2g, Fm %.2g atoms%n", tot(c, "Rf") * 6.02214076e20, tot(c, "No") * 6.02214076e20, tot(c, "Fm") * 6.02214076e20);
-      try { Lab l3 = lab(); Vessel d = beaker(l3); Ops.element(l3, d, 88, 0, 1e-6); System.out.println("Ra into empty beaker: accepted (wrong)"); } catch (VitraException e) { System.out.println("Ra into empty beaker rejected: " + e.getMessage()); } }
+      try { Lab l3 = lab(); Vessel d = beaker(l3); Ops.element(l3, d, 88, 0, 1e-6); System.out.println("Ra into empty beaker: accepted as dry crystals (0.2.0.0: salts may sit dry in glassware)"); } catch (VitraException e) { System.out.println("Ra into empty beaker rejected: " + e.getMessage()); } }
     { Lab l = lab(); Vessel b = beaker(l); Ops.dose(l, b, "water", 50, 0, 25); put(l, b, "K", 1 - 1, 0.001); double[] r = Ops.radiation(b);
       Lab l2 = lab(); Vessel c = beaker(l2); Ops.dose(l2, c, "KCl", 50, 1, 25); System.out.printf("Natural activity of 50 mmol KCl: %.1f Bq%n", Ops.radiation(c)[0]); }
     long t0 = System.nanoTime(); Lab l = Protocols.setup(1); for (int i = 0; i < 50; i++) Ops.timedRun(l, .1, null, 1);

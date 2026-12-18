@@ -26,13 +26,14 @@ static void solidsN(const double *s, double *out) {
    it at the stock concentration, none at infinite dilution. Whenever liquid joins a vessel the stored
    enthalpy before and after is compared and the difference heats the sample. So 96 % H₂SO₄ poured into an
    empty beaker stays put, and water poured onto it then makes it hot. */
+static ClampFn clampT;
 static double hxInN, hxInK;   /* dilution heat carried by the liquid being added (set by the caller) */
 static double hxH(double N, double K, double V) { return V > 0 && N > 0 && K > 0 ? K * N * N / V / 1000 : 0; }   /* kJ */
 static void hxHeat(Vessel *b, double kJ, int slot) {
   if (!(kJ > 1e-9) || !(b->v > 0)) return;
   double cap = cupCapacity(b); if (!(cap > 0)) return;
-  b->t += kJ * 1000 / cap; b->kin = 1;
-  if (b->t > 100) { double g = (b->t - 100) * cap / 2257; b->v = fmax(1e-3, b->v - g); b->t = 100; b->boiling += g; H->note(slot, "The heat of dilution made it boil and spatter."); }
+  double before = b->v; b->t += kJ * 1000 / cap; b->kin = 1;
+  clampT(b, slot); if (b->v < before - 1e-6) H->note(slot, "The heat of dilution made it boil and spatter.");
 }
 /* Adds liquid (and any solids it carries) to b. Solids already in b stay solid: whether they dissolve
    or more precipitates is decided over time by the "time" hooks. */
@@ -46,7 +47,7 @@ static void mixSlurry(Vessel *b, double v, const double *n, double t, const doub
   if (solids) memcpy(incoming.cake, solids, sizeof incoming.cake);
   double h = bindingHeat(b) + bindingHeat(&incoming);
   double C = cupCapacity(b), T = (b->t * C + t * v * 4.18) / (C + v * 4.18);
-  b->t = H->oknum(T, 1, 100, "Mixing temperature"); b->v += v;
+  b->t = H->oknum(T, -196, 1600, "Mixing temperature"); b->v += v;
   plusv(b->n, n, 1, NB_MAX); if (dye) plusv(b->dye, dye, 1, ND_MAX);
   if (solids) for (int m = 0; m < NP; m++) if (solids[m] > 0) {
     double s0 = b->cake[m]; b->cake[m] += solids[m];
@@ -57,6 +58,7 @@ static void mixSlurry(Vessel *b, double v, const double *n, double t, const doub
   double tt, qq; solveHeat(b, b->t, cupCapacity(b), h, &tt, &qq);
   b->t = tt; b->q = qq;
   hxHeat(b, hx0 - hxH(b->hxN, b->hxK, b->v), slot);
+  clampT(b, slot);   /* boils or freezes at the solution's own limits */
   if (b->hxN > 0 && b->hxN / fmax(b->v, 1e-9) < 1e-3) b->hxN = 0;   /* fully diluted: nothing left to release */
   H->runHooks("phase", b, slot);
   const Result *r = settleAfter(b, oldMass, slot);
@@ -70,28 +72,33 @@ static void dose(Vessel *b, int id, double v, double M, double t, int slot) {
   /* A module may take over dispensing of a stock (toluene forms its own layer). */
   char name[64]; snprintf(name, sizeof name, "dose.%s", a->id);
   SpecialDoseFn special = (SpecialDoseFn)H->service(name);
-  if (special) { special(b, v, H->oknum(t, 1, 95, "Stock temperature"), slot); return; }
+  if (special) { special(b, v, H->oknum(t, -20, 100, "Stock temperature"), slot); return; }
   if (a->dye >= 0) M = .001;
   if (!strcmp(a->id, "water")) M = 0;
-  else H->oknum(M, 1e-6, a->max, "Stock concentration (M)");
+  else {
+    /* No stock ceiling: past what the bench usually keeps (a->max) the excess simply does not stay
+       dissolved and precipitates in the vessel where a solid form exists. */
+    H->oknum(M, 1e-12, 60, "Stock concentration (M)");
+    if (a->max > 0 && M > a->max * (1 + 1e-9)) H->note(slot, "That is more concentrated than the stock can hold dissolved: expect the excess to crystallize.");
+  }
   double n[NB_MAX] = {0}, dye[ND_MAX] = {0};
   for (int i = 0; i < a->n.len; i++) n[a->n.k[i]] += a->n.v[i] * v * M;
   if (a->dye >= 0) dye[a->dye] = M * v;
   /* Stock solutions stand in air: they carry dissolved O₂ at saturation (elements module). */
   typedef double (*O2SatFn)(double); O2SatFn sat = (O2SatFn)H->service("air.o2sat"); int kO2 = H->basisIndex("O2aq");
   if (sat && kO2 >= 0) n[kO2] += sat(t) * v;
-  mix(b, v, n, H->oknum(t, 1, 95, "Stock temperature"), dye, 0, slot);
+  mix(b, v, n, H->oknum(t, -20, 100, "Stock temperature"), dye, 0, slot);
 }
 static void weigh(Vessel *b, int id, double mg, int slot) {
   NEED(id >= 0 && id < NR && H->rg[id].powder, "This reagent has no powder form.");
   NEED(!typeIs(b, "syringe"), "A gas syringe only collects gas: connect it with a delivery tube.");
   const Reagent *p = &H->rg[id];
   if (p->metal >= 0) {
-    H->oknum(mg, .01, 100000, "Mass (mg)");
+    H->oknum(mg, 1e-6, 1e12, "Mass (mg)");
     double m = READ(b)->mass; b->el[p->metal] += mg / p->mw;
     settleAfter(b, m, slot); return;
   }
-  H->oknum(mg, .01, 100000, "Mass (mg)");
+  H->oknum(mg, 1e-6, 1e12, "Mass (mg)");
   double m = READ(b)->mass, mmol = mg / p->mw;
   for (int i = 0; i < p->n.len; i++) b->n[p->n.k[i]] += p->n.v[i] * mmol;
   b->q = 0;
@@ -148,6 +155,11 @@ static void samplePoint(const Vessel *b, double x, double path, double *o) {
 static double delivered(int id, double v) {
   NEED(id >= 0 && id < NM, "Unknown delivery device.");
   const Meter *m = &H->meters[id]; char tag[64]; snprintf(tag, sizeof tag, "%s (mL)", m->name);
+  /* More than one fill holds: the device is simply filled and emptied again (errors add in quadrature). */
+  if (!m->nfixed && v > m->hi * (1 + 1e-9) && isfinite(v)) {
+    double fills = ceil(v / m->hi - 1e-9), per = v / fills;
+    return sqrt(fills) * fmax(fmax(m->step / 2, m->e * per), !strcmp(m->id, "burette") ? .05 : 0);
+  }
   H->oknum(v, m->lo, m->hi, tag);
   if (m->nfixed) {
     int ok = 0; for (int i = 0; i < m->nfixed; i++) if (m->fixed[i] == v) ok = 1;
@@ -307,6 +319,7 @@ VITRA_EXPORT void vitra_module_ready(VitraHost *host) {
   cupCapacity = (CupCapacityFn)needService("thermal.cupCapacity");
   solveHeat = (SolveHeatFn)needService("thermal.solveHeat");
   powderH = (PowderHFn)needService("thermal.powderH");
+  clampT = (ClampFn)needService("thermal.clamp");
   rotation = (RotationFn)H->service("optics.rotation");
   advanceFn = (AdvanceFn)H->service("kinetics.advance");
 }

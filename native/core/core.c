@@ -25,7 +25,7 @@
 #endif
 
 static const char *BUILTINS[] = {"chemistry", "thermal", "handling", "kinetics", "redox", "solvents",
-                                 "equipment", "optics", "chromatography", "electrochem", "reference", "elements", "phases", "stockroom"};
+                                 "equipment", "optics", "chromatography", "electrochem", "reference", "elements", "phases", "stockroom", "pyrolysis"};
 #define NBUILTIN ((int)(sizeof BUILTINS / sizeof *BUILTINS))
 
 /* ---------- tables ---------- */
@@ -297,6 +297,7 @@ static int buildRow(Row *row, const Nu *nu, const int *idx) {
 }
 /* mode 0: full equilibrium, solids form where saturated. mode 1: aqueous speciation of the dissolved
    part only; no solid can form and supersaturation is reported in si. */
+static const double *presentCake;   /* the vessel's solids, while its kinetic target is computed */
 static void solve(const double *n, double v, double t, int ideal, const ExtraRow *extra, int nextra, Result *R, int mode) {
   if (!(v > 0)) vfail("Add solvent before solving.");
   int keys[NB_MAX], idx[NB_MAX], N = 0, tmp[NB_MAX], nt = 0;
@@ -321,7 +322,10 @@ static void solve(const double *n, double v, double t, int ideal, const ExtraRow
   }
   for (int m = 0; m < T.NP; m++) {
     Row *r = &BR[nb]; const Mineral *M = &T.mins[m];
-    if (M->phantom || !buildRow(r, &M->nu, idx)) continue;
+    /* A solid that cannot nucleate from solution (γ ≥ 0.5 J/m²: CuO and other oxides made by heating) is
+       left out of the equilibrium target: it never grows from solution, still dissolves where the solution
+       is undersaturated in it, and only heat (the pyrolysis module) makes more of it. */
+    if (M->phantom || M->gamma >= .5 || !buildRow(r, &M->nu, idx)) continue;
     double K = M->logK + M->dh * vh + M->oh * pk;
     if (M->hasPoints == 2) {   /* ABI 4: 25 °C log K kept; the tabulated solubility gives only the temperature shape */
       double tt = fmin(100, fmax(0, t)); int i = (int)fmin(9, floor(tt / 10)); double u = tt / 10 - i;
@@ -331,8 +335,8 @@ static void solve(const double *n, double v, double t, int ideal, const ExtraRow
       double mT = sT * 10 / M->mw, m25 = s25 * 10 / M->mw;
       if (sT > 0 && s25 > 0) K = M->logK + M->oh * pk + (M->ions ? M->ions : r->np) * log10(sT / s25)
                                + Q * (logGamma(mT * Q / 2, t) - logGamma(m25 * Q / 2, 25));
-    } else if (M->hasPoints) {
-      int i = (int)fmin(9, floor(t / 10)); double u = t / 10 - i;
+    } else if (M->hasPoints) {   /* tabulated 0–100 °C: held at the end values outside that range */
+      double tt = fmin(100, fmax(0, t)); int i = (int)fmin(9, floor(tt / 10)); double u = tt / 10 - i;
       double sol = (M->points[i] * (1 - u) + M->points[i + 1] * u) * 10 / M->mw;
       int mm = M->ions ? M->ions : r->np;
       K = mm * (log10(sol) + (ideal || mm == 1 ? 0 : logGamma(sol, t)));
@@ -509,14 +513,17 @@ static const Result *readv(const Vessel *b) {
   return &m->r;
 }
 /* Where the vessel is heading: full equilibrium of its totals, cached on totals, volume and temperature. */
-typedef struct { int used; double n[NB_MAX], v, t; Result r; } Goal;
+typedef struct { int used; unsigned inert; double n[NB_MAX], v, t; Result r; } Goal;
 static Goal *goals; static int goalNext;
 static const Result *targetv(const Vessel *b) {
   if (!goals) goals = calloc(32, sizeof(Goal));
-  for (int i = 0; i < 32; i++) { Goal *g = &goals[i]; if (g->used && g->v == b->v && g->t == b->t && !memcmp(g->n, b->n, sizeof g->n)) return &g->r; }
+  unsigned inert = 0; for (int m = 0; m < T.NP; m++) if (T.mins[m].gamma >= .5 && b->cake[m] > 0) inert = inert * 31 + (unsigned)m + 1;
+  for (int i = 0; i < 32; i++) { Goal *g = &goals[i]; if (g->used && g->v == b->v && g->t == b->t && g->inert == inert && !memcmp(g->n, b->n, sizeof g->n)) return &g->r; }
   Goal *g = &goals[goalNext]; g->used = 0;
+  static double cakeCopy[NP_MAX]; memcpy(cakeCopy, b->cake, sizeof(double) * T.NP); presentCake = cakeCopy;   /* a copy: safe if the solve fails */
   if (!b->v) evaluate(b, 0, &g->r); else equilibrium(b->n, b->v, b->t, 0, NULL, 0, &g->r);
-  memcpy(g->n, b->n, sizeof g->n); g->v = b->v; g->t = b->t; g->used = 1;
+  presentCake = NULL;
+  memcpy(g->n, b->n, sizeof g->n); g->v = b->v; g->t = b->t; g->inert = inert; g->used = 1;
   goalNext = (goalNext + 1) % 32;
   return &g->r;
 }
@@ -568,7 +575,13 @@ static void clean(Vessel *b) {
     int trace = (a == 0 && T.basis[k].trace) || (a == 3 && T.els[k].trace);
     if (arr[a][k] < (trace ? 1e-24 : 1e-13)) arr[a][k] = 0;
   }
-  if (b->v < 1e-9) { b->v = 0; b->rpm = 0; b->target = NAN; b->susp = 0; b->air = 0; if (b->orgKind == ORG_NONE) b->t = 25; }
+  if (b->v < 1e-9) {
+    /* no liquid: a dry vessel keeps its temperature and any bath while it still holds solids or ice */
+    int held = b->ice > 1e-9; for (int m = 0; m < T.NP && !held; m++) if (b->cake[m] > 0) held = 1;
+    for (int e = 0; e < T.NE && !held; e++) if (b->el[e] > 0) held = 1;
+    b->v = 0; b->rpm = 0; b->susp = 0; b->air = 0;
+    if (!held) { b->target = NAN; if (b->orgKind == ORG_NONE) b->t = 25; }
+  }
 }
 static void fresh(Vessel *b, int type, double cap) { memset(b, 0, sizeof *b); b->type = type; b->cap = cap; b->t = 25; b->target = NAN; }
 /* Diffusion coefficient of a component from its limiting molar conductivity (Nernst–Einstein),
@@ -814,11 +827,11 @@ static void nu(const Nu *n) { for (int i = 0; i < n->len; i++) out("%s%d:%s", i 
 const char *vitra_catalog(void) {
   free(cat); ccap = 1 << 18; cat = malloc(ccap); clen = 0; cat[0] = 0;
   out("VERSION\t%s\t%d\n", VITRA_VERSION, VITRA_ABI);
-  out("VESSEL\t%d\ttype=%d\tcap=%d\tv=%d\tt=%d\tsusp=%d\trpm=%d\ttarget=%d\tair=%d\tgas=%d\tq=%d\tfizz=%d\torgKind=%d\torgV=%d\torgWater=%d\torgN=%d\tn=%d\tdye=%d\tcake=%d\tel=%d\tgasOut=%d\tkin=%d\tstep=%d\tnuc=%d\tsize=%d\ttag=%d\ttagInt=%d\thead=%d\tclosure=%d\tpHead=%d\tbubble=%d\tsteam=%d\tsmoke=%d\tboiling=%d\theater=%d\tfume=%d\tvent=%d\tvented=%d\thxN=%d\thxK=%d\n",
+  out("VESSEL\t%d\ttype=%d\tcap=%d\tv=%d\tt=%d\tsusp=%d\trpm=%d\ttarget=%d\tair=%d\tgas=%d\tq=%d\tfizz=%d\torgKind=%d\torgV=%d\torgWater=%d\torgN=%d\tn=%d\tdye=%d\tcake=%d\tel=%d\tgasOut=%d\tkin=%d\tstep=%d\tnuc=%d\tsize=%d\ttag=%d\ttagInt=%d\thead=%d\tclosure=%d\tpHead=%d\tbubble=%d\tsteam=%d\tsmoke=%d\tboiling=%d\theater=%d\tfume=%d\tvent=%d\tvented=%d\thxN=%d\thxK=%d\tice=%d\n",
       VSIZE, OFF(Vessel, type), OFF(Vessel, cap), OFF(Vessel, v), OFF(Vessel, t), OFF(Vessel, susp), OFF(Vessel, rpm), OFF(Vessel, target), OFF(Vessel, air),
       OFF(Vessel, gas), OFF(Vessel, q), OFF(Vessel, fizz), OFF(Vessel, orgKind), OFF(Vessel, orgV), OFF(Vessel, orgWater), OFF(Vessel, orgN), OFF(Vessel, n),
       OFF(Vessel, dye), OFF(Vessel, cake), OFF(Vessel, el), OFF(Vessel, gasOut), OFF(Vessel, kin), OFF(Vessel, step), OFF(Vessel, nuc), OFF(Vessel, size), OFF(Vessel, tag), OFF(Vessel, tagInt),
-      OFF(Vessel, head), OFF(Vessel, closure), OFF(Vessel, pHead), OFF(Vessel, bubble), OFF(Vessel, steam), OFF(Vessel, smoke), OFF(Vessel, boiling), OFF(Vessel, heater), OFF(Vessel, fume), OFF(Vessel, vent), OFF(Vessel, vented), OFF(Vessel, hxN), OFF(Vessel, hxK));
+      OFF(Vessel, head), OFF(Vessel, closure), OFF(Vessel, pHead), OFF(Vessel, bubble), OFF(Vessel, steam), OFF(Vessel, smoke), OFF(Vessel, boiling), OFF(Vessel, heater), OFF(Vessel, fume), OFF(Vessel, vent), OFF(Vessel, vented), OFF(Vessel, hxN), OFF(Vessel, hxK), OFF(Vessel, ice));
   out("PUMP\t%d\tfrom=%d\tto=%d\td=%d\tlength=%d\trate=%d\tpress=%d\tmode=%d\ttarget=%d\tlimit=%d\ttotal=%d\ton=%d\tnplugs=%d\tplugs=%d\tplug=%d\tplugV=%d\tplugT=%d\tplugN=%d\tplugDye=%d\tplugMax=%d\n",
       PSIZE, OFF(Pump, from), OFF(Pump, to), OFF(Pump, d), OFF(Pump, length), OFF(Pump, rate), OFF(Pump, press), OFF(Pump, mode), OFF(Pump, target), OFF(Pump, limit),
       OFF(Pump, total), OFF(Pump, on), OFF(Pump, nplugs), OFF(Pump, plugs), (int)(sizeof(Plug) / sizeof(double)), OFF(Plug, v), OFF(Plug, t), OFF(Plug, n), OFF(Plug, dye), PLUG_MAX);

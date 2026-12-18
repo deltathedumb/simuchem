@@ -3,7 +3,7 @@
 #include "mod.h"
 MODULE("thermal", "Reaction and solution enthalpy, calorimetry, heating and distillation", 10)
 
-static int B_N, B_Et;
+static int B_N, B_Et, B_H;
 static SettleFn settle; static MixFn mixS; static TransferFn transferS;
 
 static double bindingHeat(const Vessel *b) {
@@ -15,7 +15,91 @@ static double bindingHeat(const Vessel *b) {
   }
   return h;
 }
-static double cupCapacity(const Vessel *b) { return b->v * 4.18 + (b->orgKind ? b->orgV : 0) * 1.48; }
+/* Heat capacity, J/K: the liquid, any organic layer and ice, plus the solids (≈0.8 J/g·K) so that a dry
+   sample has a heat capacity too. */
+static double solidsGrams(const Vessel *b) {
+  double g = 0; for (int m = 0; m < NP; m++) if (b->cake[m] > 0) g += b->cake[m] * H->mins[m].mw / 1000;
+  for (int e = 0; e < NE; e++) if (b->el[e] > 0) g += b->el[e] * H->els[e].mw / 1000;
+  return g;
+}
+static double cupCapacity(const Vessel *b) { return b->v * 4.18 + (b->orgKind ? b->orgV : 0) * 1.48 + b->ice * 2.1 + solidsGrams(b) * .8 + (b->v > 1e-6 ? 0 : 2); }
+
+/* ---------- boiling and freezing (0.2.0.0) ----------
+   Water activity from the speciation: water's share of the dissolved particles, with the solutes'
+   volume taken out of the water (≈35 mL per mol). It sets the boiling point (water's vapour pressure ×
+   activity = pressure above the liquid; Antoine constants for water below and above 100 °C) and the
+   freezing point (ln a_w = ΔH_fus/R·(1/T_m − 1/T)). Approximate for concentrated acids, which are
+   strongly non-ideal: 96 % H₂SO₄ really boils near 300 °C. */
+static double waterActivity(const Vessel *b) {
+  if (!(b->v > 1e-6)) return 1;
+  const Result *r = READ(b); double tot = 0;
+  for (int k = 0; k < NB; k++) if (k != B_H && b->n[k] > 0 && !H->basis[k].trace) tot += b->n[k] / b->v;
+  double cw = 55.51 * fmax(.03, 1 - .035 * tot), osm = isnan(r->osm) ? tot : r->osm;
+  return cw / (cw + fmax(0, osm));
+}
+static double psatAtm(double t) {   /* water, Antoine (mmHg): 1–100 °C and 99–374 °C sets */
+  double mm = t <= 100 ? pow(10, 8.07131 - 1730.63 / (233.426 + t)) : pow(10, 8.14019 - 1810.94 / (244.485 + t));
+  return mm / 760;
+}
+static double boilPoint(const Vessel *b, double aw) {
+  double P = b->closure >= 2 && b->pHead > 1 ? b->pHead : 1, lo = 20, hi = 374;
+  if (aw * psatAtm(hi) < P) return hi;
+  for (int i = 0; i < 40; i++) { double m = (lo + hi) / 2; if (aw * psatAtm(m) > P) hi = m; else lo = m; }
+  return (lo + hi) / 2;
+}
+static double freezePoint(double aw) { return fmax(-60, 1 / (1 / 273.15 - 8.314462618 * log(fmax(aw, 1e-6)) / 6010) - 273.15); }
+static void bounds(const Vessel *b, double *lo, double *hi) {
+  if (!(b->v > 1e-6)) { *lo = -196; *hi = 1600; return; }   /* dry: liquid nitrogen to a blowpipe flame */
+  double aw = waterActivity(b); *lo = freezePoint(aw); *hi = boilPoint(b, aw);
+}
+/* Limits of a vessel as it would be with liquid volume v (water frozen or boiled out), read safely. */
+typedef struct { Vessel *probe; double lo, hi; } LimCtx;
+static void limProbe(void *x) { LimCtx *c = x; bounds(c->probe, &c->lo, &c->hi); }
+static int limitsAt(const Vessel *b, double v, double *lo, double *hi) {
+  static Vessel probe; probe = *b; probe.v = v; LimCtx c = {&probe, 0, 0};
+  if (H->attempt(limProbe, &c)) return 0;
+  *lo = c.lo; *hi = c.hi; return 1;
+}
+/* Freezing and boiling solved self-consistently: as ice forms the brine left behind freezes lower,
+   and as water boils off the solution boils higher, so the amount g of water that changes phase is the
+   one where the energy balance and the new limit agree (bisection on g). */
+static void clampT(Vessel *b, int slot) {
+  if (!isfinite(b->t)) b->t = 25;
+  double cap = cupCapacity(b), lo, hi;
+  if (b->ice > 0 && b->v + b->ice > 0) {   /* ice melts before the liquid warms past the freezing point */
+    bounds(b, &lo, &hi);
+    if (b->t > lo && cap > 0) { double g = fmin(b->ice, (b->t - lo) * cap / 334); b->ice -= g; b->v += g; b->t -= g * 334 / cupCapacity(b); if (b->ice < 1e-9) b->ice = 0; }
+  }
+  if (!(b->v > 1e-6)) return;
+  bounds(b, &lo, &hi); cap = cupCapacity(b);
+  if (b->t > hi + 1e-9) {   /* boiling: 2257 J per g of water */
+    double E = (b->t - hi) * cap, gmax = b->v - 1e-6;
+    if (E >= gmax * 2257) {
+      double l2, h2; if (!limitsAt(b, 1e-6, &l2, &h2)) h2 = hi;
+      b->boiling += b->v; b->v = 0; b->t = h2 + fmax(0, E - gmax * 2257) / fmax(cupCapacity(b), 1); H->note(slot, "It boiled dry.");
+    } else {
+      double a = 0, z = fmin(gmax, E / 2257);   /* g where T₀ − (heat to boil g)/C = boiling point of what is left */
+      for (int i = 0; i < 30; i++) {
+        double g = (a + z) / 2, l2, h2; if (!limitsAt(b, b->v - g, &l2, &h2)) { z = g; continue; }
+        double T = b->t - g * 2257 / cap;
+        if (T > h2) a = g; else z = g;
+      }
+      double g = (a + z) / 2; b->v -= g; b->boiling += g; b->t -= g * 2257 / cap;
+    }
+    b->kin = 1;
+  } else if (b->t < lo - 1e-9) {   /* freezing: 334 J per g; ice keeps forming until the brine left freezes at T */
+    double a = 0, z = fmin(b->v * .999, (lo - b->t) * cap / 334 * 1.0001);
+    { double l2, h2; if (limitsAt(b, b->v - z, &l2, &h2) && b->t + z * 334 / cap <= l2) a = z; }
+    for (int i = 0; i < 30 && a < z; i++) {
+      double g = (a + z) / 2, l2, h2; if (!limitsAt(b, b->v - g, &l2, &h2)) { z = g; continue; }
+      double T = b->t + g * 334 / cap;
+      if (T < l2) a = g; else z = g;
+    }
+    double g = a < z ? (a + z) / 2 : a;
+    b->v -= g; b->ice += g; b->t += g * 334 / cap; b->kin = 1;
+    if (g > 1e-3) H->note(slot, "Ice is forming: water freezes out and the brine left behind becomes more concentrated.");
+  }
+}
 /* Find the final T where sensible heat gained equals the decrease in binding enthalpy.
    First try fixed-point steps for the common weak temperature feedback case. */
 static void solveHeat(const Vessel *b, double start, double capacity, double Hh, double *tOut, double *qOut) {
@@ -25,18 +109,17 @@ static void solveHeat(const Vessel *b, double start, double capacity, double Hh,
   double guess = start;
   for (int i = 0; i < 5; i++) {
     double q = Hh - bindingHeat(&probe), t = start + q / capacity;
-    if (!(t >= 1 && t <= 100)) break;
+    if (!(t >= -196 && t <= 1600)) break;
     if (fabs(t - guess) < 1e-6) { *tOut = t; *qOut = q; return; }
     guess = t; probe.t = t;
   }
-  double low = 1, high = 100;
+  double low = -196, high = 1600;
   for (int i = 0; i < 33; i++) {
     double mid = (low + high) / 2; probe.t = mid;
     double residual = (mid - start) * capacity + bindingHeat(&probe) - Hh;
     if (fabs(residual) < 1e-6) { *tOut = mid; *qOut = (mid - start) * capacity; return; }
     if (residual > 0) high = mid; else low = mid;
   }
-  NEED(low > 1.0000001 && high < 99.9999999, "Thermal result is outside the 1–100 °C aqueous model.");
   *tOut = probe.t; *qOut = (probe.t - start) * capacity;
 }
 /* What the model's speciation assigns, per mmol, when the reagent dissolves at infinite dilution
@@ -186,6 +269,8 @@ VITRA_EXPORT void vitra_module_init(VitraHost *host) {
   H->provide("thermal.cupCapacity", (void *)cupCapacity);
   H->provide("thermal.solveHeat", (void *)solveHeat);
   H->provide("thermal.powderH", (void *)powderH);
+  H->provide("thermal.bounds", (void *)bounds);
+  H->provide("thermal.clamp", (void *)clampT);
   H->addOp("calorimetry", opCalorimetry);
   H->addOp("heatRun", opHeatRun);
   H->addOp("vle", opVle);
@@ -205,7 +290,7 @@ VITRA_EXPORT void vitra_module_ready(VitraHost *host) {
       double bind = H->attempt(probeBind, &probeCtx) ? 0 : probeCtx.h / .01;
       dissolvedBind[i] = bind;
       if (r->phase >= 0) { Mineral *M = &H->mins[r->phase]; M->hasBulkH = 1; M->bulkH = r->solutionH - bind; } } }
-  B_N = H->basisIndex("N"); B_Et = H->basisIndex("Et");
+  B_N = H->basisIndex("N"); B_Et = H->basisIndex("Et"); B_H = H->basisIndex("H");
   settle = (SettleFn)needService("handling.settle");
   mixS = (MixFn)needService("handling.mix");
   transferS = (TransferFn)needService("handling.transfer");

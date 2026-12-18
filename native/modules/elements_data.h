@@ -370,6 +370,10 @@ static const RateRow RATEROWS[] = {
   {"H2", "x:U3", 0.0004, 50.0, 0.0, "A", "U³⁺ reduces water to H₂: −d[U(III)]/dt = k[U(III)], k ≈ 4×10⁻⁴ s⁻¹ (half-life about 30 min, estimate)"},
   {"NO3", "x:U4", 2.4e-05, 70.0, 1.0, "A", "U(IV) oxidation by nitric acid: −d[U(IV)]/dt = k[U(IV)][NO₃⁻][H⁺], k ≈ 2.4×10⁻⁵ M⁻²s⁻¹, Ea 70 kJ/mol (estimate: half an hour in cold 4 M HNO₃, minutes hot; the real reaction is autocatalysed by HNO₂)"},
   {"NO3", "s:UO2s", 5.9e-09, 60.0, 1.0, "A", "UO₂ + HNO₃ at the surface: rate = k·area·[NO₃⁻][H⁺], k ≈ 6×10⁻⁹ mmol cm⁻² s⁻¹ M⁻², Ea 60 kJ/mol (estimate)"},
+  {"NO3", "s:U3O8s", 5.9e-09, 60.0, 1.0, "A", "U₃O₈ + HNO₃ at the surface: as for UO₂ (estimate)"},
+  {"O2aq", "s:U3O8s", 4e-07, 40.0, 0.0, "A", "U₃O₈ + dissolved O₂ at the surface (estimate)"},
+  {"H2O2", "s:UO2s", 2e-06, 40.0, 0.0, "A", "UO₂ + H₂O₂ at the surface: rate = k·area·[H₂O₂], k ≈ 2×10⁻⁶ mmol cm⁻² s⁻¹ M⁻¹ (estimate: hours for 0.5 g of powder in 0.5 M peroxide)"},
+  {"H2O2", "s:U3O8s", 2e-06, 40.0, 0.0, "A", "U₃O₈ + H₂O₂ at the surface (estimate)"},
   {"x:U4", "s:UO2s", 0.0, 0.0, 0.0, "A", "Crystalline UO₂ does not dissolve as U⁴⁺ in non-oxidizing acid at a useful rate (rate set to zero)"},
   {"O2aq", "s:UO2s", 4e-07, 40.0, 0.0, "A", "UO₂ + dissolved O₂ at the surface: about 10⁻⁹ mol m⁻² s⁻¹ in air-saturated water (estimate)"},
   {"O2aq", "x:U3", 1000.0, 20.0, 0.0, "A", "U³⁺ + O₂: k ≈ 10³ M⁻¹s⁻¹ (estimate: seconds in air-saturated water)"},
@@ -380,7 +384,7 @@ static const RateRow RATEROWS[] = {
   {"H2", "x:Cr2", 2e-06, 60.0, 0.0, "A", "Cr²⁺ reduces water to H₂ slowly (days in acid; k ≈ 2×10⁻⁶ s⁻¹, estimate)"},
   {"O2aq", "x:Eu2", 100.0, 20.0, 0.0, "A", "Eu²⁺ + dissolved O₂: fast (estimate)"}
 };
-#define NRATEROW 13
+#define NRATEROW 17
 static const IsoRow ISOROWS[] = {
   {"U", "U-235", {0.002, 0.007204, 0.0, 0.0}, 2, {"depleted (0.20 % ²³⁵U)", "natural (0.720 % ²³⁵U)", "", ""}},
   {"U", "U-234", {1e-05, 5.4e-05, 0.0, 0.0}, 2, {"depleted (0.20 % ²³⁵U)", "natural (0.720 % ²³⁵U)", "", ""}}
@@ -394,10 +398,8 @@ static const SolRow SOLROWS[] = {
   {"U", "Studtite", "UO₂(O₂)·4H₂O (studtite)", "UO2:1 H2O2:1 H:-2", -2.88, 374.1, "#f6f0c4", "R", 0.0, 0.0},
   {"U", "UF4", "UF₄·2.5H₂O", "U4:1 F:4", -33.5, 359.06, "#4f8a52", "NG", 0.0, 0.0},
   {"U", "UOx2", "U(C₂O₄)₂·6H₂O (uranium(IV) oxalate)", "U4:1 Ox:2", -20.6, 522.1, "#6fa86a", "A", 0.0, 0.0},
-  {"Ba", "Witherite", "BaCO₃", "Ba:1 C:1", -8.588380294036769, 197.34, "#f4f4f0", "KC", 0.0, 0.0},
   {"Ba", "BaF2", "BaF₂", "Ba:1 F:2", -6.735182176990463, 175.32, "#f4f4f0", "KC", 0.0, 0.0},
   {"Ba", "BaIO3", "Ba(IO₃)₂", "Ba:1 IO3:2", -8.396855627379818, 487.13, "#f4f4f0", "KC", 0.0, 0.0},
-  {"Sr", "Strontianite", "SrCO₃", "Sr:1 C:1", -9.2518119729938, 147.63, "#f4f4f0", "KC", 0.0, 0.0},
   {"Sr", "SrF2", "SrF₂", "Sr:1 F:2", -8.363512103646634, 125.62, "#f4f4f0", "KC", 0.0, 0.0},
   {"Sr", "SrIO3", "Sr(IO₃)₂", "Sr:1 IO3:2", -6.943095148663527, 437.43, "#f4f4f0", "KC", 0.0, 0.0},
   {"Ca", "Fluorite", "CaF₂", "Ca:1 F:2", -10.462180904926726, 78.07, "#f4f4f0", "KC", 0.0, 0.0},
@@ -405,13 +407,10 @@ static const SolRow SOLROWS[] = {
   {"Ca", "CaIO3", "Ca(IO₃)₂", "Ca:1 IO3:2", -5.189095719331299, 389.88, "#f4f4f0", "KC", 0.0, 0.0},
   {"Mg", "Sellaite", "MgF₂", "Mg:1 F:2", -10.287350298372788, 62.3, "#f4f4f0", "KC", 0.0, 0.0},
   {"Mg", "MgPhos", "Mg₃(PO₄)₂", "Mg:3 P:2", -23.98296666070122, 262.86, "#f4f4f0", "KC", 0.0, 0.0},
-  {"Mn", "Rhodochrosite", "MnCO₃", "Mn:1 C:1", -10.649751981665837, 114.95, "#efd2cc", "KC", 0.0, 0.0},
-  {"Fe", "Siderite", "FeCO₃", "Fe:1 C:1", -10.504455662453552, 115.85, "#cfd2bd", "KC", 0.0, 0.0},
   {"Co", "CoPhos", "Co₃(PO₄)₂", "Co:3 P:2", -34.688246138944244, 366.74, "#b86aa8", "KC", 0.0, 0.0},
   {"Ni", "NiPhos", "Ni₃(PO₄)₂", "Ni:3 P:2", -31.324221658325914, 366.02, "#a6d6a0", "KC", 0.0, 0.0},
   {"Cu", "CuOx", "CuC₂O₄", "Cu:1 Ox:1", -9.35359627377693, 151.56, "#9cc9e6", "KC", 0.0, 0.0},
   {"Cu", "CuPhos", "Cu₃(PO₄)₂", "Cu:3 P:2", -36.85387196432176, 380.58, "#86bde3", "KC", 0.0, 0.0},
-  {"Zn", "Smithsonite", "ZnCO₃", "Zn:1 C:1", -9.835647144215564, 125.39, "#f4f4f0", "KC", 0.0, 0.0},
   {"Pb", "PbF2", "PbF₂", "Pb:1 F:2", -7.481486060122113, 245.2, "#f4f4f0", "KC", 0.0, 0.0},
   {"Pb", "PbIO3", "Pb(IO₃)₂", "Pb:1 IO3:2", -12.43297363384094, 557.0, "#f4f4f0", "KC", 0.0, 0.0},
   {"Ag", "AgIO3", "AgIO₃", "Ag:1 IO3:1", -7.498940737782249, 282.77, "#f4f4f0", "KC", 0.0, 0.0},
@@ -437,11 +436,12 @@ static const SolRow SOLROWS[] = {
   {"Sn", "Herzenbergite", "SnS", "Sn:1 S:1", -25.0, 150.78, "#5b4632", "KC", 0.0, 0.0},
   {"Bi", "BiI3", "BiI₃", "Bi:1 I:3", -18.11294562194904, 589.69, "#3b2a25", "KC", 0.0, 0.0}
 };
-#define NSOLROW 49
+#define NSOLROW 44
 static const OxRow OXROWS[] = {
+  {"U", "U3O8s", "Triuranium octoxide (U₃O₈, olive-black)", "U₃O₈", "#2f3328", 842.08, 8.3, 0.001, "UO2:3 H:-4", 2, 0.194, "NG", "What uranium oxides become on strong heating in air; dissolves in nitric acid."},
   {"U", "UO2s", "Uranium dioxide (brown-black powder)", "UO₂", "#2c2a26", 270.03, 10.97, 0.001, "UO2:1", 2, 0.41645815, "NG", "Weakly radioactive (α) and toxic; dissolves only in oxidizing acids (nitric)."}
 };
-#define NOXROW 1
+#define NOXROW 2
 static const RgRow RGROWS[] = {
   {"U", "cpd:UAc", "Uranyl acetate dihydrate (depleted uranium)", "UO₂(CH₃COO)₂·2H₂O", "UO2:1 Ac:2", 424.15, "#f3e48a", "", "Weakly radioactive (α) and toxic; the electron-microscopy stain."},
   {"U", "cpd:UO3", "Uranium trioxide (orange powder)", "UO₃", "UO2:1 H:-2", 286.03, "#e8902a", "xU", "Weakly radioactive (α) and toxic; dissolves in acids as uranyl."},

@@ -21,6 +21,7 @@ public final class Workbench extends JFrame {
   private final JComboBox<String> speed = new JComboBox<>(new String[]{"0.1×", "0.25×", "0.5×", "1×", "5×", "30×", "120×"});
   private final JLabel status = Theme.label(" ", Theme.SMALL, Theme.DIM);
   private final JLabel toast = new JLabel();
+  private final JPanel toastBox = new JPanel(new BorderLayout(0, 8)), toastButtons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 6, 0));
   private javax.swing.Timer toastTimer;
   static int modal;
   private final Path prefsFile;
@@ -29,7 +30,7 @@ public final class Workbench extends JFrame {
   public Workbench(Session session, Path dataDir) {
     super("Simuchem " + Sim.cat.version);
     this.session = session; this.prefsFile = dataDir.resolve("prefs.json");
-    session.errorSink = m -> toast(m, true); session.modalOpen = () -> modal;
+    session.errorSink = m -> toast(m, true); session.failure = this::failure; session.modalOpen = () -> modal;
     setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
     addWindowListener(new WindowAdapter() { @Override public void windowClosing(WindowEvent e) { quit(); } });
     getContentPane().setBackground(Theme.BG);
@@ -85,9 +86,11 @@ public final class Workbench extends JFrame {
     setLayout(new BorderLayout()); add(header, BorderLayout.NORTH); add(all, BorderLayout.CENTER); add(statusBar, BorderLayout.SOUTH);
     setJMenuBar(menus());
 
-    toast.setOpaque(true); toast.setBackground(new Color(0x48302e)); toast.setForeground(new Color(0xffd7cf)); toast.setFont(Theme.UI);
-    toast.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(0xbc746c)), Theme.pad(10, 14, 10, 14))); toast.setVisible(false);
-    getLayeredPane().add(toast, JLayeredPane.POPUP_LAYER);
+    toast.setOpaque(false); toast.setForeground(new Color(0xffd7cf)); toast.setFont(Theme.UI);
+    toastButtons.setOpaque(false);
+    toastBox.setOpaque(true); toastBox.setBackground(new Color(0x48302e)); toastBox.add(toast, BorderLayout.CENTER); toastBox.add(toastButtons, BorderLayout.SOUTH);
+    toastBox.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(0xbc746c)), Theme.pad(10, 14, 10, 14))); toastBox.setVisible(false);
+    getLayeredPane().add(toastBox, JLayeredPane.POPUP_LAYER);
 
     session.listen(tick -> refresh(tick));
     KeyboardFocusManager.getCurrentKeyboardFocusManager().addKeyEventDispatcher(e -> {
@@ -114,15 +117,27 @@ public final class Workbench extends JFrame {
     goal.setText(p.check() == null ? "" : "<html>" + (met ? "<font color='#75e9ca'>✓ Target reached · </font>" : "") + "<b>" + p.title() + "</b> &nbsp; <font color='#9daebf'>" + p.objective() + "</font></html>");
     bench.repaint(); inspector.refresh(tick); dock.refresh(tick);
   }
-  public void toast(String msg, boolean error) {
-    toast.setText("<html><div style='width:420px'>" + msg + "</div></html>");
-    toast.setBackground(error ? new Color(0x48302e) : new Color(0x18302f)); toast.setForeground(error ? new Color(0xffd7cf) : Theme.MINT);
-    Dimension d = toast.getPreferredSize();
-    toast.setBounds((getLayeredPane().getWidth() - d.width) / 2, getLayeredPane().getHeight() - d.height - 60, d.width, d.height);
-    toast.setVisible(true);
+  public void toast(String msg, boolean error) { show(msg, error, List.of()); }
+  /** 0.2.0.0: a rejected action with its ways out as buttons; the message stays up until used or closed. */
+  public void failure(VitraException e) { show(e.getMessage(), true, e.recoveries); }
+  private void show(String msg, boolean error, List<VitraException.Recovery> ways) {
+    toast.setText("<html><div style='width:440px'>" + msg + "</div></html>");
+    toastBox.setBackground(error ? new Color(0x48302e) : new Color(0x18302f)); toast.setForeground(error ? new Color(0xffd7cf) : Theme.MINT);
+    toastBox.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(error ? new Color(0xbc746c) : new Color(0x2f6b5e)), Theme.pad(10, 14, 10, 14)));
+    toastButtons.removeAll();
+    for (VitraException.Recovery r : ways) {
+      JButton b = Theme.button(r.label(), 0); b.setFont(Theme.SMALL);
+      b.addActionListener(ev -> { toastBox.setVisible(false); SwingUtilities.invokeLater(r.action()); });
+      toastButtons.add(b);
+    }
+    if (!ways.isEmpty()) { JButton x = Theme.button("Dismiss", 2); x.setFont(Theme.SMALL); x.addActionListener(ev -> toastBox.setVisible(false)); toastButtons.add(x); }
+    toastButtons.setVisible(!ways.isEmpty());
+    Dimension d = toastBox.getPreferredSize();
+    toastBox.setBounds((getLayeredPane().getWidth() - d.width) / 2, getLayeredPane().getHeight() - d.height - 60, d.width, d.height);
+    toastBox.revalidate(); toastBox.setVisible(true);
     status.setText((error ? "⚠ " : "") + msg); status.setForeground(error ? Theme.DANGER : Theme.MINT);
     if (toastTimer != null) toastTimer.stop();
-    toastTimer = new javax.swing.Timer(4500, e -> toast.setVisible(false)); toastTimer.setRepeats(false); toastTimer.start();
+    toastTimer = new javax.swing.Timer(ways.isEmpty() ? 4500 : 20000, ev -> toastBox.setVisible(false)); toastTimer.setRepeats(false); toastTimer.start();
   }
   void togglePlay() { session.playing = !session.playing; refresh(false); }
 
@@ -152,6 +167,8 @@ public final class Workbench extends JFrame {
     edit.add(item("Rename sample…", "F2", this::renameDialog));
     edit.add(item("Empty sample…", null, this::emptyDialog));
     edit.add(item("Remove vessel", null, this::removeVessel));
+    JMenu view = new JMenu("View");
+    view.add(item("Units…", "ctrl U", this::unitsDialog));
     JMenu benchM = new JMenu("Bench");
     benchM.add(item("Add glassware…", "ctrl shift N", this::newVesselDialog));
     benchM.add(item("Saved samples…", "ctrl L", () -> Dialogs.library(this)));
@@ -178,7 +195,7 @@ public final class Workbench extends JFrame {
     help.add(item("Modules…", null, this::modulesDialog));
     help.add(item("Data sources…", null, () -> Dialogs.sources(this)));
     help.add(item("About Simuchem", null, () -> Dialogs.about(this)));
-    bar.add(file); bar.add(edit); bar.add(benchM); bar.add(instr); bar.add(exp); bar.add(help);
+    bar.add(file); bar.add(edit); bar.add(view); bar.add(benchM); bar.add(instr); bar.add(exp); bar.add(help);
     return bar;
   }
   JPopupMenu instrumentMenu() {
@@ -316,14 +333,30 @@ public final class Workbench extends JFrame {
     Files2.saveText(this, "Simuchem-speciation.csv", b.toString());
   }
   void quit() { session.save(true); savePrefs(); dispose(); System.exit(0); }
+  /** 0.2.0.0: how each quantity is shown (a fixed unit, or Auto to pick the magnitude). */
+  void unitsDialog() {
+    Form f = new Form(2);
+    for (Units.Q q : Units.Q.values()) {
+      List<String[]> opts = new ArrayList<>();
+      if (q.ladder) { StringBuilder ex = new StringBuilder(); for (Units.U u : q.units) if (u.offset() == 0 && Math.abs(Math.log10(u.factor()) - Math.rint(Math.log10(u.factor()))) < 1e-9) ex.append(ex.length() > 0 ? ", " : "").append(u.sym());
+        opts.add(new String[]{"auto", "Auto (" + ex + ")"}); }
+      for (Units.U u : q.units) opts.add(new String[]{u.sym(), u.sym()});
+      f.choice(q.name(), q.title, Units.shown(q), false, opts);
+    }
+    f.note("Auto picks the size of unit that keeps a number readable: 850 mg, 2.4 g, 12 kg. Entry fields have their own unit pickers next to them.");
+    if (!ask("Units", f, "Apply")) return;
+    for (Units.Q q : Units.Q.values()) Units.setShown(q, f.key(q.name()));
+    savePrefs(); stockroom.updateCard(); refresh(false);
+  }
   void savePrefs() {
-    Map<String, Object> m = new LinkedHashMap<>(); m.put("favorites", new ArrayList<>(stockroom.favorites)); m.put("playing", session.playing);
+    Map<String, Object> m = new LinkedHashMap<>(); m.put("favorites", new ArrayList<>(stockroom.favorites)); m.put("playing", session.playing); m.put("units", Units.save());
     try { Files.createDirectories(prefsFile.getParent()); Files.writeString(prefsFile, Json.write(m)); } catch (Exception ignored) {}
   }
   private void loadPrefs() {
     try { var m = Json.obj(Json.parse(Files.readString(prefsFile)));
       for (Object o : Json.arr(m.getOrDefault("favorites", List.of()))) stockroom.favorites.add(String.valueOf(o));
       session.playing = !Boolean.FALSE.equals(m.get("playing")); stockroom.rebuild();
+      if (m.get("units") instanceof Map<?, ?> u) { @SuppressWarnings("unchecked") Map<String, Object> um = (Map<String, Object>) u; Units.load(um); stockroom.updateCard(); }
     } catch (Exception ignored) {}
   }
 
@@ -345,7 +378,10 @@ public final class Workbench extends JFrame {
   }
   /** Repeats a form until the action succeeds or the user cancels, so mistakes can be corrected in place. */
   void askApply(String title, JComponent body, String primary, Supplier<String> action) {
-    while (ask(title, body, primary)) { if (session.apply(action)) return; }
+    while (ask(title, body, primary)) {
+      if (session.apply(action)) return;
+      if (session.lastFailure != null && !session.lastFailure.recoveries.isEmpty()) return;   /* let the recovery buttons be used */
+    }
   }
   public void newVesselDialog() {
     Form f = new Form();
@@ -366,31 +402,49 @@ public final class Workbench extends JFrame {
   public void pourDialog(Vessel src, Vessel dst) {
     if (src.hasOrg()) { session.select(src); Instruments.open(this, "extract"); return; }
     Form f = new Form();
-    f.num("v", "Volume · mL", Math.min(src.v(), dst.space()));
+    f.qty("v", "Volume", Units.Q.VOLUME, Math.min(src.v(), dst.space()));
     f.choice("mode", "Solids", "mix", false, "mix", "Mix and pour", "decant", "Decant supernatant", "clear", "Clear liquid only");
-    f.note("Mixing resuspends and carries a proportional share of solids. Decanting leaves the settled fraction behind. " + dst.label() + " has " + Fmt.num(dst.space()) + " mL free.");
+    List<String[]> ms = new ArrayList<>(); for (Ops.PourMethod pm : Ops.POUR_METHODS) ms.add(new String[]{pm.id(), pm.name()});
+    String def = Ops.intakeRate0(dst.glass().id()) < 5 ? "funnel" : "lip";
+    f.choice("how", "Method", def, true, ms);
+    StringBuilder rates = new StringBuilder();
+    for (Ops.PourMethod pm : Ops.POUR_METHODS) rates.append(rates.length() > 0 ? " · " : "").append(pm.name().toLowerCase(Locale.ROOT)).append(" ").append(Fmt.num(Ops.pourRate(pm.id(), src.glass().id(), dst.glass().id(), Ops.MIX), 2)).append(" mL/s");
+    f.note("Mixing resuspends and carries a proportional share of solids; decanting leaves the settled fraction behind and goes slower. " + dst.label() + " has " + Units.fmt(dst.space(), Units.Q.VOLUME) + " free. From this " + src.glass().name().toLowerCase(Locale.ROOT) + " into this " + dst.glass().name().toLowerCase(Locale.ROOT) + ": " + rates + ".");
     char a = src.id, b = dst.id;
     askApply("Pour " + src.id + " → " + dst.id, f, "Pour", () -> {
-      Lab l = session.lab; String mode = f.key("mode"); double v = f.num("v");
+      Lab l = session.lab; String mode = f.key("mode"), how = f.key("how"); double v = f.qty("v");
       Vessel from = l.vessel(a), to = l.vessel(b);
-      if (!(v > 0 && v <= from.v() + 1e-9)) throw new VitraException("Volume must be between 0 and " + Fmt.num(from.v(), 5) + " mL.");
-      if (v > to.space() + 1e-9) throw new VitraException("Insufficient capacity. Free volume is " + Fmt.num(to.space(), 4) + " mL.");
-      String what = (mode.equals("mix") ? "Pouring" : mode.equals("clear") ? "Pouring clear liquid" : "Decanting") + " " + Fmt.num(v, 5) + " mL " + a + " → " + b;
-      l.jobs.add(new Ops.Pour(a, b, v, mode.equals("mix") ? Ops.MIX : mode.equals("clear") ? Ops.CLEAR : Ops.DECANT, what));
-      return what + " · about " + Fmt.num(Math.max(1, v / 10), 2) + " s" + (session.playing ? "" : " · starts when the clock runs");
+      if (!(v > 0 && v <= from.v() + 1e-9)) throw new VitraException("Volume must be between 0 and " + Units.fmt(from.v(), Units.Q.VOLUME, 5) + ".");
+      int m = mode.equals("mix") ? Ops.MIX : mode.equals("clear") ? Ops.CLEAR : Ops.DECANT;
+      double rate = Ops.pourRate(how, from.glass().id(), to.glass().id(), m);
+      if (v > to.space() + 1e-9) {
+        double free = to.space(), need = to.v() + v; int size = 0;
+        for (var g : Sim.cat.glass) if (g.id().equals("beaker")) for (double c : g.caps()) if (c >= need && (size == 0 || c < size)) size = (int) c;
+        VitraException e = new VitraException("That will not fit: " + to.label() + " has " + Units.fmt(free, Units.Q.VOLUME, 4) + " free.");
+        if (free > 1e-6) e.with("Pour only what fits (" + Units.fmt(free, Units.Q.VOLUME, 3) + ")", () -> session.apply(() -> {
+          session.lab.jobs.add(new Ops.Pour(a, b, free, m, "Pouring " + Units.fmt(free, Units.Q.VOLUME, 4) + " " + a + " → " + b, rate)); return "Pouring what fits into " + b; }));
+        if (size > 0) { int sz = size; e.with("Pour into a new " + Units.fmt(sz, Units.Q.VOLUME) + " beaker", () -> session.apply(() -> {
+          Vessel nb = session.lab.add("beaker", sz, ""); session.lab.jobs.add(new Ops.Pour(a, nb.id, v, m, "Pouring " + Units.fmt(v, Units.Q.VOLUME, 4) + " " + a + " → " + nb.id, Ops.pourRate(how, session.lab.vessel(a).glass().id(), "beaker", m)));
+          return "New " + sz + " mL beaker " + nb.id + "; pouring into it"; })); }
+        throw e;
+      }
+      String verb = how.equals("pasteur") ? "Pipetting" : how.equals("syringe") ? "Syringing" : how.equals("cannula") ? "Siphoning" : mode.equals("mix") ? "Pouring" : mode.equals("clear") ? "Pouring clear liquid" : "Decanting";
+      String what = verb + " " + Units.fmt(v, Units.Q.VOLUME, 5) + " " + a + " → " + b + (how.equals("funnel") ? " through a funnel" : how.equals("rod") ? " down a rod" : "");
+      l.jobs.add(new Ops.Pour(a, b, v, m, what, rate));
+      return what + " · " + Fmt.num(rate, 2) + " mL/s, about " + Fmt.num(Math.max(.5, v / rate), 2) + " s" + (session.playing ? "" : " · starts when the clock runs");
     });
   }
   public void doseDialog(Vessel v, String reagent) {
     stockroom.choose(reagent);
     Catalog.Reagent r = Sim.cat.reagentOf(reagent);
-    Lab l = session.lab; boolean pow = l.meter.equals("balance");
+    Lab l = session.lab; boolean pow = Ops.isSolidMethod(l.meter);
     Form f = new Form();
-    f.num("amt", pow ? "Mass · mg" : "Volume · mL", l.amount);
-    if (!pow && r.max() > 0 && r.dye() < 0 && !reagent.equals("Tol")) f.num("M", "Stock · mol/L", l.M);
-    f.note((pow ? "Weigh on the analytical balance" : "Deliver with the " + Sim.cat.meters.get(Math.max(0, Sim.cat.meter(l.meter))).name().toLowerCase()) + ". Change the device in the stockroom card.");
+    f.qty("amt", pow ? "Mass" : "Volume", pow ? Units.Q.MASS : Units.Q.VOLUME, l.amount);
+    if (!pow && r.max() > 0 && r.dye() < 0 && !reagent.equals("Tol")) f.qty("M", "Stock concentration", Units.Q.CONC, l.M);
+    f.note((pow ? "With the " + Ops.solidMethod(l.meter).name().toLowerCase(Locale.ROOT) : "Deliver with the " + Sim.cat.meters.get(Math.max(0, Sim.cat.meter(l.meter))).name().toLowerCase()) + ". Change the method in the stockroom card.");
     char id = v.id;
     while (ask("Add " + r.name() + " to " + v.id, f, pow ? "Weigh in" : "Add")) {
-      try { l.amount = f.num("amt"); if (f.field("M") != null) l.M = f.num("M"); }
+      try { l.amount = f.qty("amt"); if (f.field("M") != null) l.M = f.qty("M"); }
       catch (VitraException e) { toast(e.getMessage(), true); continue; }
       int before = session.lab.log.size(); stockroom.dispenseInto(id);
       if (session.lab.log.size() > before) return;

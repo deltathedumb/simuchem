@@ -256,7 +256,7 @@ final class Instruments {
             f.num("power", "Input · W", still ? 220 : l.selected().heater() > 0 ? l.selected().heater() : 300);
             if (still) { f.num("sec", "Run for · s", 400); f.num("eff", "Heater efficiency · %", 70); f.num("loss", "Heat loss · W/K", .45); f.num("cp", "Vessel heat capacity · J/K", 65); } },
           (f, w) -> { Lab l = w.lab(); Vessel b = w.b();
-            if (!still) { double p = f.num("power"); if (!(p >= 0 && p <= 1500)) throw new VitraException("Power must be between 0 and 1500 W.");
+            if (!still) { double p = f.num("power"); if (!(p >= 0 && p <= 5000)) throw new VitraException("Power must be between 0 and 5000 W.");
               if (p > 0) b.set("target", Double.NaN); b.set("heater", p); b.set("kin", 1);
               return p > 0 ? "Hot plate " + Fmt.num(p) + " W under " + b.id + " · it heats as the clock runs, then boils" : "Hot plate off under " + b.id; }
             Vessel d = recv(f, l); char a = b.id, c = d.id; double sec = f.num("sec"), pw = f.num("power"), eff = f.num("eff") / 100, loss = f.num("loss"), cool = f.num("cool"), inlet = f.num("inlet"), cp = f.num("cp");
@@ -369,14 +369,15 @@ final class Instruments {
     };
     return new FormWindow(app, id, help, clock ? "Advance and record" : "Apply", (f, l) -> {
         Vessel b = l.selected();
-        if (id.equals("bath")) { f.choice("on", "Bath mode", "1", false, "1", "Thermostatic", "0", "Remove from bath"); f.num("target", "Set point · °C", Double.isNaN(b.target()) ? 50 : b.target()); }
+        if (id.equals("bath")) { f.choice("on", "Bath mode", "1", false, "1", "Thermostatic", "0", "Remove from bath"); f.qty("target", "Set point", Units.Q.TEMP, Double.isNaN(b.target()) ? 50 : b.target());
+          f.note("Water bath 5–95 °C; ice–water 0 °C; ice–salt to −20 °C; dry ice–acetone −78 °C; liquid nitrogen −196 °C; oil bath to 250 °C; sand bath to 600 °C."); }
         if (id.equals("stir")) f.num("rpm", "Stirrer · rpm", b.rpm() > 0 ? b.rpm() : 600);
         if (id.equals("air")) { f.choice("air", "Mouth of the vessel", b.closure() == 1 ? "0" : "1", false, "1", "Open to the room", "0", "Covered with a watch glass"); f.num("ppm", "Room CO₂ · ppm", l.ppm); }
         if (clock) f.num("sec", "Advance bench · s", 60);
       }, (f, w) -> {
         Lab l = w.lab(); Vessel b = w.b();
-        if (id.equals("bath")) { if (f.key("on").equals("1")) { double t = f.num("target"); if (!(t >= 1 && t <= 95)) throw new VitraException("Target must be between 1 and 95."); b.set("target", t); b.set("heater", 0); } else b.set("target", Double.NaN); b.set("kin", 1); }
-        if (id.equals("stir")) { double r = f.num("rpm"); if (!(r >= 0 && r <= 1800)) throw new VitraException("Speed must be between 0 and 1800."); b.set("rpm", r); b.set("kin", 1); }
+        if (id.equals("bath")) { if (f.key("on").equals("1")) { double t = f.qty("target"); if (!(t >= -196 && t <= 600)) throw new VitraException("A bath runs from −196 °C (liquid nitrogen) to 600 °C (sand bath)."); b.set("target", t); b.set("heater", 0); } else b.set("target", Double.NaN); b.set("kin", 1); }
+        if (id.equals("stir")) { double r = f.num("rpm"); if (!(r >= 0 && r <= 3000)) throw new VitraException("A magnetic stirrer turns at 0–3000 rpm."); b.set("rpm", r); b.set("kin", 1); }
         if (id.equals("air")) { double p = f.num("ppm"); if (!(p >= 0 && p <= 1e5)) throw new VitraException("CO₂ must be between 0 and 100000."); l.ppm = p;
           if (b.closure() <= 1) Ops.close(l, b, f.key("air").equals("1") ? 0 : 1, false); b.set("kin", 1); }
         if (!clock) return title(id) + " · " + b.id + " · " + Fmt.fixed(b.t(), 2) + " °C";

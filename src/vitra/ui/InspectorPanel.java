@@ -25,7 +25,7 @@ public final class InspectorPanel extends JPanel {
   private final JPanel notes = new JPanel();
   private final Table species = new Table(new String[]{"Species", "Concentration", "Amount · mmol", "Activity", "z"});
   private final JComboBox<String> unit = new JComboBox<>(new String[]{"mM", "M", "µM"});
-  private final Table phases = new Table(new String[]{"Phase", "Mass · mg", "mmol", "log Q/K"});
+  private final Table phases = new Table(new String[]{"Phase", "Mass", "Amount", "log Q/K"});
   private final Table redox = new Table(new String[]{"Half-reaction", "E° · V", "E now · V"});
   private final Chart trend = new Chart(null);
   private final JComboBox<String> trendChannel = new JComboBox<>(new String[]{"pH", "Temperature · °C", "Volume · mL", "Solids · mg", "Conductivity · mS/cm", "Ionic strength · M", "Net CO₂ out · mmol"});
@@ -88,13 +88,14 @@ public final class InspectorPanel extends JPanel {
     Lab lab = app.session.lab; Vessel v = lab.selected();
     if (v == null) { title.setText("No sample"); sub.setText("Add glassware from the Bench menu"); return; }
     Result r; try { r = v.read(); } catch (RuntimeException e) { sub.setText(e.getMessage()); return; }
-    title.setText(v.label()); sub.setText(v.glass().name() + " · " + Fmt.num(v.cap()) + " mL · " + Fmt.num(v.space()) + " mL free");
+    title.setText(v.label()); sub.setText(v.glass().name() + " · " + Units.fmt(v.cap(), Units.Q.VOLUME) + " · " + Units.fmt(v.space(), Units.Q.VOLUME) + " free");
     meter.set(v.v() > 0 ? r.pH() : Double.NaN);
-    values[0].setText(v.hasOrg() ? Fmt.num(v.v()) + " + " + Fmt.num(v.orgV()) + " mL" : Fmt.num(v.v()) + " mL");
-    values[1].setText(Fmt.fixed(v.t(), 2) + " °C");
-    values[2].setText(v.v() > 0 ? Fmt.num(r.ec()) + " mS/cm" : "—");
-    values[3].setText(v.v() > 0 ? Fmt.num(r.ionic(), 4) + " M" : "—");
-    values[4].setText(Fmt.num(v.totalMass()) + " mg");
+    double ice = v.get("ice");
+    values[0].setText((v.hasOrg() ? Units.fmt(v.v(), Units.Q.VOLUME) + " + " + Units.fmt(v.orgV(), Units.Q.VOLUME) : Units.fmt(v.v(), Units.Q.VOLUME)) + (ice > 1e-3 ? " + " + Units.fmt(ice * 1000, Units.Q.MASS, 3) + " ice" : ""));
+    values[1].setText(Units.fmt(v.t(), Units.Q.TEMP, 2));
+    values[2].setText(v.v() > 0 ? Units.fmt(r.ec(), Units.Q.CONDUCTIVITY) : "—");
+    values[3].setText(v.v() > 0 ? Units.fmt(r.ionic(), Units.Q.CONC, 4) : "—");
+    values[4].setText(Units.fmt(v.totalMass(), Units.Q.MASS));
     values[5].setText(r.mass() > 0 ? Fmt.fixed(100 * v.susp(), 1) + " %" : "—");
     values[6].setText(v.v() > 0 ? Fmt.num(r.osm() * 1000) + " mOsm/L" : "—");
     refreshEquipment(lab, v);
@@ -123,6 +124,8 @@ public final class InspectorPanel extends JPanel {
         for (var p : Sim.cat.phases) { double si = r.si(p.index()); if (!Double.isNaN(si) && r.solid(p.index()) == 0 && si > -3) cand.add(new Object[]{p.label() + " · candidate", 0.0, 0.0, si}); }
         cand.sort((a, b) -> Double.compare((double) b[3], (double) a[3]));
         rows.addAll(cand.subList(0, Math.min(6, cand.size())));
+        for (Object[] row : rows) { if (row[1] instanceof Double d && !String.valueOf(row[0]).contains("layer")) row[1] = d > 0 ? Units.fmt(d, Units.Q.MASS) : "—";
+          if (row[2] instanceof Double d && !Double.isNaN(d)) row[2] = d > 0 ? Units.fmt(d, Units.Q.AMOUNT) : "—"; }
         phases.setRows(rows, x -> x instanceof Double d ? (Double.isNaN(d) ? "—" : Fmt.num(d, 4)) : String.valueOf(x));
       }
       case 3 -> {
@@ -149,7 +152,7 @@ public final class InspectorPanel extends JPanel {
   private record Attachment(String label, String detail, Supplier<String> remove) {}
   private List<Attachment> attachments(Lab lab, Vessel v) {
     List<Attachment> a = new ArrayList<>(); char id = v.id;
-    if (!Double.isNaN(v.target())) a.add(new Attachment("Circulating bath", Fmt.num(v.target()) + " °C",
+    if (!Double.isNaN(v.target())) a.add(new Attachment("Circulating bath", Units.fmt(v.target(), Units.Q.TEMP),
         () -> { lab.vessel(id).set("target", Double.NaN); return "Took " + lab.vessel(id).label() + " out of the bath. It drifts back to room temperature."; }));
     if (v.rpm() > 0) a.add(new Attachment("Magnetic stirrer", Fmt.num(v.rpm()) + " rpm",
         () -> { lab.vessel(id).set("rpm", 0); return "Stopped stirring " + lab.vessel(id).label() + ". Solids settle; dissolving and mixing slow down."; }));
@@ -223,13 +226,13 @@ public final class InspectorPanel extends JPanel {
         String name = p.label();
         if (kind == 3) lines.add(tau < 1e7 ? "<b>" + name + "</b> supersaturated · first crystals in " + about(tau) : "<b>" + name + "</b> supersaturated · may stay in solution (no crystals form)");
         else if (kind == 1) lines.add("<b>" + name + "</b> " + (p.curve() ? "crystallizing" : "precipitating") + " · " + Math.round(100 * have / Math.max(want, 1e-12)) + "% · " + about(3 * tau));
-        else lines.add("<b>" + name + "</b> dissolving · " + Fmt.num(have * p.mw(), 3) + " mg left · " + about(3 * tau));
+        else lines.add("<b>" + name + "</b> dissolving · " + Units.fmt(have * p.mw(), Units.Q.MASS, 3) + " left · " + about(3 * tau));
       }
       double[] r = Ops.reactions(v);
       for (int i = 0; i + 4 < r.length; i += 5) {
         Catalog.Couple A = Sim.cat.couples.get((int) r[i]), B = Sim.cat.couples.get((int) r[i + 1]);
         double perEq = r[i + 2] / r[i + 3];
-        lines.add("<b>" + side(A.ox(), B.red()) + " → " + side(A.red(), B.ox()) + "</b> · " + Fmt.num(perEq * 60, 3) + " mmol/min · " + about(r[i + 4]));
+        lines.add("<b>" + side(A.ox(), B.red()) + " → " + side(A.red(), B.ox()) + "</b> · " + Units.fmt(perEq * 60, Units.Q.AMOUNT, 3) + "/min · " + about(r[i + 4]));
       }
     } catch (RuntimeException e) { return ""; }
     if (lines.isEmpty()) return "<html><font color='#9daebf'>Settled. Nothing is changing with time.</font></html>";
@@ -246,7 +249,7 @@ public final class InspectorPanel extends JPanel {
     double[] h; try { h = Ops.head(v); } catch (RuntimeException e) { return ""; }
     if (v.glass().id().equals("syringe")) return "<html><div style='width:220px'>⛶ Gas syringe · " + Fmt.num(h[1], 4) + " mL of gas collected (at 25 °C, 1 atm)</div></html>";
     String c = Vessel.CLOSURES[Math.max(0, Math.min(6, v.closure()))];
-    parts.add((v.sealed() ? c + " · " + Fmt.fixed(h[0], 2) + " atm" : c.equals("Open") ? "Open to the room" : c) + " · gas space " + Fmt.num(h[1], 2) + " mL");
+    parts.add((v.sealed() ? c + " · " + Units.fmt(h[0], Units.Q.PRESSURE, 3) : c.equals("Open") ? "Open to the room" : c) + " · gas space " + Units.fmt(h[1], Units.Q.VOLUME, 3));
     java.util.List<String> gs = new java.util.ArrayList<>();
     for (var g : Sim.cat.gases) { double p = 2 + g.index() < h.length ? h[2 + g.index()] : 0;
       if (g.id().matches("N2|O2|Ar") ? v.sealed() && p > .01 : p > 1e-3) gs.add(g.label() + " " + (p >= .01 ? Fmt.fixed(p * 100 / Math.max(h[0], 1e-9), 1) + " %" : Fmt.num(p * 1e6, 2) + " ppm")); }

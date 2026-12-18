@@ -25,8 +25,8 @@ public final class StockroomPanel extends JPanel {
   private final JLabel bottleInfo = Theme.label(" ", Theme.SMALL, Theme.DIM);
   private List<Catalog.Bottle> shelf = new ArrayList<>();
   private final List<String> deviceIds = new ArrayList<>();
-  private final JTextField amount = field(), conc = field(), temp = field();
-  private final JLabel amountLabel = Theme.label("Volume · mL", Theme.SMALL, Theme.DIM), concLabel = Theme.label("Stock · mol/L", Theme.SMALL, Theme.DIM), hint = Theme.label(" ", Theme.SMALL, Theme.DIM);
+  private final UnitField amount = new UnitField(Units.Q.VOLUME), conc = new UnitField(Units.Q.CONC), temp = new UnitField(Units.Q.TEMP);
+  private final JLabel amountLabel = Theme.label("Volume · mL", Theme.SMALL, Theme.DIM), concLabel = Theme.label("Stock concentration", Theme.SMALL, Theme.DIM), hint = Theme.label(" ", Theme.SMALL, Theme.DIM);
   private final JButton add = Theme.button("Add", 1), star = Theme.button("☆", 2), details = Theme.button("Details", 2);
   private boolean loading;
 
@@ -78,12 +78,9 @@ public final class StockroomPanel extends JPanel {
     bot.add(labeled("Bottle", bottle), BorderLayout.NORTH); bot.add(bottleInfo, BorderLayout.SOUTH);
     bottle.addActionListener(e -> { if (!loading) bottleChanged(); });
     JPanel grid = new JPanel(new GridLayout(2, 2, 8, 6)); grid.setOpaque(false);
-    grid.add(labeled("Delivery", device)); grid.add(labeled(amountLabel, amount)); grid.add(labeled(concLabel, conc)); grid.add(labeled("Temp · °C", temp));
+    grid.add(labeled("Delivery", device)); grid.add(labeled(amountLabel, amount)); grid.add(labeled(concLabel, conc)); grid.add(labeled("Temperature", temp));
     device.addActionListener(e -> { if (!loading) deviceChanged(); });
-    for (JTextField f : new JTextField[]{amount, conc, temp}) {
-      f.getDocument().addDocumentListener(new DocumentListener() { public void insertUpdate(DocumentEvent e) { store(); } public void removeUpdate(DocumentEvent e) { store(); } public void changedUpdate(DocumentEvent e) {} });
-      f.addActionListener(e -> dispense());
-    }
+    for (UnitField f : new UnitField[]{amount, conc, temp}) { f.onChange(this::store); f.text.addActionListener(e -> dispense()); }
     add.addActionListener(e -> dispense());
     JPanel foot = new JPanel(new BorderLayout(8, 0)); foot.setOpaque(false); foot.add(hint, BorderLayout.CENTER); foot.add(add, BorderLayout.EAST);
     JPanel mid = new JPanel(new BorderLayout(0, 8)); mid.setOpaque(false); mid.add(bot, BorderLayout.NORTH); mid.add(grid, BorderLayout.CENTER);
@@ -152,9 +149,9 @@ public final class StockroomPanel extends JPanel {
       l.stock = id; l.bottle = "";
       if (id.equals("Tol")) { l.M = 9.3584; l.amount = 10; l.meter = "dispenser"; }
       else if (a.dye() >= 0 || a.indicator()) { l.amount = .1; l.meter = "drop"; l.M = a.dye() >= 0 ? .001 : a.max(); }
-      else if (a.max() == 0 && !id.equals("water")) { l.meter = "balance"; l.amount = 100; }
+      else if (a.max() == 0 && !id.equals("water")) { if (!Ops.isSolidMethod(l.meter)) l.meter = "balance"; l.amount = 100; }
       else {
-        if (l.meter.equals("balance") || l.meter.equals("drop")) { l.meter = "dispenser"; l.amount = 10; }
+        if (Ops.isSolidMethod(l.meter) || l.meter.equals("drop")) { l.meter = "dispenser"; l.amount = 10; }
         l.M = id.equals("water") ? 0 : Math.min(a.max(), l.M >= .002 && Math.abs(l.M - 9.3584) > 1e-3 ? l.M : .1);
       }
     }
@@ -174,15 +171,16 @@ public final class StockroomPanel extends JPanel {
     bottleInfo.setText(bt == null ? " " : "<html>" + bottleDetail(a, bt) + "</html>");
     device.removeAllItems(); deviceIds.clear();
     if (bt == null ? a.liquid() : !bt.solid()) for (var m : Sim.cat.meters) { deviceIds.add(m.id()); device.addItem(m.name()); }
-    if (bt == null ? a.powder() : bt.solid()) { deviceIds.add("balance"); device.addItem("Analytical balance"); }
-    if (!deviceIds.contains(l.meter)) { l.meter = deviceIds.isEmpty() ? "dispenser" : deviceIds.get(0); l.amount = l.meter.equals("balance") ? 100 : 10; }
+    if (bt == null ? a.powder() : bt.solid()) for (var sm : Ops.SOLID_METHODS) { deviceIds.add(sm.id()); device.addItem(sm.name()); }
+    if (!deviceIds.contains(l.meter)) { l.meter = deviceIds.isEmpty() ? "dispenser" : deviceIds.get(0); l.amount = Ops.isSolidMethod(l.meter) ? 100 : 10; }
     device.setSelectedIndex(Math.max(0, deviceIds.indexOf(l.meter)));
-    boolean pow = l.meter.equals("balance");
-    amountLabel.setText(pow ? "Mass · mg" : "Volume · mL"); amount.setText(Fmt.num(l.amount, 6));
+    boolean pow = Ops.isSolidMethod(l.meter);
+    amountLabel.setText(pow ? (Ops.solidMethod(l.meter).weighed() ? "Mass" : "Mass (estimated)") : "Volume");
+    amount.setQuantity(pow ? Units.Q.MASS : Units.Q.VOLUME); amount.setBase(l.amount);
     if (bt != null && !bt.solid() && !bt.custom() && bt.M() > 0) l.M = bt.M();
     boolean concFixed = pow || a.max() == 0 || a.dye() >= 0 || a.id().equals("Tol") || bt != null && !bt.custom();
-    conc.setText(pow || a.max() == 0 ? "" : a.id().equals("Tol") ? "9.3584" : Fmt.num(l.M, 6)); conc.setEnabled(!concFixed);
-    temp.setText(Fmt.num(l.temp)); temp.setEnabled(!pow);
+    if (pow || a.max() == 0) conc.setText(""); else conc.setBase(a.id().equals("Tol") ? 9.3584 : l.M); conc.setEnabled(!concFixed);
+    temp.setBase(l.temp); temp.setEnabled(!pow);
     Vessel v = l.selected();
     add.setText((pow ? "Weigh into " : "Add to ") + (v == null ? "—" : v.id)); add.setEnabled(v != null);
     loading = false; updateHint();
@@ -195,7 +193,7 @@ public final class StockroomPanel extends JPanel {
     List<String> p = new ArrayList<>();
     if (b.solid()) { p.add(Fmt.num(b.mw(a), 5) + " mg per mmol" + (b.waters() > 0 ? " (with " + Fmt.num(b.waters()) + " H₂O)" : b.assay() < 1 ? " (assay " + Fmt.num(b.assay() * 100) + " %)" : "")); }
     else if (b.kind().equals("conc")) p.add(Fmt.num(b.M(), 4) + " M · " + Fmt.num(b.pct()) + " % w/w · " + Fmt.num(b.density(), 3) + " g/mL");
-    else if (b.custom()) p.add("Made up to order at any concentration up to " + Fmt.num(a.max()) + " M");
+    else if (b.custom()) p.add("Made up to order at any concentration (dissolves up to about " + Fmt.num(a.max()) + " M; beyond that the excess comes out as solid)");
     if (!b.look().isEmpty()) p.add(b.look());
     if (!b.hazard().isEmpty()) p.add("<font color='#ffb38a'>" + b.hazard() + "</font>");
     return String.join(" · ", p);
@@ -203,15 +201,15 @@ public final class StockroomPanel extends JPanel {
   private void bottleChanged() {
     Lab l = app.session.lab; Catalog.Bottle b = current(); if (b == null) return;
     l.bottle = b.label();
-    if (b.solid() && !l.meter.equals("balance")) { l.meter = "balance"; l.amount = 100; }
-    if (!b.solid() && l.meter.equals("balance")) { l.meter = "dispenser"; l.amount = 10; }
+    if (b.solid() && !Ops.isSolidMethod(l.meter)) { l.meter = "balance"; l.amount = 100; }
+    if (!b.solid() && Ops.isSolidMethod(l.meter)) { l.meter = "dispenser"; l.amount = 10; }
     if (!b.solid() && !b.custom() && b.M() > 0) l.M = b.M();
     updateCard();
   }
   private void deviceChanged() {
     Lab l = app.session.lab; int i = device.getSelectedIndex(); if (i < 0) return;
-    l.meter = deviceIds.get(i);
-    if (l.meter.equals("balance")) l.amount = 100;
+    boolean wasSolid = Ops.isSolidMethod(l.meter); l.meter = deviceIds.get(i);
+    if (Ops.isSolidMethod(l.meter)) { if (!wasSolid) l.amount = 100; }
     else { var m = Sim.cat.meters.get(Sim.cat.meter(l.meter));
       l.amount = m.fixed().length > 0 ? 10 : Math.max(m.lo(), Math.min(m.hi(), Math.round(l.amount / m.step()) * m.step())); }
     updateCard();
@@ -219,20 +217,24 @@ public final class StockroomPanel extends JPanel {
   private void store() {
     if (loading) return;
     Lab l = app.session.lab;
-    try { l.amount = Double.parseDouble(amount.getText().trim()); } catch (NumberFormatException ignored) {}
-    try { if (conc.isEnabled()) l.M = Double.parseDouble(conc.getText().trim()); } catch (NumberFormatException ignored) {}
-    try { l.temp = Double.parseDouble(temp.getText().trim()); } catch (NumberFormatException ignored) {}
+    try { l.amount = amount.base(); } catch (NumberFormatException ignored) {}
+    try { if (conc.isEnabled()) l.M = conc.base(); } catch (NumberFormatException ignored) {}
+    try { l.temp = temp.base(); } catch (NumberFormatException ignored) {}
     updateHint();
   }
   private void updateHint() {
-    Lab l = app.session.lab; Catalog.Reagent a = Sim.cat.reagentOf(l.stock); boolean pow = l.meter.equals("balance");
+    Lab l = app.session.lab; Catalog.Reagent a = Sim.cat.reagentOf(l.stock); boolean pow = Ops.isSolidMethod(l.meter);
     try {
-      double mmol = pow ? l.amount / a.mw() : l.amount * (a.id().equals("Tol") ? 9.3584 : l.M);
-      String tol = pow ? "0.01 mg readability" : "± " + Fmt.num(Ops.delivered(l.meter, l.amount), 5) + " mL";
-      hint.setText((a.id().equals("water") ? "Solvent" : Fmt.num(mmol, 5) + " mmol") + "  ·  " + tol + (!pow && l.metrology.active ? " · errors on" : ""));
+      Catalog.Bottle bt = current(); double mw = pow && bt != null ? bt.mw(a) : a.mw();
+      double mmol = pow ? l.amount / mw : l.amount * (a.id().equals("Tol") ? 9.3584 : l.M);
+      Ops.SolidMethod sm = Ops.solidMethod(l.meter);
+      String tol = pow ? (sm.weighed() ? Units.fmt(sm.readabilityMg(), Units.Q.MASS) + " readability" : "±" + Fmt.num(sm.scatter() * 100) + " % (unweighed)")
+                       : "± " + Units.fmt(Ops.delivered(l.meter, l.amount), Units.Q.VOLUME, 5);
+      hint.setText((a.id().equals("water") ? "Solvent" : (pow && !sm.weighed() ? "≈ " : "") + Units.fmt(mmol, Units.Q.AMOUNT, 5)) + "  ·  " + tol + (!pow && l.metrology.active ? " · errors on" : ""));
       hint.setForeground(Theme.DIM);
     } catch (VitraException e) { hint.setText(e.getMessage()); hint.setForeground(Theme.WARN); }
   }
+  private boolean overflowNext;
   /** Adds the current stock to the selected vessel. */
   public void dispense() { Vessel v = app.session.lab.selected(); if (v != null) dispenseInto(v.id); }
   public void dispenseInto(char vid) {
@@ -242,19 +244,35 @@ public final class StockroomPanel extends JPanel {
       String msg; Ops.Addition job;
       Catalog.Bottle bt = current();
       String form = bt == null ? "" : " (" + bt.label().toLowerCase(Locale.ROOT) + ")";
-      if (meter.equals("balance")) {
+      if (Ops.isSolidMethod(meter)) {
         if (!(amt > 0)) throw new VitraException("Enter a mass.");
-        /* weighed on the balance, then tipped in from the weighing boat: about half a gram a second */
-        job = new Ops.Addition(vid, stock, amt, 0, 25, 500, true, Fmt.num(amt) + " mg " + a.name()).bottle(bt);
-        msg = Fmt.num(amt) + " mg " + a.name() + form + " → " + b.id + (bt != null ? " · " + Fmt.num(amt / bt.mw(a), 5) + " mmol" : "");
+        /* weighed (or scooped) and tipped in: the method sets the pace and how close the amount is */
+        Ops.SolidMethod sm = Ops.solidMethod(meter); double real = Ops.solidDelivered(meter, amt);
+        String shown = (sm.weighed() ? "" : "≈ ") + Units.fmt(sm.weighed() ? real : amt, Units.Q.MASS);
+        job = new Ops.Addition(vid, stock, real, 0, 25, sm.mgPerSec(), true, shown + " " + a.name()).bottle(bt);
+        msg = shown + " " + a.name() + form + " → " + b.id + " by " + sm.name().toLowerCase(Locale.ROOT).replace(" (unweighed)", "")
+            + (bt != null && sm.weighed() ? " · " + Units.fmt(real / bt.mw(a), Units.Q.AMOUNT, 5) : "") + " · " + Fmt.num(real / sm.mgPerSec(), 2) + " s";
       } else {
         Ops.delivered(meter, amt);
         double v = Ops.metered(l, meter, amt, t), m = stock.equals("Tol") ? 9.3584 : M;
         if (!stock.equals("water") && !stock.equals("Tol") && a.max() > 0 && !(m > 0)) throw new VitraException("Enter the stock concentration.");
         double pending = 0; for (Lab.Job j : l.jobs) if (j instanceof Ops.Addition x && x.vessel() == vid && !x.powder()) pending += x.left();
-        if (v > b.space() - pending + 1e-9) throw new VitraException("Insufficient capacity. Free volume is " + Fmt.num(Math.max(0, b.space() - pending), 4) + " mL.");
+        double free = Math.max(0, b.space() - pending);
+        if (v > free + 1e-9 && !overflowNext) {
+          double need = b.v() + pending + v; int size = 0;
+          for (var g : Sim.cat.glass) if (g.id().equals("beaker")) for (double c : g.caps()) if (c >= need && (size == 0 || c < size)) size = (int) c;
+          VitraException e = new VitraException("That will not fit: " + b.label() + " has " + Units.fmt(free, Units.Q.VOLUME, 4) + " free and you asked for " + Units.fmt(v, Units.Q.VOLUME, 4) + ".");
+          if (free > 1e-6) e.with("Add only what fits (" + Units.fmt(free, Units.Q.VOLUME, 3) + ")", () -> { app.session.lab.amount = Math.floor(free * 1000) / 1000; updateCard(); dispenseInto(vid); });
+          if (size > 0) { int sz = size; e.with("Use a new " + Units.fmt(sz, Units.Q.VOLUME) + " beaker", () -> {
+            char[] nid = {0};
+            app.session.apply(() -> { Vessel nb = app.session.lab.add("beaker", sz, ""); nid[0] = nb.id; app.session.lab.sel = app.session.lab.b.indexOf(nb); return "Added a " + sz + " mL beaker (" + nb.id + ")"; });
+            if (nid[0] != 0) dispenseInto(nid[0]); }); }
+          e.with("Pour it all and let it overflow", () -> { overflowNext = true; try { dispenseInto(vid); } finally { overflowNext = false; } });
+          throw e;
+        }
         double rate = Ops.deliveryRate(meter, v);
         job = new Ops.Addition(vid, stock, v, m, t, rate, false, Fmt.num(v, 6) + " mL " + (m > 0 && !stock.equals("water") ? Fmt.num(m, 6) + " M " : "") + a.name()).bottle(bt);
+        if (overflowNext) job.overflowing();
         msg = (v == amt ? "" : Fmt.num(amt, 5) + " mL set · ") + Fmt.num(v, 6) + " mL " + (m > 0 && !stock.equals("water") ? Fmt.num(m, 6) + " M " : "") + a.name() + " → " + b.id
             + " · " + Fmt.num(v / rate, 2) + " s with the " + Sim.cat.meters.get(Math.max(0, Sim.cat.meter(meter))).name().toLowerCase();
       }

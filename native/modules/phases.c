@@ -33,6 +33,7 @@ static Volatile VOL[] = {
 static int G_HCl = -1, G_N2 = -1, G_O2 = -1, G_Ar = -1, G_CO2 = -1, G_NH3 = -1, B_Hp = -1, B_Cl = -1, S_Hp = -1, S_Cl = -1;
 static CupCapacityFn cupCap; static double roomPpm = 420;
 
+static ClampFn clampT;
 static double vaporKPa(double t) { return pow(10, 8.07131 - 1730.63 / (233.426 + t)) * .133322; }   /* water, Antoine */
 static double latent(double t) { return 2501 - 2.37 * t; }                                             /* J/g */
 static double khAt(const Volatile *v, double t) { return v->kH * exp(v->B * (1 / (t + 273.15) - 1 / 298.15)); }
@@ -177,7 +178,7 @@ static void phaseHook(Vessel *b, int slot) {
     b->pHead = 1;
   }
   b->bubble = bubbleMl / dt; b->smoke = smoke;
-  if (heat != 0 && cap > 0) b->t = fmin(100, fmax(1, b->t + heat / cap));
+  if (heat != 0 && cap > 0) { b->t += heat / cap; if (clampT) clampT(b, -1); }
   if (b->bubble > 1e-4 || b->steam > .05) b->kin = 1;
   for (int g = 0; g < NG; g++) if (b->fume[g] > 1e-9) { b->kin = 1; break; }
   b->boiling = 0;
@@ -189,13 +190,13 @@ static double inject(Vessel *b, int g, double mmol, int intoLiquid) {
   if (!(mmol > 0)) return 0;
   if (!intoLiquid || !(b->v > 0)) { b->head[g] += mmol; return 0; }
   const Volatile *v = NULL; for (int i = 0; i < NVOL; i++) if (VOL[i].g == g && VOL[i].s >= 0) v = &VOL[i];
-  if (g == G_HCl && B_Cl >= 0) { b->n[B_Cl] += mmol; if (cupCap(b) > 0) b->t = fmin(100, b->t + mmol * 75 / cupCap(b)); return mmol * MLPMMOL; }
+  if (g == G_HCl && B_Cl >= 0) { b->n[B_Cl] += mmol; if (cupCap(b) > 0) { b->t += mmol * 75 / cupCap(b); if (clampT) clampT(b, -1); } return mmol * MLPMMOL; }
   if (!v) { b->head[g] += mmol; return mmol * MLPMMOL; }
   shiftDissolved(b, v, -mmol);
   const Result *r = READ(b);
   double c = isnan(r->c[v->s]) ? 0 : r->c[v->s], hold = khAt(v, b->t) * 1.0, back = fmax(0, fmin(mmol, (c - hold) * b->v));
   if (back > 0) { shiftDissolved(b, v, back); b->head[g] += back; }
-  double cap = cupCap(b); if (cap > 0) b->t = fmin(100, fmax(1, b->t + (mmol - back) * heatOf(v) / cap));
+  double cap = cupCap(b); if (cap > 0) { b->t += (mmol - back) * heatOf(v) / cap; if (clampT) clampT(b, -1); }
   return mmol * MLPMMOL;
 }
 
@@ -277,4 +278,5 @@ VITRA_EXPORT void vitra_module_ready(VitraHost *host) {
   G_HCl = H->gasIndex("HCl"); G_N2 = H->gasIndex("N2"); G_O2 = H->gasIndex("O2"); G_Ar = H->gasIndex("Ar"); G_CO2 = H->gasIndex("CO2"); G_NH3 = H->gasIndex("NH3");
   B_Hp = H->basisIndex("H"); B_Cl = H->basisIndex("Cl"); S_Hp = H->speciesIndex("H"); S_Cl = H->speciesIndex("Cl");
   cupCap = (CupCapacityFn)needService("thermal.cupCapacity");
+  clampT = (ClampFn)H->service("thermal.clamp");
 }

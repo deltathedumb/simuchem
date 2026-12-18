@@ -32,6 +32,11 @@ static inline void *needService(const char *name) { void *f = H->service(name); 
 /* Service signatures shared by the built-in modules (mods may replace any of them). */
 typedef double (*BindingHeatFn)(const Vessel *);
 typedef double (*CupCapacityFn)(const Vessel *);
+/* 0.2.0.0 (thermal): a sample's physical temperature limits and the phase changes at them.
+   "thermal.bounds": freezing and boiling point of the liquid (or the dry range); "thermal.clamp":
+   boils water off above the boiling point, freezes ice below the freezing point, melts ice first. */
+typedef void (*BoundsFn)(const Vessel *, double *lo, double *hi);
+typedef void (*ClampFn)(Vessel *, int slot);
 typedef void (*SolveHeatFn)(const Vessel *, double start, double capacity, double Hh, double *t, double *q);
 typedef double (*PowderHFn)(int reagent, double mg);
 typedef const Result *(*SettleFn)(Vessel *, double oldMass, int slot);

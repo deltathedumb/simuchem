@@ -3,6 +3,44 @@
 Simuchem (called Vitra up to 0.1.4) is a desktop analytical chemistry bench. The interface is Java and Swing. The simulation is C,
 split into modules that are loaded from the `sim/` folder when Simuchem starts.
 
+## What 0.2.0.0 brings
+
+- **New name:** Simuchem (formerly Vitra). Internal package and library names keep `vitra` so mods keep working.
+- **Gases are gases.** Headspaces, closures (watch glass, cork, rubber or glass stopper, septum, screw cap)
+  with burst pressures, delivery tubes between vessels, gas cylinders, bubbling, fumes and smoke
+  (`phases` module).
+- **Stockroom bottles.** Solids (pellets, powders, hydrates with their crystal water), concentrated
+  reagents with density, % w/w and heat of dilution, bench solutions, and a prep-room custom order
+  (`stockroom` module).
+- **Everything takes time.** Only the bench clock moves time. Additions, pours and instruments run on
+  it at realistic rates. Speeds go from 0.1× to 120×.
+- **Units.** View › Units chooses a fixed unit or Auto magnitude for each quantity, and every entry
+  field has its own unit picker.
+- **No artificial caps.** Solutions boil at their own boiling point and freeze to ice below their
+  freezing point. Dry solids heat on the hot plate (to about 500 °C), and baths run from −196 to
+  600 °C. Dispense limits are gone, and refillable devices repeat their fills.
+- **Dry solids and heating** (`pyrolysis` module): hydrates dehydrate, NaHCO₃ → Na₂CO₃,
+  NH₄Cl sublimes, Cu(OH)₂ → CuO, UO₂ → U₃O₈ in air.
+- **Delivery methods.**
+  - Solids: analytical or top-loading balance, spatula, scoop, pouring from the bottle.
+  - Liquids between vessels: pour from the lip, down a rod, through a funnel, Pasteur pipette,
+    syringe, siphon. Rates depend on the glassware.
+- **Uranium in depth.** Complexes and solids such as diuranates, studtite and uranyl phosphate.
+  U(IV)/U(III) with slow air oxidation. UO₂ and U₃O₈ dissolve by surface oxidation. Depleted or
+  natural isotope mix.
+- **The element pass.**
+  - New oxidation states: V(II–V), Cr(II), Ce(IV), Eu(II).
+  - 37 precipitates from the CRC Ksp table, plus Hg(II) iodo complexes.
+  - Absorption bands registered as data, with rate laws for any redox pair.
+- **Glassware:** gas syringe, gas-washing bottle, three-neck and flat-bottom flasks, crucible,
+  crystallizing dish. Tubes can be lifted out of the liquid or pulled out, and any vessel can be
+  removed.
+- **Errors with recovery.** Numerical failures are retried automatically in smaller steps. Other
+  failures offer buttons such as "add what fits", "use a larger vessel", "let it overflow", retry
+  and undo.
+- The superheavy elements as made at accelerators (previously planned as 0.1.4.0, below), and
+  glycerol (with borate esters).
+
 0.1.0.0 moved Simuchem from the web version (0.0.8.1) to a desktop architecture with a new interface.
 0.1.1.0 makes chemistry take time, and checks the data against published sources:
 

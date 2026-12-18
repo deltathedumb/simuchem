@@ -12,19 +12,31 @@ public final class Ops {
     if (r < 0) throw new VitraException("The reagent " + id + " is not provided by any loaded module.");
     return r;
   }
-  public static void dose(Lab l, Vessel b, String id, double vol, double M, double t) { Sim.op("dose", l, v(b), reagent(id), vol, M, t); }
+  public static void dose(Lab l, Vessel b, String id, double vol, double M, double t) { int r = reagent(id); portions(b, vol, x -> Sim.op("dose", l, v(b), r, x, M, t)); }
+  /** 0.2.0.0 automatic recovery: an addition the numerics cannot take in one step is made in 4, 16 or 64
+   *  portions (smaller jumps in composition), each settled before the next. */
+  static void portions(Vessel b, double total, java.util.function.DoubleConsumer add) {
+    try { add.accept(total); return; }
+    catch (VitraException e) { if (!VitraException.numerical(e.getMessage())) throw e; }
+    double[] save = b.s.clone(); VitraException last = null;
+    for (int n : new int[]{4, 16, 64}) {
+      try { for (int i = 0; i < n; i++) add.accept(total / n); return; }
+      catch (VitraException e) { b.s = save.clone(); if (!VitraException.numerical(e.getMessage())) throw e; last = e; }
+    }
+    throw last;
+  }
   /** Dispenses an element from the stockroom: form 0 as stocked, 1 as its compound; amount in mmol of the element. */
-  public static void element(Lab l, Vessel b, int z, int form, double mmol) { Sim.op("element", l, v(b), z, form, mmol); }
-  public static void element(Lab l, Vessel b, int z, int form, double mmol, int isotopes) { Sim.op("element", l, v(b), z, form, mmol, isotopes); }
+  public static void element(Lab l, Vessel b, int z, int form, double mmol) { portions(b, mmol, x -> Sim.op("element", l, v(b), z, form, x)); }
+  public static void element(Lab l, Vessel b, int z, int form, double mmol, int isotopes) { portions(b, mmol, x -> Sim.op("element", l, v(b), z, form, x, isotopes)); }
   /** A superheavy element from an accelerator run of the given beam time. Returns {mmol delivered, atoms made, atoms transferred, atoms of the element present, mmol}. */
   public static double[] beam(Lab l, Vessel b, int z, double hours) { return Sim.op("element", l, v(b), z, 2, hours); }
   /** [total Bq, decay heat W, n, then (Z, Bq, mmol) per radioelement]. */
   public static double[] radiation(Vessel b) { return Sim.op("radiation", null, v(b)); }
-  public static void weigh(Lab l, Vessel b, String id, double mg) { Sim.op("weigh", l, v(b), reagent(id), mg); }
+  public static void weigh(Lab l, Vessel b, String id, double mg) { int r = reagent(id); portions(b, mg, x -> Sim.op("weigh", l, v(b), r, x)); }
   /** A hydrate or a reagent of less than 100 % assay: the crystal water and moisture go into the sample too. */
-  public static void weigh(Lab l, Vessel b, String id, double mg, double waters, double assay) { Sim.op("weigh", l, v(b), reagent(id), mg, waters, assay); }
+  public static void weigh(Lab l, Vessel b, String id, double mg, double waters, double assay) { int r = reagent(id); portions(b, mg, x -> Sim.op("weigh", l, v(b), r, x, waters, assay)); }
   /** A concentrated stock: dilH (kJ/mol, negative) is released as it mixes. */
-  public static void dose(Lab l, Vessel b, String id, double vol, double M, double t, double dilH) { Sim.op("dose", l, v(b), reagent(id), vol, M, t, dilH); }
+  public static void dose(Lab l, Vessel b, String id, double vol, double M, double t, double dilH) { int r = reagent(id); portions(b, vol, x -> Sim.op("dose", l, v(b), r, x, M, t, dilH)); }
   public static void transfer(Lab l, Vessel b, Vessel d, double vol, int mode, double retention) { Sim.op("transfer", l, v(b, d), vol, mode, retention); }
   public static void moveCake(Lab l, Vessel b, Vessel d, double fraction) { Sim.op("moveCake", l, v(b, d), fraction); }
   public static void evaporate(Lab l, Vessel b, Vessel d, double vol) { if (d == null) Sim.op("evaporate", l, v(b), vol, 0); else Sim.op("evaporate", l, v(b, d), vol, 1); }
@@ -61,7 +73,19 @@ public final class Ops {
     Object[] args = new Object[l.b.size() + l.pumps.size()];
     int i = 0; for (Vessel x : l.b) args[i++] = x;
     for (Pump p : l.pumps) { p.set("from", l.b.indexOf(l.vessel(p.from))); p.set("to", l.b.indexOf(l.vessel(p.to))); args[i++] = p; }
-    double[] o = Sim.op("timedRun", l, args, l.b.size(), l.pumps.size(), sec, l.ppm, watch == null ? 0 : l.b.indexOf(watch), watch == null ? 0 : 1, path);
+    double[] o;
+    try { o = Sim.op("timedRun", l, args, l.b.size(), l.pumps.size(), sec, l.ppm, watch == null ? 0 : l.b.indexOf(watch), watch == null ? 0 : 1, path); }
+    catch (VitraException e) {
+      /* automatic recovery: a clock step the numerics cannot take is retried as 4, 16 or 64 shorter steps */
+      if (!VitraException.numerical(e.getMessage())) throw e;
+      List<double[]> save = new ArrayList<>(); for (Vessel x : l.b) save.add(x.s.clone()); for (Pump p : l.pumps) save.add(p.s.clone());
+      o = null; VitraException last = e;
+      for (int n : new int[]{4, 16, 64}) {
+        try { for (int k = 0; k < n; k++) o = Sim.op("timedRun", l, args, l.b.size(), l.pumps.size(), sec / n, l.ppm, watch == null ? 0 : l.b.indexOf(watch), watch == null ? 0 : 1, path); last = null; break; }
+        catch (VitraException e2) { int j = 0; for (Vessel x : l.b) x.s = save.get(j++).clone(); for (Pump p : l.pumps) p.s = save.get(j++).clone(); if (!VitraException.numerical(e2.getMessage())) throw e2; last = e2; }
+      }
+      if (last != null) throw last;
+    }
     if (!l.beams.isEmpty()) runBeams(l, sec);
     if (!l.lines.isEmpty() || !l.feeds.isEmpty()) runGas(l, sec);
     if (!l.jobs.isEmpty()) runJobs(l, sec);
@@ -77,6 +101,23 @@ public final class Ops {
     }
   }
   /** Delivery rates of the measuring devices (mL/s): ISO 648 pipette drain times, ISO 385 burettes, bench practice otherwise. */
+  /** 0.2.0.0: ways of getting a solid into glassware: id, name, readability or scatter, rate (mg/s). */
+  public record SolidMethod(String id, String name, boolean weighed, double readabilityMg, double scatter, double mgPerSec, String note) {}
+  public static final java.util.List<SolidMethod> SOLID_METHODS = java.util.List.of(
+    new SolidMethod("balance", "Analytical balance", true, .1, 0, 500, "0.1 mg readability; weighed in a boat, then tipped in"),
+    new SolidMethod("toploader", "Top-loading balance", true, 10, 0, 2000, "0.01 g readability; quick, for larger amounts"),
+    new SolidMethod("spatula", "Spatula (unweighed)", false, 0, .30, 300, "a spatula tip at a time: the amount is a guess, ±30 %"),
+    new SolidMethod("scoop", "Scoop (unweighed)", false, 0, .20, 2000, "heaped scoops: ±20 %"),
+    new SolidMethod("pour", "Pour from the bottle (unweighed)", false, 0, .25, 20000, "fast and rough: ±25 %"));
+  public static SolidMethod solidMethod(String id) { for (SolidMethod m : SOLID_METHODS) if (m.id().equals(id)) return m; return null; }
+  public static boolean isSolidMethod(String id) { return solidMethod(id) != null; }
+  private static final java.util.Random SCOOP = new java.util.Random();
+  /** The mass a method really delivers when asked for mg: weighed methods to their readability, unweighed
+   *  ones scattered (normal, clipped to stay positive). */
+  public static double solidDelivered(String method, double mg) {
+    SolidMethod m = solidMethod(method); if (m == null || m.weighed()) return m == null ? mg : Math.max(m.readabilityMg(), Math.round(mg / m.readabilityMg()) * m.readabilityMg());
+    return mg * Math.max(.2, 1 + m.scatter() * SCOOP.nextGaussian());
+  }
   public static double deliveryRate(String meter, double vol) {
     return switch (meter) {
       case "dispenser" -> 4; case "cylinder" -> 8; case "burette" -> .6; case "drop" -> .1;
@@ -89,6 +130,8 @@ public final class Ops {
   public static final class Addition implements Lab.Job {
     final char to; final String stock, what; final double total, M, T, rate; final boolean powder; double done;
     double waters, assay = 1, dilH;   /* bottle details: hydrate water and assay for solids, heat of dilution for concentrates */
+    boolean spill; double spilled;      /* 0.2.0.0: keep pouring once the vessel is full; the excess runs over the rim */
+    public Addition overflowing() { spill = true; return this; }
     public Addition(char to, String stock, double total, double M, double T, double rate, boolean powder, String what) {
       this.to = to; this.stock = stock; this.total = total; this.M = M; this.T = T; this.rate = rate; this.powder = powder; this.what = what; }
     public Addition bottle(Catalog.Bottle b) { if (b != null) { waters = b.waters(); assay = b.assay() > 0 ? b.assay() : 1; dilH = b.dilH(); } return this; }
@@ -99,12 +142,14 @@ public final class Ops {
     public double left() { return total - done; }
     public boolean step(Lab l, double sec) {
       Vessel b = l.vessel(to); double part = Math.min(total - done, rate * sec);
-      if (part > 0) {
+      if (spill && !powder && part > b.space()) { double over = part - Math.max(0, b.space()); spilled += over; done += over; part -= over; }
+      if (part > 1e-12) {
         if (powder) { if (waters > 0 || assay < 1) weigh(l, b, stock, part, waters, assay); else weigh(l, b, stock, part); }
         else if (dilH < 0) dose(l, b, stock, part, M, T, dilH); else dose(l, b, stock, part, M, T);
         done += part; }
       return done >= total - 1e-12;
     }
+    public String done() { return spilled > 1e-9 ? Fmt.num(spilled, 4) + " mL ran over the rim and was lost." : null; }
   }
   /** An element (or its stocked compound) tipped in at about half a gram a second. */
   public static final class ElementAddition implements Lab.Job {
@@ -123,15 +168,46 @@ public final class Ops {
     }
   }
   /** A pour that runs as the clock runs (about 10 mL/s from a beaker). */
+  /** 0.2.0.0: ways of moving liquid between vessels, and how fast each goes. */
+  public record PourMethod(String id, String name, String note) {}
+  public static final java.util.List<PourMethod> POUR_METHODS = java.util.List.of(
+    new PourMethod("lip", "Pour from the lip", "as fast as the source's mouth allows; splashes a little"),
+    new PourMethod("rod", "Pour down a glass rod", "slower and controlled, no drips down the outside"),
+    new PourMethod("funnel", "Through a funnel", "into narrow necks; limited by the funnel stem"),
+    new PourMethod("pasteur", "Transfer (Pasteur) pipette", "about 1 mL per squeeze"),
+    new PourMethod("syringe", "Syringe", "steady, about 2 mL/s"),
+    new PourMethod("cannula", "Siphon / cannula", "slow and closed, about 1 mL/s"));
+  /** Free-pouring speed (mL/s) from a vessel's mouth: wide beakers pour fast, narrow necks slowly. */
+  public static double mouthRate(String glass) {
+    return switch (glass) {
+      case "beaker", "crystal", "dish" -> 15; case "cylinder" -> 10; case "flask", "florence", "sidearm" -> 7; case "round", "threeneck" -> 5;
+      case "volumetric" -> 4; case "tube", "cone", "vial", "crucible" -> 3; case "funnel" -> 4; case "cell" -> .5; case "drechsel" -> 3; default -> 6;
+    };
+  }
+  /** Narrow mouths take liquid in slowly unless a funnel is used. */
+  public static double intakeRate0(String glass) { return intakeRate(glass); }
+  static double intakeRate(String glass) {
+    return switch (glass) { case "volumetric" -> 2; case "tube", "cone", "vial", "cell" -> 1.5; case "round", "threeneck" -> 3; case "flask", "florence", "sidearm", "drechsel" -> 6; default -> 50; };
+  }
+  public static double pourRate(String method, String srcGlass, String dstGlass, int mode) {
+    double r = switch (method) {
+      case "rod" -> .4 * mouthRate(srcGlass); case "funnel" -> Math.min(mouthRate(srcGlass), 5);
+      case "pasteur" -> .5; case "syringe" -> 2; case "cannula" -> 1;
+      default -> Math.min(mouthRate(srcGlass), intakeRate(dstGlass));
+    };
+    if (method.equals("lip") || method.equals("rod")) r = Math.min(r, method.equals("rod") ? Math.max(intakeRate(dstGlass), .4 * mouthRate(srcGlass)) : intakeRate(dstGlass));
+    return mode == DECANT ? r * .4 : r;   /* decanting goes slowly so the settled solid stays behind */
+  }
   public static final class Pour implements Lab.Job {
-    final char from, to; final int mode; final double total; double done; final String what;
-    public Pour(char from, char to, double total, int mode, String what) { this.from = from; this.to = to; this.total = total; this.mode = mode; this.what = what; }
+    final char from, to; final int mode; final double total, rate; double done; final String what;
+    public Pour(char from, char to, double total, int mode, String what) { this(from, to, total, mode, what, 10); }
+    public Pour(char from, char to, double total, int mode, String what, double rate) { this.from = from; this.to = to; this.total = total; this.mode = mode; this.what = what; this.rate = rate; }
     public char vessel() { return to; }
     public String label() { return what; }
     public double fraction() { return total > 0 ? done / total : 1; }
     public boolean step(Lab l, double sec) {
       Vessel a = l.vessel(from), b = l.vessel(to); if (a == null) return true;
-      double part = Math.min(Math.min(total - done, 10 * sec), a.v());
+      double part = Math.min(Math.min(total - done, rate * sec), a.v());
       if (part > 1e-9) { transfer(l, a, b, part, mode, 1); done += part; }
       return done >= total - 1e-9 || a.v() <= 1e-9;
     }
