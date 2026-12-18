@@ -5,3 +5,4 @@ test/shots/
 *.class
 *.zip
 __pycache__/
+dist/

@@ -20,13 +20,13 @@ public class Chain {
       run(l, 7 * 86400, 3600); System.out.println("  +7 d:   " + act(b));
       run(l, 30 * 86400, 3600); System.out.println("  +37 d:  " + act(b)); }
     { Lab l = new Lab(); l.b.clear(); Vessel b = l.add("beaker", 250, "t"); Ops.dose(l, b, "water", 50, 0, 25);
-      Ops.element(l, b, 92, 0, 10.0 / 502.13 * 1000 / 1000 * 1); System.out.println("uranyl nitrate 10 g, t=0: " + act(b));
+      Ops.element(l, b, 92, 0, 10.0 / 502.13 * 1000 / 1000 * 1); System.out.println("uranyl nitrate 10 mg, t=0: " + act(b));
       run(l, 30 * 86400, 3600 * 6); System.out.println("  +30 d:  " + act(b));
       run(l, 150 * 86400, 3600 * 6); System.out.println("  +180 d: " + act(b)); }
     { Lab l = new Lab(); l.b.clear(); Vessel b = l.add("beaker", 250, "t"); Ops.dose(l, b, "HCl", 40, .1, 25);
       Ops.element(l, b, 89, 0, 6e-7 / 227); run(l, 60 * 86400, 3600 * 3);
       System.out.println("Ac-227 1 µg after 60 d: " + act(b));
-      Vessel c = l.add("beaker", 250, "u"); Ops.transfer(l, b, c, 20, 0, 0);
+      Vessel c = l.add("beaker", 250, "u"); System.out.printf("  (open beaker, 60 d: %.1f of 40 mL left after evaporation)%n", b.v()); Ops.transfer(l, b, c, b.v() / 2, 0, 0);
       System.out.println("  half poured into B:   " + act(c));
       System.out.println("  left in A:            " + act(b)); }
     { Lab l = new Lab(); l.b.clear(); Vessel b = l.add("beaker", 250, "t"); Ops.dose(l, b, "HCl", 10, .1, 25);
