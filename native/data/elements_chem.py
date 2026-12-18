@@ -588,6 +588,70 @@ reag('U', 'cpd:UAc', 'Uranyl acetate dihydrate (depleted uranium)', 'UO₂(CH₃
 reag('U', 'cpd:UO3', 'Uranium trioxide (orange powder)', 'UO₃', 'UO2:1 H:-2', 286.03, '#e8902a', 'xU', 'Weakly radioactive (α) and toxic; dissolves in acids as uranyl.')
 xion('U', 'U3', 'U³⁺', 3, 200, ('U4:1', 'U3:1', 1, -0.553, 'NG'), [('UOH2p', 'UOH²⁺', 'U3:1 H:-1', -6.5, 'A')])
 
+# ---- precipitates across the table (0.2.0.0) ----------------------------------------------------
+# Ksp from ksp_crc.txt (OpenStax appendix, CRC values) -> code 'KC'. Each row: formula ->
+# (element, mineral id, label, components, molar mass, colour)
+KSPMAP = {
+    'BaCO3': ('Ba', 'Witherite', 'BaCO₃', 'Ba:1 C:1', 197.34, '#f4f4f0'), 'BaF2': ('Ba', 'BaF2', 'BaF₂', 'Ba:1 F:2', 175.32, '#f4f4f0'),
+    'Ba(IO3)2': ('Ba', 'BaIO3', 'Ba(IO₃)₂', 'Ba:1 IO3:2', 487.13, '#f4f4f0'),
+    'SrCO3': ('Sr', 'Strontianite', 'SrCO₃', 'Sr:1 C:1', 147.63, '#f4f4f0'), 'SrF2': ('Sr', 'SrF2', 'SrF₂', 'Sr:1 F:2', 125.62, '#f4f4f0'),
+    'Sr(IO3)2': ('Sr', 'SrIO3', 'Sr(IO₃)₂', 'Sr:1 IO3:2', 437.43, '#f4f4f0'),
+    'CaF2': ('Ca', 'Fluorite', 'CaF₂', 'Ca:1 F:2', 78.07, '#f4f4f0'), 'Ca3(PO4)2': ('Ca', 'CaPhos', 'Ca₃(PO₄)₂', 'Ca:3 P:2', 310.18, '#f4f4f0'),
+    'Ca(IO3)2': ('Ca', 'CaIO3', 'Ca(IO₃)₂', 'Ca:1 IO3:2', 389.88, '#f4f4f0'),
+    'MgF2': ('Mg', 'Sellaite', 'MgF₂', 'Mg:1 F:2', 62.30, '#f4f4f0'), 'Mg3(PO4)2': ('Mg', 'MgPhos', 'Mg₃(PO₄)₂', 'Mg:3 P:2', 262.86, '#f4f4f0'),
+    'MnCO3': ('Mn', 'Rhodochrosite', 'MnCO₃', 'Mn:1 C:1', 114.95, '#efd2cc'), 'FeCO3': ('Fe', 'Siderite', 'FeCO₃', 'Fe:1 C:1', 115.85, '#cfd2bd'),
+    'Co3(PO4)2': ('Co', 'CoPhos', 'Co₃(PO₄)₂', 'Co:3 P:2', 366.74, '#b86aa8'), 'Ni3(PO4)2': ('Ni', 'NiPhos', 'Ni₃(PO₄)₂', 'Ni:3 P:2', 366.02, '#a6d6a0'),
+    'CuC2O4': ('Cu', 'CuOx', 'CuC₂O₄', 'Cu:1 Ox:1', 151.56, '#9cc9e6'), 'Cu3(PO4)2': ('Cu', 'CuPhos', 'Cu₃(PO₄)₂', 'Cu:3 P:2', 380.58, '#86bde3'),
+    'ZnCO3': ('Zn', 'Smithsonite', 'ZnCO₃', 'Zn:1 C:1', 125.39, '#f4f4f0'),
+    'PbF2': ('Pb', 'PbF2', 'PbF₂', 'Pb:1 F:2', 245.20, '#f4f4f0'), 'Pb(IO3)2': ('Pb', 'PbIO3', 'Pb(IO₃)₂', 'Pb:1 IO3:2', 557.0, '#f4f4f0'),
+    'AgIO3': ('Ag', 'AgIO3', 'AgIO₃', 'Ag:1 IO3:1', 282.77, '#f4f4f0'), 'Ag2C2O4': ('Ag', 'AgOx', 'Ag₂C₂O₄', 'Ag:2 Ox:1', 303.76, '#f4f4f0'),
+    'CdCO3': ('Cd', 'Otavite', 'CdCO₃', 'Cd:1 C:1', 172.42, '#f4f4f0'), 'CdS': ('Cd', 'Greenockite', 'CdS', 'Cd:1 S:1', 144.48, '#f2c21b'),
+    'Cd3(PO4)2': ('Cd', 'CdPhos', 'Cd₃(PO₄)₂', 'Cd:3 P:2', 527.18, '#f4f4f0'),
+    'Li2CO3': ('Li', 'Zabuyelite', 'Li₂CO₃', 'Li:2 C:1', 73.89, '#f4f4f0'), 'LiF': ('Li', 'Griceite', 'LiF', 'Li:1 F:1', 25.94, '#f4f4f0'),
+    'Li3PO4': ('Li', 'LiPhos', 'Li₃PO₄', 'Li:3 P:1', 115.79, '#f4f4f0'),
+    'HgS': ('Hg', 'Metacinnabar', 'HgS (black)', 'Hg:1 S:1', 232.66, '#1c1b1d'), 'HgI2': ('Hg', 'HgI2', 'HgI₂ (scarlet)', 'Hg:1 I:2', 454.40, '#e1371e'),
+    'TlCl': ('Tl', 'TlCl', 'TlCl', 'Tl:1 Cl:1', 239.84, '#f4f4f0'), 'TlBr': ('Tl', 'TlBr', 'TlBr', 'Tl:1 Br:1', 284.29, '#f6f1d8'),
+    'TlI': ('Tl', 'TlI', 'TlI', 'Tl:1 I:1', 331.29, '#f2df63'), 'Tl2CrO4': ('Tl', 'TlCr', 'Tl₂CrO₄', 'Tl:2 Cr6:1', 524.76, '#f4d53a'),
+    'Y2(CO3)3': ('Y', 'YCarb', 'Y₂(CO₃)₃', 'Y:2 C:3', 357.84, '#f4f4f0'), 'YF3': ('Y', 'YF3', 'YF₃', 'Y:1 F:3', 145.90, '#f4f4f0'),
+    'Y(IO3)3': ('Y', 'YIO3', 'Y(IO₃)₃', 'Y:1 IO3:3', 613.61, '#f4f4f0'), 'Nd2(CO3)3': ('Nd', 'NdCarb', 'Nd₂(CO₃)₃', 'Nd:2 C:3', 468.51, '#e2d2ea'),
+    'La(IO3)3': ('La', 'LaIO3', 'La(IO₃)₃', 'La:1 IO3:3', 663.62, '#f4f4f0'), 'ScF3': ('Sc', 'ScF3', 'ScF₃', 'Sc:1 F:3', 101.95, '#f4f4f0'),
+    'SnS': ('Sn', 'Herzenbergite', 'SnS', 'Sn:1 S:1', 150.78, '#5b4632'), 'BiI3': ('Bi', 'BiI3', 'BiI₃', 'Bi:1 I:3', 589.69, '#3b2a25'),
+}
+for ln in open(os.path.join(HERE, 'ksp_crc.txt'), encoding='utf-8'):
+    if ln.startswith('#') or not ln.strip(): continue
+    name, formula, ksp = [x.strip() for x in ln.split('|')]
+    if formula not in KSPMAP: raise SystemExit('ksp row without a mapping: ' + formula)
+    sym, sid, label, nu, mw, color = KSPMAP[formula]
+    solid(sym, sid, label, nu, math.log10(float(ksp)), mw, color, 'KC')
+# Hg(II) iodo complexes (scarlet HgI₂ dissolves in excess iodide as colourless HgI₄²⁻; NIST SRD 46)
+for sid, lab, n, lk in [('HgI', 'HgI⁺', 1, 12.87), ('HgI2aq', 'HgI₂(aq)', 2, 23.82), ('HgI3', 'HgI₃⁻', 3, 27.6), ('HgI4', 'HgI₄²⁻', 4, 29.83)]:
+    sp('Hg', sid, lab, f'Hg:1 I:{n}', lk, 'R')
+
+# ---- further oxidation states with their colours (0.2.0.0) -------------------------------------
+# vanadium: V(V) yellow → V(IV) blue → V(III) green → V(II) violet with zinc in acid
+xion('V', 'VO', 'VO²⁺', 2, 108, ('VO2:1 H:2', 'VO:1', 1, 0.991, 'W'), [('VOOH', 'VOOH⁺', 'VO:1 H:-1', -5.67, 'CM')],
+     ('VO(OH)₂', 5.85, 'CM', 'VO:1 H:-2', 100.96))
+xion('V', 'V3', 'V³⁺', 3, 190, ('VO:1 H:2', 'V3:1', 1, 0.337, 'W'), [('VOH2', 'VOH²⁺', 'V3:1 H:-1', -2.26, 'CM')], ('V(OH)₃', 7.65, 'CM', 'V3:1 H:-3', 101.96))
+xion('V', 'V2', 'V²⁺', 2, 100, ('V3:1', 'V2:1', 1, -0.255, 'W'), [('VOHp', 'VOH⁺', 'V2:1 H:-1', -6.49, 'CM')])
+band('VO', 17, 765, 60); band('VO', 7, 625, 45); band('VOOH', 17, 765, 60)
+band('V3', 8, 400, 40); band('V3', 6, 600, 50); band('VOH2', 8, 400, 40); band('VOH2', 6, 600, 50)
+band('V2', 4, 850, 60); band('V2', 4.5, 560, 50); band('V2', 8, 360, 40)
+slow('O2aq', 'x:V2', 1e3, 20.0, 0, 'A', 'V²⁺ + dissolved O₂: fast (k ≈ 10³ M⁻¹s⁻¹, estimate; V(II) solutions must be kept under nitrogen)')
+slow('O2aq', 'x:V3', 0.05, 60.0, 0, 'A', 'V³⁺ + dissolved O₂: slow, hours in air (k ≈ 0.05 M⁻¹s⁻¹, estimate)')
+slow('H2', 'x:V2', 1e-6, 60.0, 0, 'A', 'V²⁺ reduces water to H₂ only slowly (k ≈ 10⁻⁶ s⁻¹, estimate)')
+# chromium(II): sky blue, from Cr³⁺ with zinc in acid; air turns it back at once
+xion('Cr', 'Cr2', 'Cr²⁺', 2, 100, ('Cr:1', 'Cr2:1', 1, -0.407, 'W'), [('CrOHp', 'CrOH⁺', 'Cr2:1 H:-1', -5.5, 'CM')])
+band('Cr2', 4.8, 712, 80)
+slow('O2aq', 'x:Cr2', 1e3, 20.0, 0, 'A', 'Cr²⁺ + dissolved O₂: fast (k ≈ 10³ M⁻¹s⁻¹, estimate)')
+slow('H2', 'x:Cr2', 2e-6, 60.0, 0, 'A', 'Cr²⁺ reduces water to H₂ slowly (days in acid; k ≈ 2×10⁻⁶ s⁻¹, estimate)')
+# cerium(IV): orange-yellow oxidant (cerimetry); europium(II) from Eu³⁺ with zinc
+xion('Ce', 'Ce4', 'Ce⁴⁺', 4, 220, ('Ce4:1', 'Ce:1', 1, 1.72, 'W'), [('CeOH3', 'CeOH³⁺', 'Ce4:1 H:-1', 1.1, 'A'), ('CeSO4', 'CeSO₄²⁺', 'Ce4:1 SO4:1', 3.5, 'A'), ('CeSO42', 'Ce(SO₄)₂(aq)', 'Ce4:1 SO4:2', 5.8, 'A')],
+     ('CeO₂·xH₂O (hydrous ceric oxide)', -8.2, 'A', 'Ce4:1 H:-4', 172.11))
+for s2 in ['Ce4', 'CeOH3', 'CeSO4', 'CeSO42']: band(s2, 5600, 320, 40)
+reag('Ce', 'cpd:CAN', 'Ceric ammonium nitrate', '(NH₄)₂Ce(NO₃)₆', 'N:2 Ce4:1 NO3:6', 548.22, '#f39c1e', '', 'Strong oxidizer; orange crystals. The cerimetric titrant.')
+xion('Eu', 'Eu2', 'Eu²⁺', 2, 100, ('Eu:1', 'Eu2:1', 1, -0.35, 'W'))
+slow('O2aq', 'x:Eu2', 1e2, 20.0, 0, 'A', 'Eu²⁺ + dissolved O₂: fast (estimate)')
+
 # ---- radioactive decay of the stocked isotope ---------------------------------------------------
 # sym: (mass number, mode, daughter, branch of first mode, second mode, second daughter, MeV deposited per decay)
 # Daughters of short-lived progeny are collapsed into the parent decay when the progeny live < 1 h.

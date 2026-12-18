@@ -362,7 +362,7 @@ static void solve(const double *n, double v, double t, int ideal, const ExtraRow
       if (excess > 0) x[i] -= excess / y;
     }
   }
-  int active[NP_MAX], na = 0, iterations = 0;
+  int active[NP_MAX], na = 0, iterations = 0, restarted = 0;
   double lg = 0, I = 0, err = INFINITY;
   static double d[DIM], held[NB_MAX], dd[NB_MAX];
   for (int outer = 0; outer < 18; outer++) {
@@ -424,7 +424,14 @@ static void solve(const double *n, double v, double t, int ideal, const ExtraRow
       }
       for (int i = 0; i < N; i++) x[i] += step * d[i];
       if (hit >= 0) active[na++] = hit;
-      if (it == 159) vfail("Equilibrium did not converge. The change was rolled back.");
+      if (it == 159) {
+        /* Out of iterations. A residual this small changes no amount that matters: accept it. */
+        if (conv < 1e-4) { for (int i = 0; i < na; i++) BR[active[i]].amount = fmax(0, d[N + i]); break; }
+        /* Otherwise start once more from a dilute point (every species far below its total) with no
+           solids assumed: Newton from there usually finds the way the first start missed. */
+        if (!restarted) { restarted = 1; na = 0; for (int i = 0; i < N; i++) x[i] = i ? log10(total[i]) - 3 : -pk / 2; it = -1; continue; }
+        vfail("Equilibrium did not converge. The change was rolled back.");
+      }
     }
     I = 0; for (int q = 0; q < ns; q++) I += .5 * SR[q].c * SR[q].z * SR[q].z;
     double g = ideal ? 0 : logGamma(I, t);
@@ -807,11 +814,11 @@ static void nu(const Nu *n) { for (int i = 0; i < n->len; i++) out("%s%d:%s", i 
 const char *vitra_catalog(void) {
   free(cat); ccap = 1 << 18; cat = malloc(ccap); clen = 0; cat[0] = 0;
   out("VERSION\t%s\t%d\n", VITRA_VERSION, VITRA_ABI);
-  out("VESSEL\t%d\ttype=%d\tcap=%d\tv=%d\tt=%d\tsusp=%d\trpm=%d\ttarget=%d\tair=%d\tgas=%d\tq=%d\tfizz=%d\torgKind=%d\torgV=%d\torgWater=%d\torgN=%d\tn=%d\tdye=%d\tcake=%d\tel=%d\tgasOut=%d\tkin=%d\tstep=%d\tnuc=%d\tsize=%d\ttag=%d\ttagInt=%d\thead=%d\tclosure=%d\tpHead=%d\tbubble=%d\tsteam=%d\tsmoke=%d\tboiling=%d\theater=%d\tfume=%d\tvent=%d\tvented=%d\n",
+  out("VESSEL\t%d\ttype=%d\tcap=%d\tv=%d\tt=%d\tsusp=%d\trpm=%d\ttarget=%d\tair=%d\tgas=%d\tq=%d\tfizz=%d\torgKind=%d\torgV=%d\torgWater=%d\torgN=%d\tn=%d\tdye=%d\tcake=%d\tel=%d\tgasOut=%d\tkin=%d\tstep=%d\tnuc=%d\tsize=%d\ttag=%d\ttagInt=%d\thead=%d\tclosure=%d\tpHead=%d\tbubble=%d\tsteam=%d\tsmoke=%d\tboiling=%d\theater=%d\tfume=%d\tvent=%d\tvented=%d\thxN=%d\thxK=%d\n",
       VSIZE, OFF(Vessel, type), OFF(Vessel, cap), OFF(Vessel, v), OFF(Vessel, t), OFF(Vessel, susp), OFF(Vessel, rpm), OFF(Vessel, target), OFF(Vessel, air),
       OFF(Vessel, gas), OFF(Vessel, q), OFF(Vessel, fizz), OFF(Vessel, orgKind), OFF(Vessel, orgV), OFF(Vessel, orgWater), OFF(Vessel, orgN), OFF(Vessel, n),
       OFF(Vessel, dye), OFF(Vessel, cake), OFF(Vessel, el), OFF(Vessel, gasOut), OFF(Vessel, kin), OFF(Vessel, step), OFF(Vessel, nuc), OFF(Vessel, size), OFF(Vessel, tag), OFF(Vessel, tagInt),
-      OFF(Vessel, head), OFF(Vessel, closure), OFF(Vessel, pHead), OFF(Vessel, bubble), OFF(Vessel, steam), OFF(Vessel, smoke), OFF(Vessel, boiling), OFF(Vessel, heater), OFF(Vessel, fume), OFF(Vessel, vent), OFF(Vessel, vented));
+      OFF(Vessel, head), OFF(Vessel, closure), OFF(Vessel, pHead), OFF(Vessel, bubble), OFF(Vessel, steam), OFF(Vessel, smoke), OFF(Vessel, boiling), OFF(Vessel, heater), OFF(Vessel, fume), OFF(Vessel, vent), OFF(Vessel, vented), OFF(Vessel, hxN), OFF(Vessel, hxK));
   out("PUMP\t%d\tfrom=%d\tto=%d\td=%d\tlength=%d\trate=%d\tpress=%d\tmode=%d\ttarget=%d\tlimit=%d\ttotal=%d\ton=%d\tnplugs=%d\tplugs=%d\tplug=%d\tplugV=%d\tplugT=%d\tplugN=%d\tplugDye=%d\tplugMax=%d\n",
       PSIZE, OFF(Pump, from), OFF(Pump, to), OFF(Pump, d), OFF(Pump, length), OFF(Pump, rate), OFF(Pump, press), OFF(Pump, mode), OFF(Pump, target), OFF(Pump, limit),
       OFF(Pump, total), OFF(Pump, on), OFF(Pump, nplugs), OFF(Pump, plugs), (int)(sizeof(Plug) / sizeof(double)), OFF(Plug, v), OFF(Plug, t), OFF(Plug, n), OFF(Plug, dye), PLUG_MAX);

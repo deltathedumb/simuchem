@@ -1,0 +1,46 @@
+# Solubility products at 25 °C as listed in "Appendix C: Solubility Constants for Compounds at 25°C",
+# Introductory Chemistry (OpenStax / BCcampus, values from the CRC Handbook of Chemistry and Physics).
+# https://opentextbc.ca/introductorychemistry/back-matter/appendix-solubility-constants-for-compounds-at-25c/
+# Fetched 2026-12-18. Only the rows used by elements_chem.py are kept. name | formula | Ksp
+Barium carbonate | BaCO3 | 2.58e-9
+Barium fluoride | BaF2 | 1.84e-7
+Barium iodate | Ba(IO3)2 | 4.01e-9
+Strontium carbonate | SrCO3 | 5.60e-10
+Strontium fluoride | SrF2 | 4.33e-9
+Strontium iodate | Sr(IO3)2 | 1.14e-7
+Calcium fluoride | CaF2 | 3.45e-11
+Calcium phosphate | Ca3(PO4)2 | 2.07e-33
+Calcium iodate | Ca(IO3)2 | 6.47e-6
+Magnesium fluoride | MgF2 | 5.16e-11
+Magnesium phosphate | Mg3(PO4)2 | 1.04e-24
+Manganese(II) carbonate | MnCO3 | 2.24e-11
+Iron(II) carbonate | FeCO3 | 3.13e-11
+Cobalt(II) phosphate | Co3(PO4)2 | 2.05e-35
+Nickel(II) phosphate | Ni3(PO4)2 | 4.74e-32
+Copper(II) oxalate | CuC2O4 | 4.43e-10
+Copper(II) phosphate | Cu3(PO4)2 | 1.40e-37
+Zinc carbonate | ZnCO3 | 1.46e-10
+Lead(II) fluoride | PbF2 | 3.3e-8
+Lead(II) iodate | Pb(IO3)2 | 3.69e-13
+Silver(I) iodate | AgIO3 | 3.17e-8
+Silver(I) oxalate | Ag2C2O4 | 5.40e-12
+Cadmium carbonate | CdCO3 | 1.0e-12
+Cadmium sulfide | CdS | 8.0e-27
+Cadmium phosphate | Cd3(PO4)2 | 2.53e-33
+Lithium carbonate | Li2CO3 | 8.15e-4
+Lithium fluoride | LiF | 1.84e-3
+Lithium phosphate | Li3PO4 | 2.37e-11
+Mercury(II) sulfide (black) | HgS | 1.6e-52
+Mercury(II) iodide | HgI2 | 2.9e-29
+Thallium(I) chloride | TlCl | 1.86e-4
+Thallium(I) bromide | TlBr | 3.71e-6
+Thallium(I) iodide | TlI | 5.54e-8
+Thallium(I) chromate | Tl2CrO4 | 8.67e-13
+Yttrium carbonate | Y2(CO3)3 | 1.03e-31
+Yttrium fluoride | YF3 | 8.62e-21
+Yttrium iodate | Y(IO3)3 | 1.12e-10
+Neodymium carbonate | Nd2(CO3)3 | 1.08e-33
+Lanthanum iodate | La(IO3)3 | 7.50e-12
+Scandium fluoride | ScF3 | 5.81e-24
+Tin(II) sulfide | SnS | 1.0e-25
+Bismuth iodide | BiI3 | 7.71e-19

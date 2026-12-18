@@ -170,13 +170,19 @@ static void equationText(int A, int Bc, char *out, int *Lout) {
 }
 /* Instantaneous redox equilibrium: repeatedly run the most favourable pair until its cell
    potential falls to zero (or to the kinetic gate), solving the extent by bisection. */
+static int settleQuiet;   /* settling after a clock step: no log line per transfer */
 static void redox(Vessel *b, int slot) {
   static Pair pairs[NCP_MAX * NCP_MAX];
-  for (int pass = 0; pass < 24; pass++) {
+  /* A pair whose product is absent shows a huge gap (log of zero) yet can move only a trace before the
+     gap closes; such a pair is set aside for the rest of this settling so the others get their turn. */
+  int doneA[64], doneB[64], nd = 0, traceMoves = 0;
+  for (int pass = 0; pass < 48; pass++) {
     const Result *r = READ(b);
     int np = redoxPairs(b, r, pairs), best = -1; double bestGap = 0;
     for (int i = 0; i < np; i++) {
       if (pairs[i].kind != K_FAST) continue;
+      int skip = 0; for (int j = 0; j < nd; j++) if (doneA[j] == pairs[i].A && doneB[j] == pairs[i].B) skip = 1;
+      if (skip) continue;
       double gap = couplePotential(pairs[i].A, r, b->t) - couplePotential(pairs[i].B, r, b->t) - pairs[i].gate;
       if (gap > 1e-4 && (best < 0 || gap > bestGap)) { best = i; bestGap = gap; }
     }
@@ -190,7 +196,10 @@ static void redox(Vessel *b, int slot) {
       for (int i = 0; i < 50; i++) { double mid = (lo + hi) / 2; if (trialGap(b, A, Bc, mid, gate) > 0) lo = mid; else hi = mid; }
       xi = lo;
     }
-    if (xi < 1e-12) break;
+    int trace = xi < 1e-6 * max || xi < 1e-9;
+    if (trace && nd < 64) { doneA[nd] = A; doneB[nd] = Bc; nd++; }
+    if (xi < 1e-12) continue;
+    if (trace && ++traceMoves > 16) continue;
     applyRedox(b->n, b->el, b->gasOut, A, Bc, xi);
     for (int k = 0; k < NB; k++) if (b->n[k] < 1e-9) b->n[k] = 0;
     for (int k = 0; k < NE; k++) if (b->el[k] < 1e-9) b->el[k] = 0;
@@ -202,6 +211,7 @@ static void redox(Vessel *b, int slot) {
     NEED(T >= 1 && T <= 100, "Reaction heat would take the sample outside the 1–100 °C model. Use smaller amounts.");
     b->t = T; b->q += q;
     char text[256], num[32]; int L;
+    if (settleQuiet) continue;
     equationText(A, Bc, text, &L);
     if (xi / L < 1e-4) continue;
     int gas = 0;
@@ -296,7 +306,6 @@ static int hasGas(int A, int Bc) {
 }
 /* "time" hook: advance every slow pair by b->step seconds. */
 static void redoxTime(Vessel *b, int slot) {
-  (void)slot;
   double dt = b->step; if (!(dt > 0) || !b->v) return;
   static Pair pairs[NCP_MAX * NCP_MAX];
   double left = dt; int pending = 0;
@@ -336,6 +345,9 @@ static void redoxTime(Vessel *b, int slot) {
       if (hasGas(A, Bc) && rate[i] > 1e-5) b->fizz = fmax(b->fizz, fmin(40, 2 + 2000 * rate[i] / fmax(b->v, 1)));
     }
     left -= h;
+    /* products of the slow step meet the other ions: electron transfers between ions settle at once
+       (V(V) + V(III) → 2 V(IV) while zinc reduces vanadate, Fe³⁺ + U(IV), ...) */
+    settleQuiet = 1; redox(b, slot); settleQuiet = 0;
   }
   if (pending) b->kin = 1;
 }

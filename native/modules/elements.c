@@ -82,6 +82,7 @@ static const char *srcOf(const char *code) {
   if (!strcmp(code, "HU")) return "nea-org-2005";
   if (!strcmp(code, "HS")) return "halpern-1956";
   if (!strcmp(code, "IA")) return "nubase-recall";
+  if (!strcmp(code, "KC")) return "openstax-ksp";
   return "vitra-model";
 }
 /* The original compilation behind a code, for the citation note. */
@@ -711,6 +712,8 @@ VITRA_EXPORT void vitra_module_init(VitraHost *host) {
                "Oxalate, citrate and acetate complexes. Recalled values");
   H->addSource("halpern-1956", "Halpern & Smith, Kinetics of the oxidation of uranium(IV) by molecular oxygen in aqueous perchloric acid solution, Can. J. Chem. 34 (1956) 1419", "https://doi.org/10.1139/v56-182",
                "−d[U(IV)]/dt = k[U(IV)][O₂]/[H⁺], k ≈ 2×10¹⁴ exp(−22 000/RT) s⁻¹");
+  H->addSource("openstax-ksp", "Introductory Chemistry (OpenStax/BCcampus), Appendix C: Solubility Constants for Compounds at 25 °C (CRC Handbook values)",
+               "https://opentextbc.ca/introductorychemistry/back-matter/appendix-solubility-constants-for-compounds-at-25c/", "Solubility products at 25 °C; stored copy in native/data/ksp_crc.txt");
   H->addSource("vitra-model", "Vitra model estimate", "", "No literature value was found; chosen to reproduce common laboratory behaviour");
   static const struct { const char *id, *label, *sym; } GASES[] = {{"He", "He", "He"}, {"Ne", "Ne", "Ne"}, {"Ar", "Ar", "Ar"}, {"Kr", "Kr", "Kr"},
     {"Xe", "Xe", "Xe"}, {"N2", "N₂", "N"}, {"Rn", "Rn", "Rn"}, {"Cl2", "Cl₂", "Cl"}};

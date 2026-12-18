@@ -320,7 +320,10 @@ public final class InspectorPanel extends JPanel {
       if (!Double.isNaN(p)) { double x = 14 + (w - 28) * Math.max(0, Math.min(1, p / 14));
         g.setColor(new Color(0x151b21)); g.fill(new RoundRectangle2D.Double(x - 4, 50, 8, 18, 4, 4)); g.setColor(Color.WHITE); g.fill(new RoundRectangle2D.Double(x - 2, 52, 4, 14, 3, 3)); }
       g.setFont(Theme.SMALL); g.setColor(Theme.DIM);
-      g.drawString("0", 14, 84); g.drawString("7", w / 2 - 3, 84); g.drawString("14", w - 28, 84);
+      if (!Double.isNaN(p) && (p < 0.5 || p > 13.5)) {   /* a glass electrode's acid and alkaline errors */
+        g.setColor(Theme.WARN);
+        g.drawString(p < 0.5 ? "Acid error: a glass electrode reads high here; value from H⁺ activity" : "Alkaline (Na⁺) error: a glass electrode reads low here", 14, 84);
+      } else { g.drawString("0", 14, 84); g.drawString("7", w / 2 - 3, 84); g.drawString("14", w - 28, 84); }
       g.dispose();
     }
   }

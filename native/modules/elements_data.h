@@ -79,7 +79,7 @@ static const ElRow ROWS[] = {
   {77, "Ir", "Iridium", "9", "6", "d-block", "192.22", 192.22, "22.56", "2719", "4701", "2.20", "primordial", 'I', "Iridium metal (powder)", 22.56, 0.005, 0, 0.0, 0.0, 0, "IrCl6", "IrCl₆²⁻", -2, 140.0, 1, NAN, NULL, NAN, NULL, NAN, NULL, NULL, NAN, NULL, NULL, NAN, NULL, "Potassium hexachloroiridate(IV)", "K₂IrCl₆", "K:2 IrCl6:1", 483.13, NULL, 26.011861408802414, "5 g", "", "The most corrosion-resistant metal: inert to aqua regia.", 0, 0.0, NULL, NULL, NAN, NULL, NULL, NAN, NULL, NULL, 0},
   {78, "Pt", "Platinum", "10", "6", "d-block", "195.08", 195.08, "21.45", "2041.4", "4098", "2.28", "primordial", 'M', "Platinum metal (foil)", 21.45, 0.005, 1, 0.0, 0.0, 0, "PtCl4", "PtCl₄²⁻", -2, 140.0, 1, 0.755, "S", -499.2, "NBS", NAN, NULL, NULL, NAN, NULL, NULL, NAN, NULL, "Potassium tetrachloroplatinate(II)", "K₂PtCl₄", "K:2 PtCl4:1", 415.09, NULL, 51.2610211195407, "10 g", "", "Dissolves only in aqua regia, as the chloro complex.", 0, 0.0, NULL, NULL, NAN, NULL, NULL, NAN, NULL, NULL, 0},
   {79, "Au", "Gold", "11", "6", "d-block", "196.97", 196.97, "19.3", "1337.33", "3129", "2.54", "primordial", 'M', "Gold metal (foil)", 19.3, 0.005, 1, 0.0, 0.0, 0, "AuCl4", "AuCl₄⁻", -1, 60.0, 1, 0.93, "W", -322.2, "NBS", NAN, NULL, NULL, NAN, NULL, NULL, NAN, NULL, "Chloroauric acid trihydrate", "HAuCl₄·3H₂O", "AuCl4:1", 393.83, NULL, 50.76915266284206, "10 g", "", "Dissolves only in aqua regia, as AuCl₄⁻.", 0, 0.0, NULL, NULL, NAN, NULL, NULL, NAN, NULL, NULL, 0},
-  {80, "Hg", "Mercury", "12", "6", "d-block", "200.59", 200.59, "13.534", "234.43", "629.88", "2.00", "primordial", 'M', "Mercury (liquid)", 13.534, 0.2, 0, 0.0, 0.0, 0, "Hg", "Hg²⁺", 2, 127.0, 1, 0.851, "S", 170.21, "CO", -3.4, "CB", "HgO", 2.37, "IU", "Hg:1 H:-2", 216.59, "HgOH2|Hg(OH)₂(aq)|Hg:1 H:-2|-5.96|CB;HgOH3|Hg(OH)₃⁻|Hg:1 H:-3|-21.1|CP;HgCl|HgCl⁺|Hg:1 Cl:1|7.31|IU;HgCl2|HgCl₂(aq)|Hg:1 Cl:2|14.0|IU;HgCl3|HgCl₃⁻|Hg:1 Cl:3|14.92|IU;HgCl4|HgCl₄²⁻|Hg:1 Cl:4|15.53|IU;HgOHCl|Hg(OH)Cl(aq)|Hg:1 Cl:1 H:-1|4.27|IU", "Mercury(II) chloride", "HgCl₂", "Hg:1 Cl:2", 271.52, "Very toxic (corrosive sublimate).", 498.52933845156787, "100 g", "Toxic vapour (handle in a hood, clean up spills with sulfur or a kit).", "Dissolves in HNO₃, not in HCl. Liquid metal: droplets of about 2 mm.", 0, 0.0, NULL, NULL, NAN, NULL, NULL, NAN, NULL, NULL, 0},
+  {80, "Hg", "Mercury", "12", "6", "d-block", "200.59", 200.59, "13.534", "234.43", "629.88", "2.00", "primordial", 'M', "Mercury (liquid)", 13.534, 0.2, 0, 0.0, 0.0, 0, "Hg", "Hg²⁺", 2, 127.0, 1, 0.851, "S", 170.21, "CO", -3.4, "CB", "HgO", 2.37, "IU", "Hg:1 H:-2", 216.59, "HgOH2|Hg(OH)₂(aq)|Hg:1 H:-2|-5.96|CB;HgOH3|Hg(OH)₃⁻|Hg:1 H:-3|-21.1|CP;HgCl|HgCl⁺|Hg:1 Cl:1|7.31|IU;HgCl2|HgCl₂(aq)|Hg:1 Cl:2|14.0|IU;HgCl3|HgCl₃⁻|Hg:1 Cl:3|14.92|IU;HgCl4|HgCl₄²⁻|Hg:1 Cl:4|15.53|IU;HgOHCl|Hg(OH)Cl(aq)|Hg:1 Cl:1 H:-1|4.27|IU;HgI|HgI⁺|Hg:1 I:1|12.87|R;HgI2aq|HgI₂(aq)|Hg:1 I:2|23.82|R;HgI3|HgI₃⁻|Hg:1 I:3|27.6|R;HgI4|HgI₄²⁻|Hg:1 I:4|29.83|R", "Mercury(II) chloride", "HgCl₂", "Hg:1 Cl:2", 271.52, "Very toxic (corrosive sublimate).", 498.52933845156787, "100 g", "Toxic vapour (handle in a hood, clean up spills with sulfur or a kit).", "Dissolves in HNO₃, not in HCl. Liquid metal: droplets of about 2 mm.", 0, 0.0, NULL, NULL, NAN, NULL, NULL, NAN, NULL, NULL, 0},
   {81, "Tl", "Thallium", "13", "6", "p-block", "204.38", 204.38, "11.85", "577", "1746", "1.62", "primordial", 'M', "Thallium metal (granules)", 11.85, 0.3, 0, 1e-05, 0.0, 0, "Tl", "Tl⁺", 1, 74.7, 1, -0.336, "S", 5.36, "NBS", -13.21, "CB", NULL, NAN, NULL, NULL, NAN, NULL, "Thallium(I) nitrate", "TlNO₃", "Tl:1 NO3:1", 266.39, "Extremely toxic.", 48.92846658185733, "10 g", "Extremely toxic (historically \"the poisoner's poison\"); absorbed through skin.", "", 0, 0.0, NULL, NULL, NAN, NULL, NULL, NAN, NULL, NULL, 0},
   {82, "Pb", "Lead", "14", "6", "p-block", "207.2", 207.2, "11.34", "600.61", "2022", "1.87", "primordial", 'X', "Lead shot", 11.34, 0.3, 0, 0.0, 0.0, 0, NULL, NULL, 0, NAN, 0, NAN, NULL, NAN, NULL, NAN, NULL, NULL, NAN, NULL, NULL, NAN, NULL, NULL, NULL, NULL, NAN, NULL, 482.6254826254827, "100 g", "", "", 0, 0.0, NULL, NULL, NAN, NULL, NULL, NAN, "mPb", NULL, 0},
   {83, "Bi", "Bismuth", "15", "6", "p-block", "208.98", 208.98, "9.78", "544.7", "1837", "2.02", "primordial", 'M', "Bismuth metal (pieces)", 9.78, 0.3, 0, 0.0, 0.0, 0, "Bi", "Bi³⁺", 3, 150.0, 1, 0.308, "S", NAN, NULL, -0.92, "CB", "BiO₁.₅ (α)", 2.88, "CB", "Bi:1 H:-3", 232.98, "BiOH2|Bi(OH)₂⁺|Bi:1 H:-2|-2.59|CB;BiOH3|Bi(OH)₃(aq)|Bi:1 H:-3|-8.78|CB;BiOH4|Bi(OH)₄⁻|Bi:1 H:-4|-22.06|CB;Bi6OH12|Bi₆(OH)₁₂⁶⁺|Bi:6 H:-12|0.98|CB", "Bismuth(III) nitrate pentahydrate", "Bi(NO₃)₃·5H₂O", "Bi:1 NO3:3", 485.07, NULL, 478.51469040099533, "100 g", "", "Needs an oxidizing acid (HNO₃) to dissolve.", 0, 0.0, NULL, NULL, NAN, NULL, NULL, NAN, NULL, "²⁰⁹Bi (2.0×10¹⁹ y, treated as stable)", 0},
@@ -291,9 +291,15 @@ static const XIon XIONS[] = {
   {"Pu", "Pu3", "Pu³⁺", 3, 200.0, "PuOH2|PuOH²⁺|Pu3:1 H:-1|-6.9|CN", "Pu(OH)₃", 15.8, "CN", "Pu3:1 H:-3", 290.0, "Pu:1", "Pu3:1", 1, 1.026, "KI"},
   {"Pu", "PuO2", "PuO₂⁺", 1, 50.0, NULL, "PuO₂OH (amorphous)", 5.0, "CN", "PuO2:1 H:-1", 288.0, "PuO2:1 H:4", "Pu:1", 1, 1.035, "KI"},
   {"Pu", "PuO22", "PuO₂²⁺", 2, 64.0, "PuO22OH|PuO₂OH⁺|PuO22:1 H:-1|-5.5|CN", "PuO₂(OH)₂ (amorphous, hydrous)", 5.199999999999999, "CN", "PuO22:1 H:-2", 305.0, "PuO22:1", "PuO2:1", 1, 0.94, "KI"},
-  {"U", "U3", "U³⁺", 3, 200.0, "UOH2p|UOH²⁺|U3:1 H:-1|-6.5|A", NULL, NAN, NULL, NULL, NAN, "U4:1", "U3:1", 1, -0.553, "NG"}
+  {"U", "U3", "U³⁺", 3, 200.0, "UOH2p|UOH²⁺|U3:1 H:-1|-6.5|A", NULL, NAN, NULL, NULL, NAN, "U4:1", "U3:1", 1, -0.553, "NG"},
+  {"V", "VO", "VO²⁺", 2, 108.0, "VOOH|VOOH⁺|VO:1 H:-1|-5.67|CM", "VO(OH)₂", 5.85, "CM", "VO:1 H:-2", 100.96, "VO2:1 H:2", "VO:1", 1, 0.991, "W"},
+  {"V", "V3", "V³⁺", 3, 190.0, "VOH2|VOH²⁺|V3:1 H:-1|-2.26|CM", "V(OH)₃", 7.65, "CM", "V3:1 H:-3", 101.96, "VO:1 H:2", "V3:1", 1, 0.337, "W"},
+  {"V", "V2", "V²⁺", 2, 100.0, "VOHp|VOH⁺|V2:1 H:-1|-6.49|CM", NULL, NAN, NULL, NULL, NAN, "V3:1", "V2:1", 1, -0.255, "W"},
+  {"Cr", "Cr2", "Cr²⁺", 2, 100.0, "CrOHp|CrOH⁺|Cr2:1 H:-1|-5.5|CM", NULL, NAN, NULL, NULL, NAN, "Cr:1", "Cr2:1", 1, -0.407, "W"},
+  {"Ce", "Ce4", "Ce⁴⁺", 4, 220.0, "CeOH3|CeOH³⁺|Ce4:1 H:-1|1.1|A;CeSO4|CeSO₄²⁺|Ce4:1 SO4:1|3.5|A;CeSO42|Ce(SO₄)₂(aq)|Ce4:1 SO4:2|5.8|A", "CeO₂·xH₂O (hydrous ceric oxide)", -8.2, "A", "Ce4:1 H:-4", 172.11, "Ce4:1", "Ce:1", 1, 1.72, "W"},
+  {"Eu", "Eu2", "Eu²⁺", 2, 100.0, NULL, NULL, NAN, NULL, NULL, NAN, "Eu:1", "Eu2:1", 1, -0.35, "W"}
 };
-#define NXION 8
+#define NXION 14
 /* 0.2.0.0 depth data: bands, slow pairs, isotopic compositions, further solids and stock compounds */
 static const BandRow BANDROWS[] = {
   {"UO2", 8.0, 414.0, 30.0, "M"},
@@ -341,9 +347,24 @@ static const BandRow BANDROWS[] = {
   {"UF2p", 40.0, 380.0, 50.0, "M"},
   {"U3", 1500.0, 520.0, 60.0, "M"},
   {"U3", 1200.0, 880.0, 40.0, "M"},
-  {"U3", 600.0, 360.0, 50.0, "M"}
+  {"U3", 600.0, 360.0, 50.0, "M"},
+  {"VO", 17.0, 765.0, 60.0, "M"},
+  {"VO", 7.0, 625.0, 45.0, "M"},
+  {"VOOH", 17.0, 765.0, 60.0, "M"},
+  {"V3", 8.0, 400.0, 40.0, "M"},
+  {"V3", 6.0, 600.0, 50.0, "M"},
+  {"VOH2", 8.0, 400.0, 40.0, "M"},
+  {"VOH2", 6.0, 600.0, 50.0, "M"},
+  {"V2", 4.0, 850.0, 60.0, "M"},
+  {"V2", 4.5, 560.0, 50.0, "M"},
+  {"V2", 8.0, 360.0, 40.0, "M"},
+  {"Cr2", 4.8, 712.0, 80.0, "M"},
+  {"Ce4", 5600.0, 320.0, 40.0, "M"},
+  {"CeOH3", 5600.0, 320.0, 40.0, "M"},
+  {"CeSO4", 5600.0, 320.0, 40.0, "M"},
+  {"CeSO42", 5600.0, 320.0, 40.0, "M"}
 };
-#define NBANDROW 46
+#define NBANDROW 61
 static const RateRow RATEROWS[] = {
   {"O2aq", "x:U4", 0.015, 92.0, -1.0, "HS", "U(IV) oxidation by dissolved O₂: −d[U(IV)]/dt = k[U(IV)][O₂]/[H⁺], k = 2×10¹⁴·exp(−22 kcal/RT) s⁻¹ = 0.015 s⁻¹ at 25 °C"},
   {"H2", "x:U3", 0.0004, 50.0, 0.0, "A", "U³⁺ reduces water to H₂: −d[U(III)]/dt = k[U(III)], k ≈ 4×10⁻⁴ s⁻¹ (half-life about 30 min, estimate)"},
@@ -351,9 +372,15 @@ static const RateRow RATEROWS[] = {
   {"NO3", "s:UO2s", 5.9e-09, 60.0, 1.0, "A", "UO₂ + HNO₃ at the surface: rate = k·area·[NO₃⁻][H⁺], k ≈ 6×10⁻⁹ mmol cm⁻² s⁻¹ M⁻², Ea 60 kJ/mol (estimate)"},
   {"x:U4", "s:UO2s", 0.0, 0.0, 0.0, "A", "Crystalline UO₂ does not dissolve as U⁴⁺ in non-oxidizing acid at a useful rate (rate set to zero)"},
   {"O2aq", "s:UO2s", 4e-07, 40.0, 0.0, "A", "UO₂ + dissolved O₂ at the surface: about 10⁻⁹ mol m⁻² s⁻¹ in air-saturated water (estimate)"},
-  {"O2aq", "x:U3", 1000.0, 20.0, 0.0, "A", "U³⁺ + O₂: k ≈ 10³ M⁻¹s⁻¹ (estimate: seconds in air-saturated water)"}
+  {"O2aq", "x:U3", 1000.0, 20.0, 0.0, "A", "U³⁺ + O₂: k ≈ 10³ M⁻¹s⁻¹ (estimate: seconds in air-saturated water)"},
+  {"O2aq", "x:V2", 1000.0, 20.0, 0.0, "A", "V²⁺ + dissolved O₂: fast (k ≈ 10³ M⁻¹s⁻¹, estimate; V(II) solutions must be kept under nitrogen)"},
+  {"O2aq", "x:V3", 0.05, 60.0, 0.0, "A", "V³⁺ + dissolved O₂: slow, hours in air (k ≈ 0.05 M⁻¹s⁻¹, estimate)"},
+  {"H2", "x:V2", 1e-06, 60.0, 0.0, "A", "V²⁺ reduces water to H₂ only slowly (k ≈ 10⁻⁶ s⁻¹, estimate)"},
+  {"O2aq", "x:Cr2", 1000.0, 20.0, 0.0, "A", "Cr²⁺ + dissolved O₂: fast (k ≈ 10³ M⁻¹s⁻¹, estimate)"},
+  {"H2", "x:Cr2", 2e-06, 60.0, 0.0, "A", "Cr²⁺ reduces water to H₂ slowly (days in acid; k ≈ 2×10⁻⁶ s⁻¹, estimate)"},
+  {"O2aq", "x:Eu2", 100.0, 20.0, 0.0, "A", "Eu²⁺ + dissolved O₂: fast (estimate)"}
 };
-#define NRATEROW 7
+#define NRATEROW 13
 static const IsoRow ISOROWS[] = {
   {"U", "U-235", {0.002, 0.007204, 0.0, 0.0}, 2, {"depleted (0.20 % ²³⁵U)", "natural (0.720 % ²³⁵U)", "", ""}},
   {"U", "U-234", {1e-05, 5.4e-05, 0.0, 0.0}, 2, {"depleted (0.20 % ²³⁵U)", "natural (0.720 % ²³⁵U)", "", ""}}
@@ -366,15 +393,58 @@ static const SolRow SOLROWS[] = {
   {"U", "UPhos", "(UO₂)₃(PO₄)₂·4H₂O (uranyl phosphate)", "UO2:3 P:2", -53.32, 1082.1, "#f1ea8c", "NG", 0.0, 0.0},
   {"U", "Studtite", "UO₂(O₂)·4H₂O (studtite)", "UO2:1 H2O2:1 H:-2", -2.88, 374.1, "#f6f0c4", "R", 0.0, 0.0},
   {"U", "UF4", "UF₄·2.5H₂O", "U4:1 F:4", -33.5, 359.06, "#4f8a52", "NG", 0.0, 0.0},
-  {"U", "UOx2", "U(C₂O₄)₂·6H₂O (uranium(IV) oxalate)", "U4:1 Ox:2", -20.6, 522.1, "#6fa86a", "A", 0.0, 0.0}
+  {"U", "UOx2", "U(C₂O₄)₂·6H₂O (uranium(IV) oxalate)", "U4:1 Ox:2", -20.6, 522.1, "#6fa86a", "A", 0.0, 0.0},
+  {"Ba", "Witherite", "BaCO₃", "Ba:1 C:1", -8.588380294036769, 197.34, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Ba", "BaF2", "BaF₂", "Ba:1 F:2", -6.735182176990463, 175.32, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Ba", "BaIO3", "Ba(IO₃)₂", "Ba:1 IO3:2", -8.396855627379818, 487.13, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Sr", "Strontianite", "SrCO₃", "Sr:1 C:1", -9.2518119729938, 147.63, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Sr", "SrF2", "SrF₂", "Sr:1 F:2", -8.363512103646634, 125.62, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Sr", "SrIO3", "Sr(IO₃)₂", "Sr:1 IO3:2", -6.943095148663527, 437.43, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Ca", "Fluorite", "CaF₂", "Ca:1 F:2", -10.462180904926726, 78.07, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Ca", "CaPhos", "Ca₃(PO₄)₂", "Ca:3 P:2", -32.68402965454308, 310.18, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Ca", "CaIO3", "Ca(IO₃)₂", "Ca:1 IO3:2", -5.189095719331299, 389.88, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Mg", "Sellaite", "MgF₂", "Mg:1 F:2", -10.287350298372788, 62.3, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Mg", "MgPhos", "Mg₃(PO₄)₂", "Mg:3 P:2", -23.98296666070122, 262.86, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Mn", "Rhodochrosite", "MnCO₃", "Mn:1 C:1", -10.649751981665837, 114.95, "#efd2cc", "KC", 0.0, 0.0},
+  {"Fe", "Siderite", "FeCO₃", "Fe:1 C:1", -10.504455662453552, 115.85, "#cfd2bd", "KC", 0.0, 0.0},
+  {"Co", "CoPhos", "Co₃(PO₄)₂", "Co:3 P:2", -34.688246138944244, 366.74, "#b86aa8", "KC", 0.0, 0.0},
+  {"Ni", "NiPhos", "Ni₃(PO₄)₂", "Ni:3 P:2", -31.324221658325914, 366.02, "#a6d6a0", "KC", 0.0, 0.0},
+  {"Cu", "CuOx", "CuC₂O₄", "Cu:1 Ox:1", -9.35359627377693, 151.56, "#9cc9e6", "KC", 0.0, 0.0},
+  {"Cu", "CuPhos", "Cu₃(PO₄)₂", "Cu:3 P:2", -36.85387196432176, 380.58, "#86bde3", "KC", 0.0, 0.0},
+  {"Zn", "Smithsonite", "ZnCO₃", "Zn:1 C:1", -9.835647144215564, 125.39, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Pb", "PbF2", "PbF₂", "Pb:1 F:2", -7.481486060122113, 245.2, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Pb", "PbIO3", "Pb(IO₃)₂", "Pb:1 IO3:2", -12.43297363384094, 557.0, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Ag", "AgIO3", "AgIO₃", "Ag:1 IO3:1", -7.498940737782249, 282.77, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Ag", "AgOx", "Ag₂C₂O₄", "Ag:2 Ox:1", -11.267606240177031, 303.76, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Cd", "Otavite", "CdCO₃", "Cd:1 C:1", -12.0, 172.42, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Cd", "Greenockite", "CdS", "Cd:1 S:1", -26.096910013008056, 144.48, "#f2c21b", "KC", 0.0, 0.0},
+  {"Cd", "CdPhos", "Cd₃(PO₄)₂", "Cd:3 P:2", -32.596879478824185, 527.18, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Li", "Zabuyelite", "Li₂CO₃", "Li:2 C:1", -3.0888423912600236, 73.89, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Li", "Griceite", "LiF", "Li:1 F:1", -2.7351821769904636, 25.94, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Li", "LiPhos", "Li₃PO₄", "Li:3 P:1", -10.625251653989896, 115.79, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Hg", "Metacinnabar", "HgS (black)", "Hg:1 S:1", -51.795880017344075, 232.66, "#1c1b1d", "KC", 0.0, 0.0},
+  {"Hg", "HgI2", "HgI₂ (scarlet)", "Hg:1 I:2", -28.537602002101043, 454.4, "#e1371e", "KC", 0.0, 0.0},
+  {"Tl", "TlCl", "TlCl", "Tl:1 Cl:1", -3.7304870557820835, 239.84, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Tl", "TlBr", "TlBr", "Tl:1 Br:1", -5.430626090384954, 284.29, "#f6f1d8", "KC", 0.0, 0.0},
+  {"Tl", "TlI", "TlI", "Tl:1 I:1", -7.2564902352715706, 331.29, "#f2df63", "KC", 0.0, 0.0},
+  {"Tl", "TlCr", "Tl₂CrO₄", "Tl:2 Cr6:1", -12.06198090252379, 524.76, "#f4d53a", "KC", 0.0, 0.0},
+  {"Y", "YCarb", "Y₂(CO₃)₃", "Y:2 C:3", -30.987162775294827, 357.84, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Y", "YF3", "YF₃", "Y:1 F:3", -20.06449273417529, 145.9, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Y", "YIO3", "Y(IO₃)₃", "Y:1 IO3:3", -9.950781977329818, 613.61, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Nd", "NdCarb", "Nd₂(CO₃)₃", "Nd:2 C:3", -32.96657624451305, 468.51, "#e2d2ea", "KC", 0.0, 0.0},
+  {"La", "LaIO3", "La(IO₃)₃", "La:1 IO3:3", -11.1249387366083, 663.62, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Sc", "ScF3", "ScF₃", "Sc:1 F:3", -23.235823867609668, 101.95, "#f4f4f0", "KC", 0.0, 0.0},
+  {"Sn", "Herzenbergite", "SnS", "Sn:1 S:1", -25.0, 150.78, "#5b4632", "KC", 0.0, 0.0},
+  {"Bi", "BiI3", "BiI₃", "Bi:1 I:3", -18.11294562194904, 589.69, "#3b2a25", "KC", 0.0, 0.0}
 };
-#define NSOLROW 7
+#define NSOLROW 49
 static const OxRow OXROWS[] = {
   {"U", "UO2s", "Uranium dioxide (brown-black powder)", "UO₂", "#2c2a26", 270.03, 10.97, 0.001, "UO2:1", 2, 0.41645815, "NG", "Weakly radioactive (α) and toxic; dissolves only in oxidizing acids (nitric)."}
 };
 #define NOXROW 1
 static const RgRow RGROWS[] = {
   {"U", "cpd:UAc", "Uranyl acetate dihydrate (depleted uranium)", "UO₂(CH₃COO)₂·2H₂O", "UO2:1 Ac:2", 424.15, "#f3e48a", "", "Weakly radioactive (α) and toxic; the electron-microscopy stain."},
-  {"U", "cpd:UO3", "Uranium trioxide (orange powder)", "UO₃", "UO2:1 H:-2", 286.03, "#e8902a", "xU", "Weakly radioactive (α) and toxic; dissolves in acids as uranyl."}
+  {"U", "cpd:UO3", "Uranium trioxide (orange powder)", "UO₃", "UO2:1 H:-2", 286.03, "#e8902a", "xU", "Weakly radioactive (α) and toxic; dissolves in acids as uranyl."},
+  {"Ce", "cpd:CAN", "Ceric ammonium nitrate", "(NH₄)₂Ce(NO₃)₆", "N:2 Ce4:1 NO3:6", 548.22, "#f39c1e", "", "Strong oxidizer; orange crystals. The cerimetric titrant."}
 };
-#define NRGROW 2
+#define NRGROW 3

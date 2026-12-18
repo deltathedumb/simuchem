@@ -21,11 +21,27 @@ static void solidsN(const double *s, double *out) {
   for (int m = 0; m < NP; m++) if (s[m] > 0) for (int i = 0; i < H->mins[m].nu.len; i++) out[H->mins[m].nu.k[i]] += H->mins[m].nu.v[i] * s[m];
   out[B_H] = 0;
 }
+/* ---------- heat of dilution (0.2.0.0) ----------
+   A concentrated stock holds its heat of dilution as stored enthalpy H = κ·N²/V (κ = −ΔH_dil/c₀): all of
+   it at the stock concentration, none at infinite dilution. Whenever liquid joins a vessel the stored
+   enthalpy before and after is compared and the difference heats the sample. So 96 % H₂SO₄ poured into an
+   empty beaker stays put, and water poured onto it then makes it hot. */
+static double hxInN, hxInK;   /* dilution heat carried by the liquid being added (set by the caller) */
+static double hxH(double N, double K, double V) { return V > 0 && N > 0 && K > 0 ? K * N * N / V / 1000 : 0; }   /* kJ */
+static void hxHeat(Vessel *b, double kJ, int slot) {
+  if (!(kJ > 1e-9) || !(b->v > 0)) return;
+  double cap = cupCapacity(b); if (!(cap > 0)) return;
+  b->t += kJ * 1000 / cap; b->kin = 1;
+  if (b->t > 100) { double g = (b->t - 100) * cap / 2257; b->v = fmax(1e-3, b->v - g); b->t = 100; b->boiling += g; H->note(slot, "The heat of dilution made it boil and spatter."); }
+}
 /* Adds liquid (and any solids it carries) to b. Solids already in b stay solid: whether they dissolve
    or more precipitates is decided over time by the "time" hooks. */
 static void mixSlurry(Vessel *b, double v, const double *n, double t, const double *dye, const double *solids, const double *sizes, double movedMass, int slot) {
   H->reserve(b, v);
   double oldMass = READ(b)->mass;
+  double hx0 = hxH(b->hxN, b->hxK, b->v) + hxH(hxInN, hxInK, v);
+  if (hxInN > 0 && hxInK > 0) { b->hxK = (b->hxK * b->hxN + hxInK * hxInN) / (b->hxN + hxInN); b->hxN += hxInN; }
+  hxInN = hxInK = 0;
   static Vessel incoming; H->fresh(&incoming, 1, 250); incoming.v = v; memcpy(incoming.n, n, sizeof incoming.n); incoming.t = t;
   if (solids) memcpy(incoming.cake, solids, sizeof incoming.cake);
   double h = bindingHeat(b) + bindingHeat(&incoming);
@@ -39,7 +55,10 @@ static void mixSlurry(Vessel *b, double v, const double *n, double t, const doub
   }
   H->runHooks("phase", b, slot);
   double tt, qq; solveHeat(b, b->t, cupCapacity(b), h, &tt, &qq);
-  b->t = tt; b->q = qq; H->runHooks("phase", b, slot);
+  b->t = tt; b->q = qq;
+  hxHeat(b, hx0 - hxH(b->hxN, b->hxK, b->v), slot);
+  if (b->hxN > 0 && b->hxN / fmax(b->v, 1e-9) < 1e-3) b->hxN = 0;   /* fully diluted: nothing left to release */
+  H->runHooks("phase", b, slot);
   const Result *r = settleAfter(b, oldMass, slot);
   if (movedMass > 0 || b->rpm) b->susp = r->mass ? 1 : 0;
 }
@@ -105,7 +124,9 @@ static void transfer(Vessel *b, Vessel *d, double v, int mode, double retention,
   double carried[NP_MAX] = {0}, sizes[NP_MAX];
   for (int m = 0; m < NP; m++) carried[m] = rs[m] * f;
   memcpy(sizes, b->size, sizeof sizes);
+  hxInN = b->hxN * fraction; hxInK = b->hxK;
   mixSlurry(d, v, moved, b->t, dye, carried, sizes, rmass * f, sd);
+  b->hxN *= 1 - fraction;
   b->v -= v; plusv(b->n, moved, -1, NB_MAX); plusv(b->dye, dye, -1, ND_MAX); b->q = 0;
   for (int m = 0; m < NP; m++) b->cake[m] = fmax(0, rs[m] - carried[m]);
   if (b->v < 1e-9) { solidsN(b->cake, b->n); memset(b->dye, 0, sizeof b->dye); }
@@ -153,12 +174,9 @@ static double trueDispense(int m, double v, double t) {
 /* p: reagent, mL, M, °C [, heat of dilution kJ/mol of solute: a concentrated stock warms the sample]. */
 OP(opDose) {
   UNUSED_OP; Vessel *b = vs[0]; double M = p[2];
+  if (np > 4 && p[4] < 0 && M > 0) { hxInN = p[1] * M; hxInK = -p[4] / M; }
   dose(b, (int)p[0], p[1], M, p[3], sl[0]);
-  if (np > 4 && p[4] < 0 && b->v > 0) {
-    double J = -p[4] * p[1] * M, cap = cupCapacity(b); if (cap > 0) b->t += J / cap;
-    if (b->t > 100) { double g = (b->t - 100) * cap / 2257; b->v = fmax(0, b->v - g); b->t = 100; b->boiling += g; H->note(sl[0], "The heat of dilution made it boil and spatter."); }
-    b->kin = 1;
-  }
+  hxInN = hxInK = 0;
   return 0;
 }
 /* p: reagent, mg [, waters of hydration per formula unit, assay (mass fraction of the reagent; the rest water)]. */
@@ -170,7 +188,7 @@ OP(opWeigh) {
   const Reagent *a = &H->rg[id];
   double mmol = mg * assay / (a->mw + 18.015 * w), waterMg = mg - mmol * a->mw;   /* crystal water and moisture */
   weigh(b, id, mmol * a->mw, sl[0]);
-  if (waterMg > 0 && b->v > 0) { b->v += waterMg / 1000; b->kin = 1; }
+  if (waterMg > 0 && b->v > 0) { double h0 = hxH(b->hxN, b->hxK, b->v); b->v += waterMg / 1000; b->kin = 1; hxHeat(b, h0 - hxH(b->hxN, b->hxK, b->v), sl[0]); }
   return 0;
 }
 OP(opTransfer) { UNUSED_OP; transfer(vs[0], vs[1], p[0], (int)p[1], p[2], sl[0], sl[1]); return 0; }

@@ -17,7 +17,7 @@
 #include <math.h>
 #include <stddef.h>
 
-#define VITRA_VERSION "0.2.0.0-indev2"
+#define VITRA_VERSION "0.2.0.0-indev3"
 #define VITRA_ABI 5
 
 #if defined(_WIN32)
@@ -69,6 +69,9 @@ typedef struct {
   double fume[NG_MAX];
   double vent;              /* 1: a delivery tube leaves the closure; gas above 1 atm goes into vented[] */
   double vented[NG_MAX];    /* gas pushed into the tube since the line last carried it (mmol) */
+  /* Heat of dilution still held by concentrated solute (strong acids and bases from concentrated
+     stock): stored enthalpy κ·N²/V, released as the solution is diluted. N mmol, κ kJ/mol per M. */
+  double hxN, hxK;
 } Vessel;
 #define VSIZE ((int)(sizeof(Vessel) / sizeof(double)))
 enum { ORG_NONE, ORG_OCT, ORG_TOL };

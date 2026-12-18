@@ -134,6 +134,7 @@ public final class Lab {
     m.put("el", keyed(v.s, c.V.get("el"), c.metals.size(), i -> c.metals.get(i).id()));
     m.put("gasOut", keyed(v.s, c.V.get("gasOut"), c.gases.size(), i -> c.gases.get(i).id()));
     if (c.V.containsKey("head")) { m.put("head", keyed(v.s, c.V.get("head"), c.gases.size(), i -> c.gases.get(i).id())); m.put("closure", (double) v.closure()); m.put("heater", v.heater()); }
+    if (c.V.containsKey("hxN")) { m.put("hxN", v.s[c.V.get("hxN")]); m.put("hxK", v.s[c.V.get("hxK")]); }
     if (c.V.containsKey("tag") && !c.tags.isEmpty()) m.put("tag", keyed(v.s, c.V.get("tag"), c.tags.size(), i -> c.tags.get(i).id()));
     m.put("rx", new ArrayList<>(v.rx)); m.put("fizz", v.fizz()); m.put("susp", v.susp()); m.put("rpm", v.rpm());
     m.put("target", Double.isNaN(v.target()) ? null : v.target()); m.put("air", v.air()); m.put("gas", v.gas()); m.put("q", v.q());
@@ -191,6 +192,7 @@ public final class Lab {
     fill(m.get("gasOut"), v.s, c.V.get("gasOut"), c::gas, "gas");
     if (c.V.containsKey("head") && m.get("head") != null) fill(m.get("head"), v.s, c.V.get("head"), c::gas, "gas");
     if (c.V.containsKey("closure")) { v.set("closure", Json.num(m.get("closure"), 0)); v.set("heater", Json.num(m.get("heater"), 0)); }
+    if (c.V.containsKey("hxN")) { v.set("hxN", Json.num(m.get("hxN"), 0)); v.set("hxK", Json.num(m.get("hxK"), 0)); }
     if (c.V.containsKey("tag") && m.get("tag") != null) fill(m.get("tag"), v.s, c.V.get("tag"), c::tag, "nuclide");
     if (m.get("rx") instanceof List<?> l) for (Object x : l) if (x instanceof String s && v.rx.size() < 10) v.rx.add(s);
     v.set("fizz", Json.num(m.get("fizz"), 0)); v.set("susp", Json.num(m.get("susp"), 0)); v.set("rpm", Json.num(m.get("rpm"), 0));
